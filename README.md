@@ -2,6 +2,34 @@
 
 Try the [interactive examples](https://www.gero.uz/verify/) or connect your agent to an independent arithmetic check before reviewing a bill. Free access during this research pilot. No login or payment.
 
+## Check a sample in one minute
+
+> The bill says $6.50. Total input was 1,000,000 tokens including 800,000 cache hits. Output was 100,000 tokens. Rates per million were $5 fresh, $1 cached, $15 output. Use GERO Verify on these synthetic figures. What explains the difference?
+
+The expected bill is **$3.30**. Applying the fresh rate to all input would account for the full **$3.20** difference. Try [the same example in your browser](https://www.gero.uz/verify/) by selecting **AI token bill**. This is an illustrative rate card.
+
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/uz.gero.www%2Fverify/versions/latest) · [Agent skill](skills/gero-verify/SKILL.md) · [Sample requests](verify/examples.json)
+
+### Codex
+
+```sh
+codex mcp add gero-verify --url https://www.gero.uz/api/mcp
+```
+
+### Claude Code
+
+```sh
+claude mcp add --transport http gero-verify https://www.gero.uz/api/mcp
+```
+
+### Optional agent skill
+
+The skill helps the agent select a tool and catch incompatible pricing assumptions. Review [the instructions](skills/gero-verify/SKILL.md) before installing. Connect the MCP endpoint separately if your client needs it.
+
+```sh
+npx skills add kadyrbekovhamit-cyber/gero-verify --skill gero-verify
+```
+
 ## Connect over MCP
 
 Use a remote Streamable HTTP server. In clients that accept this JSON format, add the following entry.

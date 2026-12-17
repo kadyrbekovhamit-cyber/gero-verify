@@ -1,0 +1,18 @@
+---
+name: gero-verify
+description: Reconcile an invoice total, a flat-rate AI token bill including cache discounts, or repeated charge IDs in one batch. Use for numerical checks when the user supplies amounts and rates. Excludes authorizing payments and fetching private billing records.
+---
+
+# GERO Verify
+
+Use the configured GERO Verify MCP tools for anonymous numbers the user permits sending to GERO. Keep sensitive documents local. Do not transmit names, receipts, API keys, account identifiers or prompts. Replace each distinct charge ID with a local alias, preserving equality and row order. Without permission for remote processing, calculate locally or provide an anonymous example.
+
+Use one currency with two decimal places per call. Pass monetary amounts as decimal strings. Check the tool schema before calling. Missing rates or ambiguous pricing rules require clarification.
+
+- **verify_usage** — Include cache hits in total input. If a log separates cached from fresh tokens, add them first. Quote each rate per million tokens, with at most six decimal places. The tool rounds once at the end. Separate cache writes, fees, tiered rates or minimums require their own reconciliation.
+- **verify_invoice** — Use positive integer quantities and tax-exclusive unit prices, a fixed pre-tax discount and one rate in basis points. Confirm the invoice rounds tax once on the whole net subtotal. A stated 7.5% becomes 750.
+- **verify_duplicates** — Use one ID per expected charge. One batch holds up to 200 rows. Keep all instances of an ID in the same batch. A reused invoice ID may legitimately identify several line items. Different amounts sharing an ID need review and are excluded from possible excess.
+
+Report the billed amount, recomputed amount, signed difference and assumptions, or the flagged row numbers. A positive difference means billed above the supplied formula. Verify exceptions against the contract before drawing conclusions. Never initiate, authorize or reject a payment through this skill.
+
+If the tool is unavailable, disclose that no remote check ran. The [interactive examples](https://www.gero.uz/verify/) use synthetic data. The [input schemas](https://www.gero.uz/verify/openapi.json) are public.

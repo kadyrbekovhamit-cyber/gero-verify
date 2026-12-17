@@ -1,0 +1,11 @@
+interface:
+  display_name: "GERO Verify"
+  short_description: "Check invoices, AI token costs and repeat charges"
+  default_prompt: "Use $gero-verify to check these anonymous figures and explain the difference."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "gero-verify"
+      description: "GERO billing arithmetic checks"
+      transport: "streamable_http"
+      url: "https://www.gero.uz/api/mcp"
