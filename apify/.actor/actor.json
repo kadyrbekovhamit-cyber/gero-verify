@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "gero-verify-batch",
+  "title": "GERO Verify | Invoice and AI Token Bill Checker",
+  "description": "Recompute anonymous billing figures with exact decimal arithmetic. Flag repeated charge IDs. One output row per check.",
+  "version": "0.1",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "readme": "../README.md",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Billing check results",
+    "properties": {
+      "results": {
+        "type": "string",
+        "title": "Checked amounts and duplicate flags",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  }
+}
