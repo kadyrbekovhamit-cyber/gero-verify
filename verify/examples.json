@@ -1,0 +1,45 @@
+{
+  "verify_invoice": {
+    "currency": "USD",
+    "lines": [
+      {
+        "qty": 3,
+        "unit_price": "40.00"
+      },
+      {
+        "qty": 2,
+        "unit_price": "15.00"
+      }
+    ],
+    "discount": "10.00",
+    "tax_bps": 750,
+    "billed": "155.00"
+  },
+  "verify_usage": {
+    "currency": "USD",
+    "input_tokens": 1000000,
+    "cached_tokens": 800000,
+    "output_tokens": 100000,
+    "input_per_million": "5",
+    "cached_per_million": "1",
+    "output_per_million": "15",
+    "billed": "6.50"
+  },
+  "verify_duplicates": {
+    "currency": "USD",
+    "events": [
+      {
+        "id": "job-1",
+        "amount": "14.50"
+      },
+      {
+        "id": "job-2",
+        "amount": "8.00"
+      },
+      {
+        "id": "job-1",
+        "amount": "14.50"
+      }
+    ]
+  }
+}

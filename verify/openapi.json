@@ -1,0 +1,325 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GERO Verify",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.gero.uz"
+    }
+  ],
+  "paths": {
+    "/api/verify": {
+      "post": {
+        "operationId": "verify",
+        "summary": "Check arithmetic or duplicate IDs in one batch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "description": "Recompute a two-decimal invoice. Integer quantities, tax-exclusive unit prices, fixed discount before tax. One tax rate in basis points, rounded half up on the net subtotal.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "verify_invoice"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "currency": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{3}$"
+                          },
+                          "billed": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          },
+                          "lines": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "qty": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 1000000000
+                                },
+                                "unit_price": {
+                                  "type": "string",
+                                  "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                                }
+                              },
+                              "required": [
+                                "qty",
+                                "unit_price"
+                              ]
+                            },
+                            "minItems": 1,
+                            "maxItems": 200
+                          },
+                          "discount": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          },
+                          "tax_bps": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10000
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "billed",
+                          "lines",
+                          "discount",
+                          "tax_bps"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "description": "Check an AI bill against supplied rates per million tokens. Input includes cached tokens, output is separate. Flat rates, no tax or minimum. Round only the final sum half up to cents.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "verify_usage"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "currency": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{3}$"
+                          },
+                          "billed": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          },
+                          "input_tokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "cached_tokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "output_tokens": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "input_per_million": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,6})?$"
+                          },
+                          "cached_per_million": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,6})?$"
+                          },
+                          "output_per_million": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,6})?$"
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "billed",
+                          "input_tokens",
+                          "cached_tokens",
+                          "output_tokens",
+                          "input_per_million",
+                          "cached_per_million",
+                          "output_per_million"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "description": "Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "verify_duplicates"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "currency": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{3}$"
+                          },
+                          "events": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+                                },
+                                "amount": {
+                                  "type": "string",
+                                  "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "amount"
+                              ]
+                            },
+                            "minItems": 1,
+                            "maxItems": 200
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "events"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
+                  }
+                ]
+              },
+              "examples": {
+                "verify_invoice": {
+                  "value": {
+                    "name": "verify_invoice",
+                    "arguments": {
+                      "currency": "USD",
+                      "lines": [
+                        {
+                          "qty": 3,
+                          "unit_price": "40.00"
+                        },
+                        {
+                          "qty": 2,
+                          "unit_price": "15.00"
+                        }
+                      ],
+                      "discount": "10.00",
+                      "tax_bps": 750,
+                      "billed": "155.00"
+                    }
+                  }
+                },
+                "verify_usage": {
+                  "value": {
+                    "name": "verify_usage",
+                    "arguments": {
+                      "currency": "USD",
+                      "input_tokens": 1000000,
+                      "cached_tokens": 800000,
+                      "output_tokens": 100000,
+                      "input_per_million": "5",
+                      "cached_per_million": "1",
+                      "output_per_million": "15",
+                      "billed": "6.50"
+                    }
+                  }
+                },
+                "verify_duplicates": {
+                  "value": {
+                    "name": "verify_duplicates",
+                    "arguments": {
+                      "currency": "USD",
+                      "events": [
+                        {
+                          "id": "job-1",
+                          "amount": "14.50"
+                        },
+                        {
+                          "id": "job-2",
+                          "amount": "8.00"
+                        },
+                        {
+                          "id": "job-1",
+                          "amount": "14.50"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Computation result. Review discrepancies before acting.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "above",
+                        "below",
+                        "match",
+                        "review",
+                        "clear"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad envelope"
+          },
+          "422": {
+            "description": "Invalid arguments"
+          }
+        }
+      }
+    },
+    "/api/verify-stats": {
+      "get": {
+        "operationId": "stats",
+        "summary": "Aggregate check counts this UTC month",
+        "responses": {
+          "200": {
+            "description": "Monthly counts"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    }
+  }
+}
