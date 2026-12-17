@@ -1,1 +1,1 @@
-{"name":"gero-verify","private":true,"version":"1.0.0","type":"module","scripts":{"test":"node --test"},"dependencies":{"@vercel/blob":"2.9.0"}}
+{"name":"gero-verify","private":true,"version":"1.0.0","type":"module","scripts":{"test":"node --test"},"dependencies":{"@vercel/blob":"2.9.0","@x402/core":"^2.34.0","@x402/evm":"^2.34.0","@x402/extensions":"^2.34.0"}}
