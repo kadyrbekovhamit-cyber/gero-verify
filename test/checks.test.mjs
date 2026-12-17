@@ -88,3 +88,7 @@ test('long loans stay fast',()=>{
  apr({periods:1200,payment:'5000.00',claimed_apr_percent:'30'})
  assert.ok(Date.now()-t<2000)
 })
+
+test('invalid field names the sample value',()=>{
+ assert.throws(()=>check('verify_loan_apr',{...checks.verify_loan_apr.example,principal:'-5'}),e=>e instanceof Invalid&&/input\.principal.*Example value: "200000\.00"/.test(e.message))
+})

@@ -65,7 +65,7 @@ The example returns `above`. The expected cost is $3.30. Only 200,000 input toke
 
 ## Paid access over x402
 
-Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`) or Base Sepolia for testing (`eip155:84532`). Payments are verified and settled through the PayAI facilitator. The check runs before settlement, and invalid arguments return 422 without charging. The free REST and MCP endpoints above are unchanged.
+Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`) or Base Sepolia for testing (`eip155:84532`). Payments are verified and settled through the PayAI facilitator. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. The free REST and MCP endpoints above are unchanged.
 
 ## How it works
 
