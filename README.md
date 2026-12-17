@@ -6,7 +6,7 @@ Try the [interactive examples](https://www.gero.uz/verify/) or connect your agen
 
 > The bill says $6.50. Total input was 1,000,000 tokens including 800,000 cache hits. Output was 100,000 tokens. Rates per million were $5 fresh, $1 cached, $15 output. Use GERO Verify on these synthetic figures. What explains the difference?
 
-The expected bill is **$3.30**. Applying the fresh rate to all input would account for the full **$3.20** difference. Try [the same example in your browser](https://www.gero.uz/verify/) by selecting **AI token bill**. This is an illustrative rate card.
+The expected bill is **$3.30**. Applying the fresh rate to all input would account for the full **$3.20** difference. Try [the same example in your browser](https://www.gero.uz/verify/#usage). This is an illustrative rate card.
 
 [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/uz.gero.www%2Fverify/versions/latest) · [Agent skill](skills/gero-verify/SKILL.md) · [Sample requests](verify/examples.json)
 
@@ -47,6 +47,10 @@ Use a remote Streamable HTTP server. In clients that accept this JSON format, ad
 
 Stateless JSON responses. Supports MCP 2025-03-26, 2025-06-18 and 2025-11-25. Use a native or server-side client. Browser requests from other origins are rejected.
 
+## Browser agents
+
+On the [demo page](https://www.gero.uz/verify/#usage), compatible browsers can discover all three tools through the experimental WebMCP API. The tools submit the supplied anonymous arguments to GERO over REST. Browser agent calls count under REST with a webmcp tag. The interactive forms remain available without this browser feature. [Glama connector](https://glama.ai/mcp/connectors/uz.gero.www/verify)
+
 ## Try REST
 
 ```sh
@@ -75,7 +79,7 @@ A match means that the arithmetic agrees with the supplied inputs. Verify the or
 
 Send only anonymous numbers and opaque IDs. The application processes request data in memory and does not write invoices, prompts, event IDs, raw IPs or request bodies to its counter. The hosting provider may process connection metadata. For sensitive work, run the pure functions in `lib/checks.mjs` locally.
 
-The server counts completed checks by UTC day, tool, outcome, transport and self-reported application. Optional headers are `X-Gero-Client` (claude, chatgpt, codex, cursor, gemini, n8n, copilot, other) and `X-Gero-Install` (random 32 lowercase hex characters, never a credential). The private monthly summary records a truncated hash of this optional random installation tag, first/last dates and counts for up to 2,000 tags per month. Omit it to remain untagged.
+The server counts completed checks by UTC day, tool, outcome, transport and self-reported application. Optional headers are `X-Gero-Client` (claude, chatgpt, codex, cursor, gemini, n8n, copilot, webmcp, other) and `X-Gero-Install` (random 32 lowercase hex characters, never a credential). The private monthly summary records a truncated hash of this optional random installation tag, first/last dates and counts for up to 2,000 tags per month. Omit it to remain untagged.
 
 Use `X-Gero-Mode: test` or `demo` for trials. The page sends demo. Other calls count as live. These are best-effort counts, including retries and possibly bots. They cannot establish unique people or verified customers. A failed counter write leaves the calculation available with `X-Gero-Counted: no`. Anonymous public statistics exclude tags and client breakdown. Free hosting quotas apply.
 

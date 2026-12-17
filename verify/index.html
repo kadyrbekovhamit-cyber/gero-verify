@@ -5,7 +5,7 @@
 <meta name="description" content="Run three free numerical checks in your browser, over REST or from an MCP client. See the expected total and the difference.">
 <link rel="canonical" href="https://www.gero.uz/verify/">
 <link rel="stylesheet" href="/verify/lab.css">
-<script type="module" src="/verify/lab.js"></script></head>
+<script type="module" src="/verify/lab.js"></script><script type="module" src="/verify/webmcp.js"></script></head>
 <body>
 <header><a href="/" class="brand"><b>G</b> GERO <span>/ Verify</span></a><nav><a href="/research/">Research</a><a href="https://github.com/kadyrbekovhamit-cyber/gero-verify">GitHub ↗</a></nav></header>
 <main>
@@ -28,6 +28,14 @@
 <p class="fine">Send anonymous figures and opaque IDs only. The calculator receives your inputs for this request. Its counter stores aggregate usage and optional client tags. Hosting logs may contain request metadata. Results depend on your inputs. No payment is made or approved.</p>
 <section class="connect"><h2>Connect an agent</h2><p>Add this Streamable HTTP endpoint to an MCP client.</p>
 <div class="endpoint"><code>https://www.gero.uz/api/mcp</code><button id="copy">Copy</button></div>
-<nav><a href="/verify/openapi.json">OpenAPI ↗</a><a href="/verify/examples.json">Examples ↗</a><a href="https://github.com/kadyrbekovhamit-cyber/gero-verify#how-it-works">Method &amp; privacy ↗</a></nav></section>
+<details><summary>Set up Codex or Claude Code</summary>
+<p>Choose your client and run its command. Only send anonymized figures.</p>
+<h3>Codex</h3><code>codex mcp add gero-verify --url https://www.gero.uz/api/mcp</code>
+<h3>Claude Code</h3><code>claude mcp add --transport http gero-verify https://www.gero.uz/api/mcp</code>
+<p>Compatible browser agents can also discover these tools through WebMCP while this page is open.</p>
+</details>
+<aside><h3>Can you explain the $3.20 difference?</h3><p>Our example treats 800,000 cached tokens as fresh input on a $6.50 bill. Apply the cache discount and the total drops to $3.30.</p>
+<a href="#usage" id="try-cache">Try the token bill →</a></aside>
+<nav><a href="https://glama.ai/mcp/connectors/uz.gero.www/verify">Glama ↗</a><a href="https://github.com/kadyrbekovhamit-cyber/gero-verify/tree/main/skills/gero-verify">Agent skill ↗</a><a href="/verify/openapi.json">OpenAPI ↗</a><a href="/verify/examples.json">Examples ↗</a><a href="https://github.com/kadyrbekovhamit-cyber/gero-verify#how-it-works">Method &amp; privacy ↗</a></nav></section>
 <footer><a href="/api/verify-stats">Usage this month ↗</a><span id="stats"></span></footer>
 </main></body></html>

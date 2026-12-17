@@ -19,7 +19,18 @@ function select(i){
   el('input').value=JSON.stringify(Object.values(samples)[i],null,2)
   clear()
 }
-tabs.forEach((t,i)=>t.onclick=()=>select(i))
+const anchors=['#invoice','#usage','#duplicates']
+function openExample(i){
+  history.replaceState(null,'',anchors[i])
+  select(i)
+}
+tabs.forEach((t,i)=>t.onclick=()=>openExample(i))
+el('try-cache').onclick=e=>{
+  e.preventDefault()
+  openExample(1)
+  el('input').scrollIntoView({block:'center'})
+}
+window.addEventListener('hashchange',()=>select(Math.max(0,anchors.indexOf(location.hash))))
 el('input').oninput=clear
 el('reset').onclick=()=>select(active)
 el('run').onclick=async()=>{
@@ -49,7 +60,7 @@ el('run').onclick=async()=>{
   }finally{if(seq===revision)el('run').disabled=false}
 }
 el('copy').onclick=async()=>{await navigator.clipboard.writeText('https://www.gero.uz/api/mcp');el('copy').textContent='Copied'}
-select(0)
+select(Math.max(0,anchors.indexOf(location.hash)))
 fetch('/api/verify-stats').then(r=>r.ok?r.json():null).then(v=>{
   if(v)el('stats').textContent=v.live+' API and MCP checks · '+v.demo+' web demos · UTC'
 }).catch(()=>{})
