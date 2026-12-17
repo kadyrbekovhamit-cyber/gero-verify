@@ -157,6 +157,139 @@
                   },
                   {
                     "type": "object",
+                    "description": "Recompute the level payment of a fully amortizing loan: nominal annual rate divided by periods per year, payments at period end, payment rounded half up to cents. If the claimed payment differs, report which common convention reproduces it.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "verify_loan_payment"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "currency": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{3}$"
+                          },
+                          "principal": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          },
+                          "annual_rate_percent": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,2})([.][0-9]{1,10})?$"
+                          },
+                          "periods_per_year": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 52,
+                            "enum": [
+                              1,
+                              2,
+                              4,
+                              12,
+                              24,
+                              26,
+                              52
+                            ]
+                          },
+                          "periods": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1200
+                          },
+                          "claimed_payment": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "principal",
+                          "annual_rate_percent",
+                          "periods_per_year",
+                          "periods",
+                          "claimed_payment"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "description": "Check a disclosed APR for a closed-end loan with equal payments and regular periods, by the US Regulation Z actuarial method. Amount financed = principal minus prepaid finance charges. Within 1/8 of a percentage point counts as accurate for a regular transaction (12 CFR 1026.22(a)(2)).",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "verify_loan_apr"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "currency": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{3}$"
+                          },
+                          "principal": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          },
+                          "prepaid_finance_charges": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          },
+                          "payment": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                          },
+                          "periods_per_year": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 52,
+                            "enum": [
+                              1,
+                              2,
+                              4,
+                              12,
+                              24,
+                              26,
+                              52
+                            ]
+                          },
+                          "periods": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1200
+                          },
+                          "claimed_apr_percent": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,2})([.][0-9]{1,10})?$"
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "principal",
+                          "prepaid_finance_charges",
+                          "payment",
+                          "periods_per_year",
+                          "periods",
+                          "claimed_apr_percent"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
+                  },
+                  {
+                    "type": "object",
                     "description": "Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
                     "additionalProperties": false,
                     "properties": {
@@ -246,6 +379,33 @@
                     }
                   }
                 },
+                "verify_loan_payment": {
+                  "value": {
+                    "name": "verify_loan_payment",
+                    "arguments": {
+                      "currency": "USD",
+                      "principal": "120000.00",
+                      "annual_rate_percent": "3.5",
+                      "periods_per_year": 12,
+                      "periods": 360,
+                      "claimed_payment": "350.00"
+                    }
+                  }
+                },
+                "verify_loan_apr": {
+                  "value": {
+                    "name": "verify_loan_apr",
+                    "arguments": {
+                      "currency": "USD",
+                      "principal": "200000.00",
+                      "prepaid_finance_charges": "4000.00",
+                      "payment": "1000.00",
+                      "periods_per_year": 12,
+                      "periods": 360,
+                      "claimed_apr_percent": "4.3871"
+                    }
+                  }
+                },
                 "verify_duplicates": {
                   "value": {
                     "name": "verify_duplicates",
@@ -290,7 +450,8 @@
                         "below",
                         "match",
                         "review",
-                        "clear"
+                        "clear",
+                        "within_tolerance"
                       ]
                     }
                   }

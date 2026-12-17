@@ -33,3 +33,58 @@ test('separate tests from live, never surface client ID',()=>{
  assert.equal(summarize(db).flagged,2)
  assert.equal(JSON.stringify(summarize(db)).includes(id),false)
 })
+
+const loan=x=>check('verify_loan_payment',{currency:'USD',principal:'120000.00',annual_rate_percent:'3.5',periods_per_year:12,periods:360,claimed_payment:'538.85',...x})
+const apr=x=>check('verify_loan_apr',{currency:'USD',principal:'200000.00',prepaid_finance_charges:'0',payment:'1000.00',periods_per_year:12,periods:360,claimed_apr_percent:'4.3871',...x})
+test('loan payment control',()=>{
+ assert.equal(loan().status,'match')
+ assert.equal(loan().exact_payment,'538.8536253706')
+})
+test('zero rate pays principal over n (FinancePy 1.1.2 raised ZeroDivisionError)',()=>assert.equal(loan({annual_rate_percent:'0',claimed_payment:'333.33'}).status,'match'))
+test('tiny rate stays exact (FinancePy 1.1.2 returned 333.60 at 1e-12)',()=>{
+ const r=loan({annual_rate_percent:'0.0000000001',claimed_payment:'333.60'})
+ assert.equal(r.expected,'333.33')
+ assert.equal(r.exact_payment,'333.3333333383')
+ assert.equal(r.status,'above')
+})
+test('loan conventions explain a mismatch',()=>{
+ const small={principal:'10000.00',annual_rate_percent:'12',periods:12}
+ assert.equal(loan({...small,claimed_payment:'888.49'}).status,'match')
+ assert.equal(loan({...small,claimed_payment:'933.33'}).consistent_with[0].convention,'flat_add_on_interest')
+ assert.equal(loan({...small,claimed_payment:'879.69'}).consistent_with[0].convention,'payments_at_period_start')
+ assert.equal(loan({claimed_payment:'350.00'}).consistent_with[0].convention,'interest_only')
+ assert.equal(loan({...small,claimed_payment:'1614.37'}).consistent_with[0].convention,'annual_rate_applied_each_period')
+ assert.equal(loan({...small,claimed_payment:'833.33'}).consistent_with[0].convention,'interest_ignored')
+ assert.equal(loan({...small,claimed_payment:'700.00'}).consistent_with,'no listed convention; check the inputs')
+})
+test('APR by actuarial method (PyXIRR 0.10.8 returned 13.5844% a month for this loan)',()=>{
+ assert.equal(apr().status,'within_tolerance')
+ assert.equal(apr().apr_percent,'4.3871')
+ assert.equal(apr({claimed_apr_percent:'163.0128'}).status,'above')
+})
+test('APR tolerance is 1/8 point',()=>{
+ assert.equal(apr({claimed_apr_percent:'4.5121'}).status,'within_tolerance')
+ assert.equal(apr({claimed_apr_percent:'4.5122'}).status,'above')
+ assert.equal(apr({claimed_apr_percent:'4.2622'}).status,'within_tolerance')
+ assert.equal(apr({claimed_apr_percent:'4.2621'}).status,'below')
+})
+test('APR that ignores prepaid finance charges',()=>{
+ const r=apr({prepaid_finance_charges:'4000.00'})
+ assert.equal(r.status,'below')
+ assert.equal(r.apr_percent,'4.5591')
+ assert.equal(r.consistent_with[0].convention,'prepaid_finance_charges_ignored')
+})
+test('APR zero interest and invalid loans',()=>{
+ assert.equal(apr({payment:'1000.00',periods:200,claimed_apr_percent:'0'}).status,'within_tolerance')
+ assert.throws(()=>apr({payment:'100.00'}),Invalid)
+ assert.throws(()=>apr({prepaid_finance_charges:'200000.00'}),Invalid)
+ assert.throws(()=>loan({periods_per_year:5}),Invalid)
+ assert.throws(()=>loan({periods:1201}),Invalid)
+ assert.throws(()=>loan({principal:'0'}),Invalid)
+})
+test('long loans stay fast',()=>{
+ const t=Date.now()
+ loan({periods:1200,periods_per_year:52,annual_rate_percent:'999.9999999999'})
+ apr({periods:1200,payment:'5000.00',claimed_apr_percent:'30'})
+ assert.ok(Date.now()-t<2000)
+})
