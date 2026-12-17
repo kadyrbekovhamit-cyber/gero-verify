@@ -49,7 +49,7 @@ Stateless JSON responses. Supports MCP 2025-03-26, 2025-06-18 and 2025-11-25. Us
 
 ## Browser agents
 
-On the [demo page](https://www.gero.uz/verify/#usage), compatible browsers can discover all three tools through the experimental WebMCP API. The tools submit the supplied anonymous arguments to GERO over REST. Browser agent calls count under REST with a webmcp tag. The interactive forms remain available without this browser feature. [Glama connector](https://glama.ai/mcp/connectors/uz.gero.www/verify)
+On the [demo page](https://www.gero.uz/verify/#usage), compatible browsers can discover all five tools through the experimental WebMCP API. The tools submit the supplied anonymous arguments to GERO over REST. Browser agent calls count under REST with a webmcp tag. The interactive forms remain available without this browser feature. [Glama connector](https://glama.ai/mcp/connectors/uz.gero.www/verify)
 
 ## Try REST
 

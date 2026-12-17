@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GERO Verify",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "servers": [
     {
@@ -157,6 +157,58 @@
                   },
                   {
                     "type": "object",
+                    "description": "Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "verify_duplicates"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "currency": {
+                            "type": "string",
+                            "pattern": "^[A-Z]{3}$"
+                          },
+                          "events": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+                                },
+                                "amount": {
+                                  "type": "string",
+                                  "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "amount"
+                              ]
+                            },
+                            "minItems": 1,
+                            "maxItems": 200
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "events"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
+                  },
+                  {
+                    "type": "object",
                     "description": "Recompute the level payment of a fully amortizing loan: nominal annual rate divided by periods per year, payments at period end, payment rounded half up to cents. If the claimed payment differs, report which common convention reproduces it.",
                     "additionalProperties": false,
                     "properties": {
@@ -287,58 +339,6 @@
                       "name",
                       "arguments"
                     ]
-                  },
-                  {
-                    "type": "object",
-                    "description": "Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
-                    "additionalProperties": false,
-                    "properties": {
-                      "name": {
-                        "type": "string",
-                        "const": "verify_duplicates"
-                      },
-                      "arguments": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "properties": {
-                          "currency": {
-                            "type": "string",
-                            "pattern": "^[A-Z]{3}$"
-                          },
-                          "events": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "additionalProperties": false,
-                              "properties": {
-                                "id": {
-                                  "type": "string",
-                                  "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
-                                },
-                                "amount": {
-                                  "type": "string",
-                                  "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "amount"
-                              ]
-                            },
-                            "minItems": 1,
-                            "maxItems": 200
-                          }
-                        },
-                        "required": [
-                          "currency",
-                          "events"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "name",
-                      "arguments"
-                    ]
                   }
                 ]
               },
@@ -379,6 +379,28 @@
                     }
                   }
                 },
+                "verify_duplicates": {
+                  "value": {
+                    "name": "verify_duplicates",
+                    "arguments": {
+                      "currency": "USD",
+                      "events": [
+                        {
+                          "id": "job-1",
+                          "amount": "14.50"
+                        },
+                        {
+                          "id": "job-2",
+                          "amount": "8.00"
+                        },
+                        {
+                          "id": "job-1",
+                          "amount": "14.50"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "verify_loan_payment": {
                   "value": {
                     "name": "verify_loan_payment",
@@ -403,28 +425,6 @@
                       "periods_per_year": 12,
                       "periods": 360,
                       "claimed_apr_percent": "4.3871"
-                    }
-                  }
-                },
-                "verify_duplicates": {
-                  "value": {
-                    "name": "verify_duplicates",
-                    "arguments": {
-                      "currency": "USD",
-                      "events": [
-                        {
-                          "id": "job-1",
-                          "amount": "14.50"
-                        },
-                        {
-                          "id": "job-2",
-                          "amount": "8.00"
-                        },
-                        {
-                          "id": "job-1",
-                          "amount": "14.50"
-                        }
-                      ]
                     }
                   }
                 }

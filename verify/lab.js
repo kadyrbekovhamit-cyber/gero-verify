@@ -1,6 +1,7 @@
 const el=id=>document.getElementById(id)
 const tabs=[...document.querySelectorAll('.tabs button')]
 const samples=await fetch('/verify/examples.json').then(r=>r.json())
+const loanGuides=['Fully amortizing loan, level payments at period end. Annual rate in percent; periods per year 1, 2, 4, 12, 24, 26 or 52.','US Regulation Z actuarial APR: equal payments, regular first period. Amount financed = principal minus prepaid finance charges.']
 const guides=['Use pre-tax unit prices and a fixed discount. Tax is in basis points (750 means 7.5%).','Input includes cached tokens. Use your agreed rates per million tokens, before taxes.','Use a unique ID per expected charge. Conflicting amounts are flagged separately.']
 let active=0,revision=0
 function clear(){
@@ -15,11 +16,11 @@ function clear(){
 function select(i){
   active=i
   tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)))
-  el('guide').textContent=guides[i]
+  el('guide').textContent=i<3?guides[i]:loanGuides[i-3]
   el('input').value=JSON.stringify(Object.values(samples)[i],null,2)
   clear()
 }
-const anchors=['#invoice','#usage','#duplicates']
+const anchors=['#invoice','#usage','#duplicates','#loan','#apr']
 function openExample(i){
   history.replaceState(null,'',anchors[i])
   select(i)
@@ -44,12 +45,15 @@ el('run').onclick=async()=>{
     const v=await r.json()
     if(seq!==revision)return
     if(!r.ok)throw new Error(v.error||'Request failed')
-    const dup=active===2
-    const flagged=!['match','clear'].includes(v.status)
+    const dup=active===2,loan=active===3,apr=active===4
+    const flagged=!['match','clear','within_tolerance'].includes(v.status)
+    const hint=v.consistent_with?.[0]?.convention?' Likely cause: '+v.consistent_with[0].convention.replaceAll('_',' ')+'.':''
     el('amount').parentElement.dataset.flag=flagged?'yes':'no'
-    el('caption').textContent=dup?'Possible excess, excluding conflicts':'Billed minus expected'
-    el('amount').textContent=v.currency+' '+(dup?v.possible_excess_excluding_conflicts:v.billed_minus_expected)
+    el('caption').textContent=dup?'Possible excess, excluding conflicts':loan?'Claimed minus expected payment':apr?'Claimed minus actual APR, points':'Billed minus expected'
+    el('amount').textContent=apr?v.claimed_minus_apr_points:v.currency+' '+(dup?v.possible_excess_excluding_conflicts:loan?v.claimed_minus_expected:v.billed_minus_expected)
     el('note').textContent=dup?(flagged?'Review the flagged rows below, numbered from 1.':'No repeated IDs in this batch.'):
+      loan?'Expected '+v.expected+' · Claimed '+v.claimed+' · '+(flagged?'Check the difference.'+hint:'Payments agree.'):
+      apr?'APR '+v.apr_percent+'% · Claimed '+v.claimed_apr_percent+'% · '+(flagged?'Outside the 1/8 point tolerance.'+hint:'Within the 1/8 point tolerance.'):
       'Expected '+v.expected+' · Billed '+v.billed+' · '+(flagged?'Check the difference.':'Totals agree.')
     el('output').textContent=JSON.stringify(v,null,2)
     if(matchMedia('(max-width:700px)').matches)el('amount').parentElement.scrollIntoView({block:'nearest'})

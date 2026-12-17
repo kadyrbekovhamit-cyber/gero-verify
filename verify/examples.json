@@ -25,23 +25,6 @@
     "output_per_million": "15",
     "billed": "6.50"
   },
-  "verify_loan_payment": {
-    "currency": "USD",
-    "principal": "120000.00",
-    "annual_rate_percent": "3.5",
-    "periods_per_year": 12,
-    "periods": 360,
-    "claimed_payment": "350.00"
-  },
-  "verify_loan_apr": {
-    "currency": "USD",
-    "principal": "200000.00",
-    "prepaid_finance_charges": "4000.00",
-    "payment": "1000.00",
-    "periods_per_year": 12,
-    "periods": 360,
-    "claimed_apr_percent": "4.3871"
-  },
   "verify_duplicates": {
     "currency": "USD",
     "events": [
@@ -58,5 +41,22 @@
         "amount": "14.50"
       }
     ]
+  },
+  "verify_loan_payment": {
+    "currency": "USD",
+    "principal": "120000.00",
+    "annual_rate_percent": "3.5",
+    "periods_per_year": 12,
+    "periods": 360,
+    "claimed_payment": "350.00"
+  },
+  "verify_loan_apr": {
+    "currency": "USD",
+    "principal": "200000.00",
+    "prepaid_finance_charges": "4000.00",
+    "payment": "1000.00",
+    "periods_per_year": 12,
+    "periods": 360,
+    "claimed_apr_percent": "4.3871"
   }
 }
