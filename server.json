@@ -3,8 +3,9 @@
   "name": "uz.gero.www/verify",
   "title": "GERO Verify",
   "description": "Check invoices, AI token bills, duplicate charges, loan payments and APR. Free, read-only.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://www.gero.uz/verify/",
+  "icons": [{"src":"https://www.gero.uz/verify/icon-512.png","mimeType":"image/png","sizes":["512x512"]},{"src":"https://www.gero.uz/verify/icon.svg","mimeType":"image/svg+xml","sizes":["any"]}],
   "repository": {"url":"https://github.com/kadyrbekovhamit-cyber/gero-verify","source":"github"},
   "remotes": [{"type":"streamable-http","url":"https://www.gero.uz/api/mcp"}]
 }

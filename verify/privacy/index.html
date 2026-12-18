@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GERO Verify | Privacy</title>
+<meta name="description" content="What GERO Verify receives, what it stores and what it does not.">
+<link rel="canonical" href="https://www.gero.uz/verify/privacy/">
+<link rel="icon" href="/verify/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/verify/lab.css">
+<style>.doc{max-width:720px;padding:40px 0 20px}.doc h2{margin:34px 0 10px}.doc p,.doc li{font-size:16px;color:#2c4a4c;margin:0 0 10px}.doc ul{padding-left:20px}</style>
+</head>
+<body>
+<header><a href="/" class="brand"><b>G</b> GERO <span>/ Verify</span></a><nav><a href="/verify/">Checks</a><a href="https://github.com/kadyrbekovhamit-cyber/gero-verify">GitHub ↗</a></nav></header>
+<main class="doc">
+<div class="label"><i></i> Privacy · updated 18 December 2026</div>
+<h1 style="font-size:44px">Privacy</h1>
+<p>GERO Verify recomputes numbers you send it: invoice totals, AI token bills, duplicate billing IDs, loan payments and APR. It works the same on the web page, over REST, over MCP and over the paid x402 endpoints.</p>
+
+<h2>What we receive</h2>
+<p>The arguments of each check, for the duration of that request. We do not ask for names, emails, account numbers or any other personal data, and you should not send them: use anonymous figures and opaque IDs.</p>
+
+<h2>What we store</h2>
+<ul>
+<li><b>Not the inputs or results.</b> The arguments and the answer are not written to any database or file.</li>
+<li><b>Aggregate counters.</b> For free REST and MCP calls we count calls per day by mode, channel, check, result status and client type (for example "claude" or "cursor", if the client sends the optional <code>X-Gero-Client</code> header).</li>
+<li><b>Optional install tag.</b> If a client sends an <code>X-Gero-Install</code> tag, we store only a one-way hash of it with a call count and first and last day, to count distinct installs.</li>
+</ul>
+
+<h2>Paid calls</h2>
+<p>Paid x402 calls are settled in USDC on the Base blockchain through the Coinbase Developer Platform facilitator. The paying wallet address, the amount and the transaction are processed by Coinbase and are public on the blockchain. We do not store them ourselves.</p>
+
+<h2>Hosting</h2>
+<p>The service runs on Vercel. Vercel's request logs may contain request metadata such as IP address, time and path, under <a href="https://vercel.com/legal/privacy-policy" style="text-decoration:underline">Vercel's privacy policy</a>.</p>
+
+<h2>What we do not do</h2>
+<ul>
+<li>No accounts, cookies, advertising or tracking scripts.</li>
+<li>No sale or sharing of data with third parties beyond the hosting and payment providers above.</li>
+<li>The checks only compute. They do not make, approve or cancel any payment.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions or deletion requests: <a href="mailto:kadyrbekovhamit@gmail.com?subject=GERO%20Verify%20privacy" style="text-decoration:underline">kadyrbekovhamit@gmail.com</a>.</p>
+</main>
+<footer style="width:min(1050px,91%);margin:45px auto 0"><span>GERO Verify</span><a href="/verify/">Back to the checks</a></footer>
+</body></html>
