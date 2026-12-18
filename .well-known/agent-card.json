@@ -130,7 +130,7 @@
     {
       "id": "search_known_errors",
       "name": "Search known calculation errors",
-      "description": "Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, SciPy). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
+      "description": "Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
       "tags": [
         "known-errors",
         "finance",
