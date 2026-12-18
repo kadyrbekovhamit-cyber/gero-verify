@@ -38,6 +38,30 @@ Agents call a tool when their instructions name the moment for it. Paste this li
 Before you pay, approve or send an invoice, an AI usage bill, a loan payment or an APR, check the numbers with the GERO Verify tools (MCP: https://www.gero.uz/api/mcp). If the result is not match, clear or within_tolerance, stop and show the difference to a person. Before relying on a finance or numerics library, check it with search_known_errors.
 ```
 
+## Install as a plugin
+
+Claude Code:
+
+```
+/plugin marketplace add kadyrbekovhamit-cyber/gero-verify
+/plugin install gero-verify@gero
+```
+
+Codex:
+
+```
+codex plugin marketplace add kadyrbekovhamit-cyber/gero-verify
+codex plugin add gero-verify@gero
+```
+
+Gemini CLI:
+
+```
+gemini extensions install https://github.com/kadyrbekovhamit-cyber/gero-verify
+```
+
+Each one connects the MCP server below and adds a skill that tells the agent when to call it.
+
 ## Connect over MCP
 
 Use a remote Streamable HTTP server. In clients that accept this JSON format, add the following entry.

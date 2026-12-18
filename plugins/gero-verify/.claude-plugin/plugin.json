@@ -1,0 +1,23 @@
+{
+  "name": "gero-verify",
+  "version": "1.3.0",
+  "description": "Check invoices, AI token bills, duplicate charges, loan payments and APR before you pay or approve them, and search known calculation errors in finance and numerics libraries. Read-only, no account.",
+  "author": {
+    "name": "GERO",
+    "url": "https://www.gero.uz"
+  },
+  "homepage": "https://www.gero.uz/verify/",
+  "repository": "https://github.com/kadyrbekovhamit-cyber/gero-verify",
+  "keywords": [
+    "finance",
+    "invoice",
+    "billing",
+    "loan",
+    "apr",
+    "verification",
+    "known-errors",
+    "mcp"
+  ],
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.gero.uz/verify/privacy/"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "gero",
+  "owner": {
+    "name": "GERO",
+    "url": "https://www.gero.uz"
+  },
+  "metadata": {
+    "description": "GERO Verify: arithmetic checks for bills and loans, and known calculation errors in finance code."
+  },
+  "plugins": [
+    {
+      "name": "gero-verify",
+      "source": "./plugins/gero-verify",
+      "description": "Check invoices, AI token bills, duplicate charges, loan payments and APR, and search known calculation errors in finance and numerics libraries. Read-only.",
+      "category": "finance"
+    }
+  ]
+}

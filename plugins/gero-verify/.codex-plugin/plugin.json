@@ -1,0 +1,44 @@
+{
+  "name": "gero-verify",
+  "version": "1.3.0",
+  "description": "Check invoices, AI token bills, duplicate charges, loan payments and APR before you pay or approve them, and search known calculation errors in finance and numerics libraries. Read-only, no account.",
+  "author": {
+    "name": "GERO",
+    "url": "https://www.gero.uz"
+  },
+  "homepage": "https://www.gero.uz/verify/",
+  "repository": "https://github.com/kadyrbekovhamit-cyber/gero-verify",
+  "keywords": [
+    "finance",
+    "invoice",
+    "billing",
+    "loan",
+    "apr",
+    "verification",
+    "known-errors",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "GERO Verify",
+    "shortDescription": "Check bills, loans and finance libraries",
+    "longDescription": "GERO Verify recomputes invoice totals, AI token bills, duplicate charges, loan payments and Regulation Z APR with exact arithmetic, and says by how much a claimed figure is off and why. It also searches a database of known calculation errors in open-source finance, pricing, risk, tax and numerics libraries. Read-only; no account or API key.",
+    "developerName": "GERO",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "logo": "./assets/logo.png",
+    "brandColor": "#1F6F5C",
+    "websiteURL": "https://www.gero.uz/verify/",
+    "privacyPolicyURL": "https://www.gero.uz/verify/privacy/",
+    "supportURL": "https://github.com/kadyrbekovhamit-cyber/gero-verify/issues",
+    "defaultPrompt": [
+      "Check this invoice: 3 units at $45.00 and 1 at $20.50, a $5.00 discount, tax 8.25%. We were billed $155.00.",
+      "Is a $933.33 monthly payment right for $10,000 at 12% a year over 12 months?",
+      "Search known calculation errors in QuantLib before I rely on it."
+    ]
+  },
+  "license": "MIT"
+}

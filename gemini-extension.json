@@ -1,0 +1,11 @@
+{
+  "name": "gero-verify",
+  "version": "1.3.0",
+  "description": "Check invoices, AI token bills, duplicate charges, loan payments and APR, and search known calculation errors in finance and numerics libraries. Read-only, no account.",
+  "mcpServers": {
+    "gero-verify": {
+      "httpUrl": "https://www.gero.uz/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

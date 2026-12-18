@@ -1,0 +1,20 @@
+{
+  "name": "gero",
+  "interface": {
+    "displayName": "GERO"
+  },
+  "plugins": [
+    {
+      "name": "gero-verify",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gero-verify"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

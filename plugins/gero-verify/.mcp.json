@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gero-verify": {
+      "type": "http",
+      "url": "https://www.gero.uz/api/mcp"
+    }
+  }
+}
