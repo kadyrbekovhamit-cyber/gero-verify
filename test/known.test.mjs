@@ -18,7 +18,7 @@ test('search finds by words and filters, get returns the record',()=>{
  assert.equal(s.status,'found');assert.ok(s.results.some(x=>x.id===r.id));assert.equal(s.results[0].wrong,undefined)
  assert.equal(call('search_known_errors',{query:'zzzz-no-such-thing'}).status,'none')
  assert.ok(call('search_known_errors',{project:r.project}).results.every(x=>x.project===r.project))
- assert.equal(call('get_known_error',{id:r.id}).wrong,r.wrong)
+ const g=call('get_known_error',{id:r.id});assert.equal(g.status,'found');assert.equal(g.upstream_status,r.status);assert.equal(g.wrong,r.wrong)
  assert.throws(()=>call('get_known_error',{id:'no-such-id'}),Invalid)
  assert.throws(()=>call('search_known_errors',{query:'x',extra:1}),Invalid)
  assert.throws(()=>call('search_known_errors',{area:'cooking'}),Invalid)
