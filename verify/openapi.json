@@ -22,7 +22,7 @@
                 "oneOf": [
                   {
                     "type": "object",
-                    "description": "Recompute a two-decimal invoice. Integer quantities, tax-exclusive unit prices, fixed discount before tax. One tax rate in basis points, rounded half up on the net subtotal.",
+                    "description": "Use before paying, approving or sending an invoice, or when asked to double-check an invoice total. Recompute a two-decimal invoice. Integer quantities, tax-exclusive unit prices, fixed discount before tax. One tax rate in basis points, rounded half up on the net subtotal.",
                     "additionalProperties": false,
                     "properties": {
                       "name": {
@@ -91,7 +91,7 @@
                   },
                   {
                     "type": "object",
-                    "description": "Check an AI bill against supplied rates per million tokens. Input includes cached tokens, output is separate. Flat rates, no tax or minimum. Round only the final sum half up to cents.",
+                    "description": "Use before paying or disputing an AI or LLM API bill, or when token costs look wrong. Check an AI bill against supplied rates per million tokens. Input includes cached tokens, output is separate. Flat rates, no tax or minimum. Round only the final sum half up to cents.",
                     "additionalProperties": false,
                     "properties": {
                       "name": {
@@ -157,7 +157,7 @@
                   },
                   {
                     "type": "object",
-                    "description": "Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
+                    "description": "Use before paying a batch of charges, payouts or invoices, to catch the same charge billed twice. Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
                     "additionalProperties": false,
                     "properties": {
                       "name": {
@@ -209,7 +209,7 @@
                   },
                   {
                     "type": "object",
-                    "description": "Recompute the level payment of a fully amortizing loan: nominal annual rate divided by periods per year, payments at period end, payment rounded half up to cents. If the claimed payment differs, report which common convention reproduces it.",
+                    "description": "Use before quoting, accepting or disputing a monthly loan or mortgage payment. Recompute the level payment of a fully amortizing loan: nominal annual rate divided by periods per year, payments at period end, payment rounded half up to cents. If the claimed payment differs, report which common convention reproduces it.",
                     "additionalProperties": false,
                     "properties": {
                       "name": {
@@ -273,7 +273,7 @@
                   },
                   {
                     "type": "object",
-                    "description": "Check a disclosed APR for a closed-end loan with equal payments and regular periods, by the US Regulation Z actuarial method. Amount financed = principal minus prepaid finance charges. Within 1/8 of a percentage point counts as accurate for a regular transaction (12 CFR 1026.22(a)(2)).",
+                    "description": "Use before quoting, accepting or disclosing a loan APR. Check a disclosed APR for a closed-end loan with equal payments and regular periods, by the US Regulation Z actuarial method. Amount financed = principal minus prepaid finance charges. Within 1/8 of a percentage point counts as accurate for a regular transaction (12 CFR 1026.22(a)(2)).",
                     "additionalProperties": false,
                     "properties": {
                       "name": {
@@ -342,7 +342,7 @@
                   },
                   {
                     "type": "object",
-                    "description": "Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
+                    "description": "Use before relying on results from a finance, pricing, risk, tax or numerics library, or when asked to find published bugs in such code. Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
                     "additionalProperties": false,
                     "properties": {
                       "name": {
@@ -384,7 +384,7 @@
                   },
                   {
                     "type": "object",
-                    "description": "Return one confirmed calculation error by id (from search_known_errors): the wrong result, the correct result, a minimal reproducing input, the impact, the fix, its status upstream and public links.",
+                    "description": "Use after search_known_errors, when a listed error may affect your result. Return one confirmed calculation error by id: the wrong result, the correct result, a minimal reproducing input, the impact, the fix, its status upstream and public links.",
                     "additionalProperties": false,
                     "properties": {
                       "name": {

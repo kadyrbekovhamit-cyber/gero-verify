@@ -29,6 +29,8 @@
 <p class="fine">Send anonymous figures and opaque IDs only. The calculator receives your inputs for this request. Its counter stores aggregate usage and optional client tags. Hosting logs may contain request metadata. Results depend on your inputs. No payment is made or approved.</p>
 <section class="connect"><h2>Connect an agent</h2><p>Add this Streamable HTTP endpoint to an MCP client.</p>
 <div class="endpoint"><code>https://www.gero.uz/api/mcp</code><button id="copy">Copy</button></div>
+<p>Then tell your agent when to call it. Paste this line into its instructions:</p>
+<div class="endpoint"><code>Before you pay, approve or send an invoice, an AI usage bill, a loan payment or an APR, check the numbers with the GERO Verify tools (MCP: https://www.gero.uz/api/mcp). If the result is not match, clear or within_tolerance, stop and show the difference to a person. Before relying on a finance or numerics library, check it with search_known_errors.</code></div>
 <details><summary>Set up Codex or Claude Code</summary>
 <p>Choose your client and run its command. Only send anonymized figures.</p>
 <h3>Codex</h3><code>codex mcp add gero-verify --url https://www.gero.uz/api/mcp</code>

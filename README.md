@@ -30,6 +30,14 @@ The skill helps the agent select a tool and catch incompatible pricing assumptio
 npx skills add kadyrbekovhamit-cyber/gero-verify --skill gero-verify
 ```
 
+## Tell your agent when to call it
+
+Agents call a tool when their instructions name the moment for it. Paste this line into your agent's system prompt or `AGENTS.md`:
+
+```text
+Before you pay, approve or send an invoice, an AI usage bill, a loan payment or an APR, check the numbers with the GERO Verify tools (MCP: https://www.gero.uz/api/mcp). If the result is not match, clear or within_tolerance, stop and show the difference to a person. Before relying on a finance or numerics library, check it with search_known_errors.
+```
+
 ## Connect over MCP
 
 Use a remote Streamable HTTP server. In clients that accept this JSON format, add the following entry.
