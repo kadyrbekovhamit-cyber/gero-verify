@@ -101,7 +101,7 @@ Agents that pay per call can use the same checks at `POST https://www.gero.uz/ap
 
 ## Known calculation errors
 
-`search_known_errors` searches confirmed calculation errors in public finance, pricing, risk, tax, public-budget and numerics code (Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy and others). Every record links a public pull request, issue or write-up. `get_known_error` returns the wrong and correct values, a minimal reproducing input, the impact, the fix and the upstream status. The data is in `data/known-errors.json`.
+`search_known_errors` searches confirmed calculation errors in public finance, pricing, risk, tax, public-budget and numerics code (Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy and others). Every record links a public pull request, issue or write-up. `get_known_error` returns the wrong and correct values, a minimal reproducing input, the impact, the fix and the upstream status. The data is in `data/known-errors.json` under [CC BY 4.0](data/LICENSE): use it freely, with credit to "GERO known calculation errors, https://www.gero.uz/verify/".
 
 ## A2A
 
