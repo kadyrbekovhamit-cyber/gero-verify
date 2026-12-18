@@ -1,0 +1,2702 @@
+[
+ {
+  "id": "backtesting-py-profit-factor-cash-pnl",
+  "title": "Profit Factor computed from percentage returns instead of cash PnL",
+  "project": "kernc/backtesting.py",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "Profit Factor 7.17; simulation on GOOG lost $128.94",
+  "correct": "Cash Profit Factor 0.066",
+  "example": null,
+  "impact": null,
+  "fix": "Use realized cash PnL for Profit Factor",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/kernc/backtesting.py/pull/1459",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/backtesting-py-profit-factor-cash-pnl.html"
+  },
+  "filed": "2026-12-12"
+ },
+ {
+  "id": "backtesting-py-partial-exit-commission",
+  "title": "Fixed commission charged in full on each partial close",
+  "project": "kernc/backtesting.py",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "Report shows $16 commission; trade log shows -$1",
+  "correct": "$12 commission; actual result +$3",
+  "example": null,
+  "impact": null,
+  "fix": "Allocate the actual entry fee across partial closes",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/kernc/backtesting.py/pull/1460",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/backtesting-py-partial-exit-commission.html"
+  },
+  "filed": "2026-12-12"
+ },
+ {
+  "id": "backtesting-py-sell-only-fee",
+  "title": "Sell-only commission uses the position sign at exit instead of the closing order side",
+  "project": "kernc/backtesting.py",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "Sell-only commission comes out as $0 or $60",
+  "correct": "$30",
+  "example": null,
+  "impact": null,
+  "fix": "Use the closing order side for commission callbacks",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/kernc/backtesting.py/pull/1461",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/backtesting-py-sell-only-fee.html"
+  },
+  "filed": "2026-12-12"
+ },
+ {
+  "id": "gs-quant-beta-cumulative-benchmark",
+  "title": "Report beta, alpha and bull/bear tracking error use cumulative benchmark return in % instead of daily return",
+  "project": "goldmansachs/gs-quant",
+  "publisher": "Goldman Sachs",
+  "area": "risk",
+  "component": "measures_reports (beta, alpha, tracking_error_bull, tracking_error_bear)",
+  "wrong": "Portfolio identical to benchmark gives beta 0.0001 and alpha 0.34",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/goldmansachs/gs-quant/pull/424",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "gs-quant-alpha-regression-reversed",
+  "title": "Alpha regression is run in the reversed direction",
+  "project": "goldmansachs/gs-quant",
+  "publisher": "Goldman Sachs",
+  "area": "risk",
+  "component": "measures_reports",
+  "wrong": "alpha regression reversed",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/goldmansachs/gs-quant/pull/424",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "gs-quant-calmar-treynor-sqrt252",
+  "title": "Calmar and Treynor ratios use (1+r)**sqrt(252) for annualisation",
+  "project": "goldmansachs/gs-quant",
+  "publisher": "Goldman Sachs",
+  "area": "risk",
+  "component": "measures_reports (calmar, treynor)",
+  "wrong": "(1+r)**sqrt(252) annualisation",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/goldmansachs/gs-quant/pull/424",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "gs-quant-beta-nan-pairing",
+  "title": "beta does not use paired observations when values are NaN",
+  "project": "goldmansachs/gs-quant",
+  "publisher": "Goldman Sachs",
+  "area": "risk",
+  "component": "beta",
+  "wrong": "beta computed without pairing observations when NaN present",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/goldmansachs/gs-quant/pull/425",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "gs-quant-product-cov-index-crashes",
+  "title": "product('5d'), cov with a date window and index() on NaN raise errors",
+  "project": "goldmansachs/gs-quant",
+  "publisher": "Goldman Sachs",
+  "area": "numerics",
+  "component": "product, cov, index",
+  "wrong": "product('5d'), cov with a date-window and index() on NaN fail",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/goldmansachs/gs-quant/pull/425",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "gs-quant-max-drawdown-window",
+  "title": "Rolling max_drawdown counts peaks from before the window",
+  "project": "goldmansachs/gs-quant",
+  "publisher": "Goldman Sachs",
+  "area": "risk",
+  "component": "max_drawdown",
+  "wrong": "[100,50,50,50] with window 3 gives -0.5; with window 250 71% of values are wrong, by up to 24 percentage points",
+  "correct": "0 for [100,50,50,50] with window 3 (effective window is 2w-1 instead of w)",
+  "example": "[100,50,50,50], w=3",
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/goldmansachs/gs-quant/pull/423",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "strata-overnight-rate-cutoff-weight",
+  "title": "Rate cut-off in forward overnight compounding takes the day weight one day early",
+  "project": "tradingtechnologies/Strata",
+  "publisher": "Trading Technologies",
+  "area": "pricing",
+  "component": "ForwardOvernightCompoundedRateComputationFn",
+  "wrong": "On a Friday interest is off by two days: -27,820 / +27,832 on 100 million at 5%",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": "Fix accrual factors of the rate cut-off period; test + pricer 3484/3484 pass",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/tradingtechnologies/Strata/pull/2835",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-05"
+ },
+ {
+  "id": "cdm-30e-360-isda-year-fraction",
+  "title": "YearFraction 30E/360 ISDA takes D1 from endDate and always sets D2=30 at termination",
+  "project": "finos/common-domain-model",
+  "publisher": "ISDA/FINOS",
+  "area": "pricing",
+  "component": "YearFraction 30E/360 ISDA",
+  "wrong": "15.03 to 15.09 gives 195 days instead of 180; +166,667 on 100 million at 4%",
+  "correct": "180",
+  "example": "15.03 to 15.09, 100 million, 4%",
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/finos/common-domain-model/pull/5439",
+   "issue": "https://github.com/finos/common-domain-model/issues/5434",
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "cdm-python-isleapyear-nameerror",
+  "title": "finos-cdm Python implementation fails with NameError IsLeapYear",
+  "project": "finos/common-domain-model",
+  "publisher": "ISDA/FINOS",
+  "area": "numerics",
+  "component": "finos-cdm Python",
+  "wrong": "NameError IsLeapYear",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/finos/common-domain-model/issues/5434",
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "cdm-collateral-fx-haircut-twice",
+  "title": "PostedCreditSupportItemAmount applies the FX haircut twice (additional haircut set equal to FX haircut)",
+  "project": "finos/common-domain-model",
+  "publisher": "ISDA/FINOS",
+  "area": "risk",
+  "component": "PostedCreditSupportItemAmount",
+  "wrong": "100 million with haircuts 2/8/1% gives 82 million",
+  "correct": "89 million",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/finos/common-domain-model/pull/5440",
+   "issue": "https://github.com/finos/common-domain-model/issues/5443",
+   "article": "https://www.gero.uz/research/articles/finos-cdm-collateral-equity-swap-cal252-errors.html"
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "cdm-equity-performance-notional",
+  "title": "EquityPerformance computes equity notional from the end price instead of the initial price",
+  "project": "finos/common-domain-model",
+  "publisher": "ISDA/FINOS",
+  "area": "pricing",
+  "component": "EquityPerformance",
+  "wrong": "Price 100 to 110 on 100 million gives 11 million",
+  "correct": "10 million",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/finos/common-domain-model/pull/5441",
+   "issue": "https://github.com/finos/common-domain-model/issues/5444",
+   "article": "https://www.gero.uz/research/articles/finos-cdm-collateral-equity-swap-cal252-errors.html"
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "cdm-check-maturity-lower-bound",
+  "title": "CheckMaturity exclusive lower bound comparison is inverted",
+  "project": "finos/common-domain-model",
+  "publisher": "ISDA/FINOS",
+  "area": "pricing",
+  "component": "CheckMaturity",
+  "wrong": "strict lower bound inverted",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/finos/common-domain-model/pull/5442",
+   "issue": "https://github.com/finos/common-domain-model/issues/5445",
+   "article": null
+  },
+  "filed": "2026-12-04"
+ },
+ {
+  "id": "cdm-cal252-calendar-days",
+  "title": "YearFraction CAL_252 divides calendar days by 252",
+  "project": "finos/common-domain-model",
+  "publisher": "ISDA/FINOS",
+  "area": "pricing",
+  "component": "YearFraction CAL_252",
+  "wrong": "calendar days divided by 252, +45%",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": "Needs a business-day calendar; filed as issue only",
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/finos/common-domain-model/issues/5446",
+   "article": "https://www.gero.uz/research/articles/finos-cdm-collateral-equity-swap-cal252-errors.html"
+  },
+  "filed": "2026-12-05"
+ },
+ {
+  "id": "popmon-ks-prob-nan",
+  "title": "ks_prob returns NaN at z >= 6.81, giving a green traffic light on the strongest drift",
+  "project": "ing-bank/popmon",
+  "publisher": "ING",
+  "area": "statistics",
+  "component": "ks_prob",
+  "wrong": "ks_prob NaN at z>=6.81",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/ing-bank/popmon/pull/299",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "popmon-psi-jsd-counts",
+  "title": "PSI/JSD computed on counts",
+  "project": "ing-bank/popmon",
+  "publisher": "ING",
+  "area": "statistics",
+  "component": "PSI, JSD",
+  "wrong": "PSI and JSD computed on counts",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/ing-bank/popmon/pull/299",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "toad-psi-drops-empty-bin",
+  "title": "PSI drops a bin that is empty in one sample",
+  "project": "amphibian-dev/toad",
+  "publisher": null,
+  "area": "statistics",
+  "component": "PSI",
+  "wrong": "PSI 0.0105",
+  "correct": "infinity / 0.70",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/amphibian-dev/toad/pull/164",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "toad-iv-nan-group",
+  "title": "IV mishandles the NaN group",
+  "project": "amphibian-dev/toad",
+  "publisher": null,
+  "area": "statistics",
+  "component": "IV",
+  "wrong": "IV for NaN group ignored",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/amphibian-dev/toad/pull/164",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "nannyml-wasserstein-extra-1-over-n",
+  "title": "Estimated Wasserstein distance has an extra 1/n; CDF exceeds 1",
+  "project": "NannyML/nannyml",
+  "publisher": "NannyML",
+  "area": "statistics",
+  "component": null,
+  "wrong": "extra 1/n, CDF > 1",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/NannyML/nannyml/pull/457",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "vibe-trading-heston-integral",
+  "title": "heston_price integral truncated at u=200",
+  "project": "HKUDS/Vibe-Trading",
+  "publisher": "HKUDS",
+  "area": "pricing",
+  "component": "heston_price",
+  "wrong": "Short expiries priced up to +73% off",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/HKUDS/Vibe-Trading/pull/2140",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "confidenceinterval-takahashi-delta-method",
+  "title": "Delta-method CIs for F1/precision/recall: wrong covariance p*p.T, macro P/R derivatives and macro F1 formula",
+  "project": "jacobgil/confidenceinterval",
+  "publisher": null,
+  "area": "statistics",
+  "component": "Takahashi delta method",
+  "wrong": "covariance p*p.T, wrong macro P/R derivatives, wrong macro F1 formula",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/jacobgil/confidenceinterval/pull/17",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "chainladder-parallelogram-offgrid-rate-changes",
+  "title": "ParallelogramOLF drops off-grid (mid-month) incremental rate changes",
+  "project": "casact/chainladder-python",
+  "publisher": null,
+  "area": "finance",
+  "component": "ParallelogramOLF",
+  "wrong": "mid-month incremental rate changes disappear from monthly parallelogram",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/casact/chainladder-python/pull/1491",
+   "issue": "https://github.com/casact/chainladder-python/issues/1492",
+   "article": null
+  },
+  "filed": "2026-10-16"
+ },
+ {
+  "id": "statsmodels-sqrtcc-ratio-exposures",
+  "title": "confint_poisson_2indep sqrtcc ratio ignores exposures and uses crit instead of crit squared",
+  "project": "statsmodels/statsmodels",
+  "publisher": null,
+  "area": "statistics",
+  "component": "confint_poisson_2indep",
+  "wrong": "exposures ignored; crit used instead of crit^2",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/statsmodels/statsmodels/pull/10660",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "pyfolio-drawdown-no-initial-peak",
+  "title": "Drawdown table and underwater plot ignore starting capital as a peak",
+  "project": "stefan-jansen/pyfolio-reloaded",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "drawdown table / underwater without initial peak",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/stefan-jansen/pyfolio-reloaded/pull/114",
+   "issue": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/113",
+   "article": null
+  },
+  "filed": "2026-11-01"
+ },
+ {
+  "id": "quantstats-monte-carlo-initial-peak",
+  "title": "Monte Carlo drawdown and bust probability omit initial wealth (initial peak)",
+  "project": "ranaroussi/quantstats",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "initial peak missing in Monte Carlo",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/ranaroussi/quantstats/pull/597",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-12"
+ },
+ {
+  "id": "quantstats-monte-carlo-sharpe-first-return",
+  "title": "Monte Carlo Sharpe drops the first observation",
+  "project": "ranaroussi/quantstats",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "first return dropped in Sharpe",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/ranaroussi/quantstats/pull/598",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-12"
+ },
+ {
+  "id": "quantstats-first-drawdown-period",
+  "title": "Drawdown details miss a period that starts on the first observation",
+  "project": "ranaroussi/quantstats",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "first drawdown period missing",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/ranaroussi/quantstats/pull/577",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-16"
+ },
+ {
+  "id": "quantstats-recovery-factor-sign",
+  "title": "recovery_factor loses the sign of excess total return",
+  "project": "ranaroussi/quantstats",
+  "publisher": null,
+  "area": "finance",
+  "component": "recovery_factor",
+  "wrong": "sign of Recovery Factor wrong",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/ranaroussi/quantstats/pull/578",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-16"
+ },
+ {
+  "id": "riskfolio-bop-shrinkage-denominator",
+  "title": "BOP shrinkage target coefficient uses the wrong denominator",
+  "project": "dcajasn/Riskfolio-Lib",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "BOP shrinkage target coefficient denominator",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/dcajasn/Riskfolio-Lib/pull/265",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "riskfolio-augmented-bl-joint-prior",
+  "title": "Augmented Black-Litterman historical prior does not retain the joint asset-factor state",
+  "project": "dcajasn/Riskfolio-Lib",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "historical prior not joint asset-factor in all view modes",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/dcajasn/Riskfolio-Lib/pull/267",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "empyrical-constant-returns-sharpe",
+  "title": "Constant nonzero returns give a finite Sharpe ratio from rounding instead of zero dispersion",
+  "project": "stefan-jansen/empyrical-reloaded",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "finite Sharpe for constant returns",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/stefan-jansen/empyrical-reloaded/pull/124",
+   "issue": "https://github.com/stefan-jansen/empyrical-reloaded/issues/123",
+   "article": null
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "pypfopt-lp-portfolio-ticker-order",
+  "title": "lp_portfolio price alignment fails when ticker orders differ",
+  "project": "PyPortfolio/PyPortfolioOpt",
+  "publisher": null,
+  "area": "finance",
+  "component": "lp_portfolio",
+  "wrong": "price alignment wrong when ticker orders differ",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/PyPortfolio/PyPortfolioOpt/pull/767",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "pypfopt-bl-excess-return-inversion",
+  "title": "Black-Litterman weights: excess-return inversion and singular fallback",
+  "project": "PyPortfolio/PyPortfolioOpt",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "excess-return inversion and singular fallback in BL weights",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/PyPortfolio/PyPortfolioOpt/pull/769",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "pypfopt-fully-invested-risk-lower-bound",
+  "title": "Fully-invested risk lower bound applied to market-neutral portfolios, which are rejected",
+  "project": "PyPortfolio/PyPortfolioOpt",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "market-neutral portfolios rejected by fully-invested risk bound",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/PyPortfolio/PyPortfolioOpt/pull/770",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "pypfopt-missing-observations-as-zero",
+  "title": "Missing observations treated as zero returns in shrinkage and semicovariance",
+  "project": "PyPortfolio/PyPortfolioOpt",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "missing observations treated as zero returns",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/PyPortfolio/PyPortfolioOpt/pull/771",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "opencv-pnp-rodrigues-sqpnp-rq",
+  "title": "PnP, Rodrigues, SQPnP and RQ calculation errors (five draft PRs 30481-30485)",
+  "project": "opencv/opencv",
+  "publisher": null,
+  "area": "numerics",
+  "component": null,
+  "wrong": "PnP, Rodrigues, SQPnP, RQ errors; five PRs, details per PR not in map",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/opencv/opencv/pull/30481",
+   "issue": null,
+   "article": null
+  },
+  "filed": null
+ },
+ {
+  "id": "poselib-degenerate-poses",
+  "title": "Degenerate pose cases (rig-frame singularities) in generalized and upright pose solvers",
+  "project": "PoseLib/PoseLib",
+  "publisher": null,
+  "area": "numerics",
+  "component": null,
+  "wrong": "degenerate poses",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/PoseLib/PoseLib/pull/217",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-23"
+ },
+ {
+  "id": "tax-calculator-schedule-d-amt",
+  "title": "Schedule D and AMT calculations differ from current law (3 of 4 items confirmed as real errors)",
+  "project": "PSLmodels/Tax-Calculator",
+  "publisher": "PSLmodels",
+  "area": "tax",
+  "component": null,
+  "wrong": "Schedule D and AMT errors",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": "Maintainer fixed it himself in merged #3198",
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/PSLmodels/Tax-Calculator/pull/3196",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-25"
+ },
+ {
+  "id": "statsmodels-mantel-haenszel-continuity",
+  "title": "Mantel-Haenszel continuity correction overshoots",
+  "project": "statsmodels/statsmodels",
+  "publisher": null,
+  "area": "statistics",
+  "component": null,
+  "wrong": "Mantel-Haenszel continuity correction",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/statsmodels/statsmodels/pull/10551",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-24"
+ },
+ {
+  "id": "statsmodels-power-solver-nct-tails",
+  "title": "power solver roots not validated; noncentral-t NaN tails",
+  "project": "statsmodels/statsmodels",
+  "publisher": null,
+  "area": "statistics",
+  "component": null,
+  "wrong": "power solver roots, nct tails",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/statsmodels/statsmodels/pull/10552",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-24"
+ },
+ {
+  "id": "statsmodels-survfunc-quantile-ties",
+  "title": "SurvfuncRight.quantile (median) wrong at exact ties",
+  "project": "statsmodels/statsmodels",
+  "publisher": null,
+  "area": "statistics",
+  "component": "SurvfuncRight.quantile",
+  "wrong": "median 6 instead of 7",
+  "correct": "7",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/statsmodels/statsmodels/pull/10648",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-30"
+ },
+ {
+  "id": "statsmodels-hall-wellner-n-risk",
+  "title": "Hall-Wellner band uses n_risk instead of n",
+  "project": "statsmodels/statsmodels",
+  "publisher": null,
+  "area": "statistics",
+  "component": null,
+  "wrong": "coverage 87% instead of 95%",
+  "correct": "95% coverage",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/statsmodels/statsmodels/pull/10649",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-30"
+ },
+ {
+  "id": "statsmodels-phreg-drops-weights-event",
+  "title": "PHReg silently drops weights= and event= keyword arguments",
+  "project": "statsmodels/statsmodels",
+  "publisher": null,
+  "area": "statistics",
+  "component": "PHReg",
+  "wrong": "IPTW hazard ratio 2.01",
+  "correct": "0.865",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/statsmodels/statsmodels/pull/10650",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-30"
+ },
+ {
+  "id": "lifelines-fixed-time-variance",
+  "title": "Variance at a fixed time computed incorrectly between event times",
+  "project": "CamDavidsonPilon/lifelines",
+  "publisher": null,
+  "area": "statistics",
+  "component": null,
+  "wrong": "variance in fixed-time comparison between event times",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/CamDavidsonPilon/lifelines/pull/1709",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-24"
+ },
+ {
+  "id": "lifelines-median-survival-off-by-one",
+  "title": "Median survival time shifts by one event when S(t) equals q",
+  "project": "CamDavidsonPilon/lifelines",
+  "publisher": null,
+  "area": "statistics",
+  "component": "qth_survival_time",
+  "wrong": "6 patients 1..6: median 4 (S=0.5000000000000001)",
+  "correct": "3",
+  "example": "6 patients, times 1..6",
+  "impact": null,
+  "fix": "Tolerance sqrt(eps) as in R",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/CamDavidsonPilon/lifelines/pull/1715",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-30"
+ },
+ {
+  "id": "pvlib-dst-hour-angle",
+  "title": "Hour angle and geometric event conversion wrong on DST transition days",
+  "project": "pvlib/pvlib-python",
+  "publisher": null,
+  "area": "numerics",
+  "component": null,
+  "wrong": "hour angle on DST days",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/pvlib/pvlib-python/pull/2923",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-24"
+ },
+ {
+  "id": "luxon-interval-count-dst",
+  "title": "Interval.count wrong across skipped local midnights (DST)",
+  "project": "moment/luxon",
+  "publisher": null,
+  "area": "numerics",
+  "component": "Interval.count",
+  "wrong": "Interval.count under DST",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/moment/luxon/pull/1830",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-25"
+ },
+ {
+  "id": "luxon-fractional-months",
+  "title": "Fractional month and quarter differences not anchored to the original start",
+  "project": "moment/luxon",
+  "publisher": null,
+  "area": "numerics",
+  "component": null,
+  "wrong": "fractional months",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/moment/luxon/pull/1831",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-25"
+ },
+ {
+  "id": "formulajs-seven-formula-errors",
+  "title": "Seven PRs: null in statistics, RATE, DATEDIF, WEEKNUM, YEARFRAC, NETWORKDAYS, DISC (PR-to-bug mapping not in map)",
+  "project": "formulajs/formulajs",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "null in statistical ranges, RATE, DATEDIF, WEEKNUM, YEARFRAC, NETWORKDAYS, DISC",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/formulajs/formulajs/pull/258",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-24"
+ },
+ {
+  "id": "decimaljs-log-rounding",
+  "title": "log2 and log10 rounding wrong across long guard-digit runs",
+  "project": "MikeMcl/decimal.js",
+  "publisher": null,
+  "area": "numerics",
+  "component": null,
+  "wrong": "log2/log10 rounding",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/MikeMcl/decimal.js/pull/271",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-25"
+ },
+ {
+  "id": "ethersjs-fixednumber-negative",
+  "title": "FixedNumber rounding wrong for negative values",
+  "project": "ethers-io/ethers.js",
+  "publisher": null,
+  "area": "numerics",
+  "component": "FixedNumber",
+  "wrong": "FixedNumber negative values",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/ethers-io/ethers.js/pull/5207",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-25"
+ },
+ {
+  "id": "loan-calculator-iof-grossup",
+  "title": "IOF gross-up fails net-principal reconstruction for progressive and constant schedules",
+  "project": "yanomateus/loan-calculator",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "IOF grossup",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/yanomateus/loan-calculator/pull/18",
+   "issue": "https://github.com/yanomateus/loan-calculator/issues/15",
+   "article": null
+  },
+  "filed": "2026-10-25"
+ },
+ {
+  "id": "loan-calculator-irr-derivative",
+  "title": "IRR derivative crashes for one repayment",
+  "project": "yanomateus/loan-calculator",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "IRR derivative",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/yanomateus/loan-calculator/pull/17",
+   "issue": "https://github.com/yanomateus/loan-calculator/issues/16",
+   "article": null
+  },
+  "filed": "2026-10-25"
+ },
+ {
+  "id": "actuarialmath-multiple-errors",
+  "title": "Ten filed items (PR #2 to issue #11, plus PR #12): UDD density at fractional ages, Uniform.E_x variance selector and others",
+  "project": "terence-lim/actuarialmath",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "details per item not in map",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/terence-lim/actuarialmath/pull/2",
+   "issue": "https://github.com/terence-lim/actuarialmath/issues/11",
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "policyengine-us-tips-overtime-separate",
+  "title": "Tips/overtime deductions wrongly allowed for SEPARATE filers",
+  "project": "PolicyEngine/policyengine-us",
+  "publisher": "PolicyEngine",
+  "area": "tax",
+  "component": null,
+  "wrong": "deductions for SEPARATE filers",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/PolicyEngine/policyengine-us/pull/10393",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/policyengine-us-tips-overtime-fix.html"
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "policyengine-us-phaseout-steps",
+  "title": "Phase-out not applied in whole $1,000 steps",
+  "project": "PolicyEngine/policyengine-us",
+  "publisher": "PolicyEngine",
+  "area": "tax",
+  "component": null,
+  "wrong": "phase-out not in whole $1000 steps",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/PolicyEngine/policyengine-us/pull/10393",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/policyengine-us-tips-overtime-fix.html"
+  },
+  "filed": "2026-10-22"
+ },
+ {
+  "id": "onnx-groupnorm-docs-divisibility",
+  "title": "GroupNormalization docs reverse the channel/group divisibility condition",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": null,
+  "wrong": "divisibility condition reversed",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/onnx/onnx/issues/8422",
+   "article": null
+  },
+  "filed": "2026-09-06"
+ },
+ {
+  "id": "onnx-logsoftmax-sce-stability",
+  "title": "Reference LogSoftmax and SoftmaxCrossEntropyLoss numerically unstable",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": null,
+  "wrong": "unstable LogSoftmax / SoftmaxCrossEntropyLoss",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8423",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-06"
+ },
+ {
+  "id": "onnx-lpnormalization-abs",
+  "title": "Reference LpNormalization does not use absolute values",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "LpNormalization",
+  "wrong": "absolute values missing",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8427",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-07"
+ },
+ {
+  "id": "onnx-nllloss-ignored-targets",
+  "title": "Reference NLLLoss includes ignored targets in the mean",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "NLLLoss",
+  "wrong": "ignored targets counted in mean",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8433",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-08"
+ },
+ {
+  "id": "onnx-onehot-arithmetic",
+  "title": "Reference OneHot selects values with arithmetic",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "OneHot",
+  "wrong": "OneHot via arithmetic",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8434",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-08"
+ },
+ {
+  "id": "onnx-normalization-stash-precision",
+  "title": "Reference normalization ignores stash precision",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": null,
+  "wrong": "stash precision not honored",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8439",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "onnx-reducelogsumexp-infinities",
+  "title": "Reference ReduceLogSumExp does not preserve infinite results",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "ReduceLogSumExp",
+  "wrong": "infinities lost",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8441",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "onnx-batchnorm-opset9",
+  "title": "Reference BatchNormalization opset 9 modes mishandled; saved_var must be variance per schema",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "BatchNormalization",
+  "wrong": "densenet121 error 50,460 ULP",
+  "correct": "8 ULP",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8442",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "onnx-gatherelements-subshapes",
+  "title": "Reference GatherElements does not support subshapes",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "GatherElements",
+  "wrong": "GatherElements subshapes",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8444",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "onnx-normalizer-max-semantics",
+  "title": "Normalizer MAX: spec, reference and ONNX Runtime disagree (our PR divides by max|x| while the schema says signed max(X))",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "ai.onnx.ml::Normalizer",
+  "wrong": "conflicting MAX semantics",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8450",
+   "issue": "https://github.com/onnx/onnx/issues/8452",
+   "article": null
+  },
+  "filed": "2026-09-12"
+ },
+ {
+  "id": "onnx-lpnormalization-float16-range",
+  "title": "LpNormalization float16 overflows in finite range",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "LpNormalization",
+  "wrong": "float16 overflow at 65 520",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8454",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "onnx-reducel2-finite-range",
+  "title": "ReduceL2 overflows finite range",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "ReduceL2",
+  "wrong": "finite range loss",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8455",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "onnx-reducemean-finite-range",
+  "title": "ReduceMean overflows finite range",
+  "project": "onnx/onnx",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "ReduceMean",
+  "wrong": "finite-range overflow",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/onnx/onnx/pull/8456",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "onnxruntime-float16-quantizelinear-rounding",
+  "title": "float16 QuantizeLinear rounding wrong on CPU",
+  "project": "microsoft/onnxruntime",
+  "publisher": "Microsoft",
+  "area": "ml-numerics",
+  "component": "QuantizeLinear",
+  "wrong": "float16 rounding on CPU",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/microsoft/onnxruntime/pull/32452",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-05"
+ },
+ {
+  "id": "onnxruntime-normalizer-overflow",
+  "title": "Normalizer overflow and underflow",
+  "project": "microsoft/onnxruntime",
+  "publisher": "Microsoft",
+  "area": "ml-numerics",
+  "component": "Normalizer",
+  "wrong": "overflow/underflow",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/microsoft/onnxruntime/pull/32573",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "onnxruntime-lpnormalization-finite-range",
+  "title": "LpNormalization finite-range loss",
+  "project": "microsoft/onnxruntime",
+  "publisher": "Microsoft",
+  "area": "ml-numerics",
+  "component": "LpNormalization",
+  "wrong": "finite-range loss",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/microsoft/onnxruntime/pull/32574",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "onnxruntime-reducel2-finite-range",
+  "title": "CPU ReduceL2 finite-range handling",
+  "project": "microsoft/onnxruntime",
+  "publisher": "Microsoft",
+  "area": "ml-numerics",
+  "component": "ReduceL2",
+  "wrong": "finite-range handling",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/microsoft/onnxruntime/pull/32575",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "onnxruntime-reducemean-overflow",
+  "title": "CPU ReduceMean finite-range overflow",
+  "project": "microsoft/onnxruntime",
+  "publisher": "Microsoft",
+  "area": "ml-numerics",
+  "component": "ReduceMean",
+  "wrong": "finite-range overflow",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/microsoft/onnxruntime/pull/32576",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "swift-numerics-complex-reciprocal",
+  "title": "Complex.reciprocal can be non-nil when reciprocal multiplication differs",
+  "project": "apple/swift-numerics",
+  "publisher": "Apple",
+  "area": "numerics",
+  "component": "Complex.reciprocal",
+  "wrong": "reciprocal non-nil although multiplication differs",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/apple/swift-numerics/issues/346",
+   "article": null
+  },
+  "filed": "2026-09-05"
+ },
+ {
+  "id": "swift-numerics-cosh-sinh-signs",
+  "title": "Complex.cosh/sinh use wrong component signs for large negative real parts",
+  "project": "apple/swift-numerics",
+  "publisher": "Apple",
+  "area": "numerics",
+  "component": "Complex.cosh, Complex.sinh",
+  "wrong": "wrong signs",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/apple/swift-numerics/pull/344",
+   "issue": "https://github.com/apple/swift-numerics/issues/347",
+   "article": null
+  },
+  "filed": "2026-09-04"
+ },
+ {
+  "id": "nntrainer-uint8-affine-qparams",
+  "title": "Automatic UINT8 affine qparams use scale * min, causing silent error",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "UINT8 affine qparams",
+  "wrong": "scale * min",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/nntrainer/nntrainer/pull/4331",
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4324",
+   "article": null
+  },
+  "filed": "2026-09-05"
+ },
+ {
+  "id": "nntrainer-uint4-dequantization",
+  "title": "UINT4 affine dequantization throws before zero-point handling",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": null,
+  "wrong": "UINT4 dequantization",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4325",
+   "article": null
+  },
+  "filed": "2026-09-03"
+ },
+ {
+  "id": "nntrainer-unary-layers-chain-rule",
+  "title": "Five unary layers discard chain-rule operations in calcDerivative",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "calcDerivative",
+  "wrong": "chain rule lost",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4326",
+   "article": null
+  },
+  "filed": "2026-09-04"
+ },
+ {
+  "id": "nntrainer-kld-label-mutation",
+  "title": "KLD calcDerivative mutates the stored label and alternates gradient sign",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "KLD calcDerivative",
+  "wrong": "label mutated; gradient sign alternates",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4328",
+   "article": null
+  },
+  "filed": "2026-09-04"
+ },
+ {
+  "id": "nntrainer-loss-scale-skipped",
+  "title": "Four loss layers skip loss_scale in calcDerivative",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "calcDerivative",
+  "wrong": "loss_scale skipped",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4329",
+   "article": null
+  },
+  "filed": "2026-09-04"
+ },
+ {
+  "id": "nntrainer-reducemean-no-axis",
+  "title": "ReduceMean without axis throws instead of reducing",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "ReduceMean",
+  "wrong": "throws without axis",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4332",
+   "article": null
+  },
+  "filed": "2026-09-06"
+ },
+ {
+  "id": "nntrainer-causal-mask-rectangular",
+  "title": "Causal mask admits future values for rectangular score shapes",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": null,
+  "wrong": "causal mask wrong for rectangular shapes",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4333",
+   "article": null
+  },
+  "filed": "2026-09-07"
+ },
+ {
+  "id": "nntrainer-divide-backward-float32",
+  "title": "DivideLayer backward loses finite denominator gradients through float32",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "DivideLayer",
+  "wrong": "backward through float32",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4336",
+   "article": null
+  },
+  "filed": "2026-09-14"
+ },
+ {
+  "id": "nntrainer-split-layer-incremental",
+  "title": "SplitLayer width-axis incremental execution omits channels",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "SplitLayer",
+  "wrong": "incremental execution omits channel",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4337",
+   "article": null
+  },
+  "filed": "2026-09-15"
+ },
+ {
+  "id": "nntrainer-centroidknn-unobserved-classes",
+  "title": "CentroidKNN assigns positive scores to unobserved classes",
+  "project": "nntrainer/nntrainer",
+  "publisher": "Samsung",
+  "area": "ml-numerics",
+  "component": "CentroidKNN",
+  "wrong": "positive scores for unobserved classes",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/nntrainer/nntrainer/issues/4341",
+   "article": null
+  },
+  "filed": "2026-09-19"
+ },
+ {
+  "id": "financepy-calculus-final-exdiv",
+  "title": "CALCULUS redemption wrong in the final ex-dividend period",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "CALCULUS redemption, final ex-dividend",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/254",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "financepy-exdiv-coupon-flag",
+  "title": "Ex-dividend coupon flag ignored in the final bond period",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "ex-dividend coupon flag",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/255",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "financepy-face-scaled-accrued",
+  "title": "Accrued interest not scaled by face in bond cash values",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "accrued interest not face-scaled",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/256",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "financepy-mortgage-zero-rate",
+  "title": "Mortgage repayments unstable at zero and small rates",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "zero-rate repayments",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/257",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "financepy-vector-pricing-expiries",
+  "title": "Vector option pricing wrong for distinct expiries",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "vector pricing with different expiries",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/258",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "financepy-act365l-no-ref-end",
+  "title": "Act/365L fails when reference end date is omitted",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "Act/365L without reference end date",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/259",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "financepy-fx-digital-payout-currency",
+  "title": "FX digital option valued in the wrong payout currency",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "FX digital valuation",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "closed",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/260",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "financepy-baw-zero-rates",
+  "title": "Barone-Adesi-Whaley pricing unstable at zero rates",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "BAW at zero rates",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/261",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-13"
+ },
+ {
+  "id": "financepy-cash-settled-pv01",
+  "title": "cash_settled_pv01 skips a real payment when valued on or before the effective date",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": "cash_settled_pv01",
+  "wrong": "skips a real payment",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/271",
+   "issue": "https://github.com/domokane/FinancePy/issues/262",
+   "article": null
+  },
+  "filed": "2026-09-20"
+ },
+ {
+  "id": "financepy-merton-firm-units",
+  "title": "MertonFirmMkt calibration changes when monetary inputs use different units",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": "MertonFirmMkt",
+  "wrong": "calibration depends on units",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/263",
+   "article": null
+  },
+  "filed": "2026-09-15"
+ },
+ {
+  "id": "financepy-cir-zero-price-overflow",
+  "title": "CIR zero_price with tiny volatility gives 2.24e96",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": "zero_price (CIR)",
+  "wrong": "2.24e96",
+  "correct": "0.68827",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/264",
+   "article": null
+  },
+  "filed": "2026-09-15"
+ },
+ {
+  "id": "financepy-adjusted-binomial-negative-prob",
+  "title": "Adjusted-binomial support rounding produces negative probabilities",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "negative probabilities",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/265",
+   "article": null
+  },
+  "filed": "2026-09-15"
+ },
+ {
+  "id": "financepy-double-no-touch",
+  "title": "Double no-touch series truncation produces prices outside the cash-pay range",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "prices outside payout range",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "closed",
+  "links": {
+   "pr": "https://github.com/domokane/FinancePy/pull/270",
+   "issue": "https://github.com/domokane/FinancePy/issues/266",
+   "article": null
+  },
+  "filed": "2026-09-17"
+ },
+ {
+  "id": "financepy-bondzero-duration-twice",
+  "title": "BondZero.modified_duration applies the basis-point conversion twice",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": "BondZero.modified_duration",
+  "wrong": "duration x2",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/267",
+   "article": null
+  },
+  "filed": "2026-09-16"
+ },
+ {
+  "id": "financepy-bondannuity-face-state",
+  "title": "BondAnnuity price and payment amounts depend on prior face requests",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": "BondAnnuity",
+  "wrong": "state dependence on face",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/268",
+   "article": null
+  },
+  "filed": "2026-09-16"
+ },
+ {
+  "id": "financepy-vasicek-small-mean-reversion",
+  "title": "Vasicek zero_price loses the small-positive-mean-reversion limit",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": "zero_price (Vasicek)",
+  "wrong": "limit lost",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/269",
+   "article": null
+  },
+  "filed": "2026-09-16"
+ },
+ {
+  "id": "financepy-floating-lookback-overflow",
+  "title": "Floating lookback options overflow for finite low-volatility inputs",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "overflow at low volatility",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/272",
+   "article": null
+  },
+  "filed": "2026-09-20"
+ },
+ {
+  "id": "financepy-merton-jump-diffusion",
+  "title": "MertonJumpDiffusion loses positive option values for some Poisson starts",
+  "project": "domokane/FinancePy",
+  "publisher": null,
+  "area": "pricing",
+  "component": "MertonJumpDiffusion",
+  "wrong": "positive values lost",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/domokane/FinancePy/issues/273",
+   "article": null
+  },
+  "filed": "2026-09-23"
+ },
+ {
+  "id": "quantlib-zero-stddev-itm-probabilities",
+  "title": "ITM probabilities wrong at zero standard deviation in Black/Bachelier helpers; cap/floor optionletsDelta also affected",
+  "project": "lballabio/QuantLib",
+  "publisher": null,
+  "area": "pricing",
+  "component": null,
+  "wrong": "zero-stddev asset ITM probabilities wrong",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/lballabio/QuantLib/pull/2797",
+   "issue": "https://github.com/lballabio/QuantLib/issues/2794",
+   "article": null
+  },
+  "filed": "2026-09-15"
+ },
+ {
+  "id": "fineract-nop-invert-pmt",
+  "title": "nop function does not invert pmt",
+  "project": "apache/fineract",
+  "publisher": "Apache Software Foundation",
+  "area": "finance",
+  "component": "nop",
+  "wrong": "nop vs pmt",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/apache/fineract/pull/6409",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-07"
+ },
+ {
+  "id": "mlflow-ndcg-id-collisions",
+  "title": "ndcg_at_k creates relevance through duplicate document-ID collisions",
+  "project": "mlflow/mlflow",
+  "publisher": null,
+  "area": "ml-numerics",
+  "component": "ndcg_at_k",
+  "wrong": "document ID collisions",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/mlflow/mlflow/pull/26041",
+   "issue": "https://github.com/mlflow/mlflow/issues/25965",
+   "article": null
+  },
+  "filed": "2026-09-21"
+ },
+ {
+  "id": "amortization-small-rates",
+  "title": "Amortization amount fails for very small positive rates (cancellation, ZeroDivisionError)",
+  "project": "roniemartinez/amortization",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "ZeroDivisionError / cancellation",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/roniemartinez/amortization/pull/315",
+   "issue": "https://github.com/roniemartinez/amortization/issues/314",
+   "article": null
+  },
+  "filed": "2026-09-27"
+ },
+ {
+  "id": "pyloan-annuity-overridden-by-balloon",
+  "title": "Explicit annuity payment is overridden by the final balloon payment",
+  "project": "darius-lesch/pyloan",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "annuity overridden",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/darius-lesch/pyloan/issues/70",
+   "article": null
+  },
+  "filed": "2026-09-18"
+ },
+ {
+  "id": "bond-pricing-annuity-immediate-start",
+  "title": "annuity_instalment ignores immediate_start",
+  "project": "jrvarma/bond_pricing",
+  "publisher": null,
+  "area": "finance",
+  "component": "annuity_instalment",
+  "wrong": "immediate_start ignored",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_closed",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/jrvarma/bond_pricing/issues/8",
+   "article": null
+  },
+  "filed": "2026-09-23"
+ },
+ {
+  "id": "penaltyblog-arbitrage-hedge-partial",
+  "title": "arbitrage_hedge partial mode reports zero worst-case profit",
+  "project": "martineastwood/penaltyblog",
+  "publisher": null,
+  "area": "finance",
+  "component": "arbitrage_hedge",
+  "wrong": "zero worst-case profit",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/martineastwood/penaltyblog/issues/50",
+   "article": null
+  },
+  "filed": "2026-10-04"
+ },
+ {
+  "id": "moneyphp-allocation-remainders",
+  "title": "Allocation remainders wrong for large amounts",
+  "project": "moneyphp/money",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "large-amount allocation remainders",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/moneyphp/money/pull/832",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-05"
+ },
+ {
+  "id": "dinero-todecimal-base",
+  "title": "toDecimal accepts non-decimal scalar bases divisible by ten",
+  "project": "dinerojs/dinero.js",
+  "publisher": null,
+  "area": "finance",
+  "component": "toDecimal",
+  "wrong": "toDecimal base guard",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/dinerojs/dinero.js/pull/891",
+   "issue": "https://github.com/dinerojs/dinero.js/issues/889",
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "dinero-allocate-unsafe-intermediate",
+  "title": "allocate can misallocate safe integers after an unsafe intermediate product",
+  "project": "dinerojs/dinero.js",
+  "publisher": null,
+  "area": "finance",
+  "component": "allocate",
+  "wrong": "misallocation",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/dinerojs/dinero.js/issues/892",
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "pyxirr-nl-daycount",
+  "title": "NL day-count additivity broken at leap-day boundaries",
+  "project": "Anexen/pyxirr",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "NL day-count",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/Anexen/pyxirr/pull/76",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "pyxirr-annuity-due",
+  "title": "Payment identity broken in the first annuity-due period",
+  "project": "Anexen/pyxirr",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "annuity-due",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/Anexen/pyxirr/pull/77",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "pyxirr-vector-rate-unconverged",
+  "title": "Vector RATE returns unconverged iterates and fails at zero starting guess",
+  "project": "Anexen/pyxirr",
+  "publisher": null,
+  "area": "finance",
+  "component": "RATE",
+  "wrong": "117/255 cases passing before fix",
+  "correct": "255/255 after fix",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/Anexen/pyxirr/issues/78",
+   "article": null
+  },
+  "filed": "2026-09-15"
+ },
+ {
+  "id": "pyliferisk-tqxn-deferred",
+  "title": "tqxn deferred mortality interval calculation wrong",
+  "project": "franciscogarate/pyliferisk",
+  "publisher": null,
+  "area": "finance",
+  "component": "tqxn",
+  "wrong": "deferred mortality interval",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/franciscogarate/pyliferisk/pull/15",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "pyliferisk-deferred-monthly-annuities",
+  "title": "Fractional adjustment wrong for deferred monthly annuities",
+  "project": "franciscogarate/pyliferisk",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "fractional adjustment",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/franciscogarate/pyliferisk/pull/16",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "pyliferisk-geometric-annuities-mortality",
+  "title": "Mortality assumptions not preserved in geometric annuities and insurance",
+  "project": "franciscogarate/pyliferisk",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "mortality assumptions lost",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "fixed_upstream",
+  "links": {
+   "pr": "https://github.com/franciscogarate/pyliferisk/pull/17",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-14"
+ },
+ {
+  "id": "strata-normal-implied-vol-zero",
+  "title": "Normal implied volatility returns zero for a positive ATM price with certain guesses",
+  "project": "OpenGamma/Strata",
+  "publisher": "OpenGamma",
+  "area": "pricing",
+  "component": null,
+  "wrong": "zero implied vol for positive price",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/tradingtechnologies/Strata/pull/2825",
+   "issue": "https://github.com/OpenGamma/Strata/issues/2796",
+   "article": null
+  },
+  "filed": "2026-11-10"
+ },
+ {
+  "id": "strata-priceadjoint2-nan-hessian",
+  "title": "priceAdjoint2 returns NaN Hessian at zero volatility away from ATM",
+  "project": "OpenGamma/Strata",
+  "publisher": "OpenGamma",
+  "area": "pricing",
+  "component": "priceAdjoint2",
+  "wrong": "NaN Hessian",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/OpenGamma/Strata/issues/2797",
+   "article": null
+  },
+  "filed": "2026-09-18"
+ },
+ {
+  "id": "loan-schedule-actual-actual",
+  "title": "Multi-year actual/actual interest accrual wrong",
+  "project": "LordZardeck/loan-schedule",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "actual/actual accrual",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/LordZardeck/loan-schedule/pull/3",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-09-09"
+ },
+ {
+  "id": "curo-fortnightly-dates",
+  "title": "Fortnightly payment dates collapse; Appendix J partial period wrong",
+  "project": "andrewmurphy353/curo_python",
+  "publisher": null,
+  "area": "finance",
+  "component": null,
+  "wrong": "fortnightly dates, Appendix J",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/andrewmurphy353/curo_python/issues/2",
+   "article": null
+  },
+  "filed": "2026-10-05"
+ },
+ {
+  "id": "go-financial-rate-newton-derivative",
+  "title": "Rate: Newton derivative lacks the pmt factor",
+  "project": "razorpay/go-financial",
+  "publisher": "Razorpay",
+  "area": "finance",
+  "component": "Rate",
+  "wrong": "missing pmt factor in derivative",
+  "correct": null,
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "issue_open",
+  "links": {
+   "pr": null,
+   "issue": "https://github.com/razorpay/go-financial/issues/49",
+   "article": null
+  },
+  "filed": "2026-10-14"
+ },
+ {
+  "id": "coremltools-shared-conv-bias",
+  "title": "Shared constant mutated in convolution bias fusion",
+  "project": "apple/coremltools",
+  "publisher": "Apple",
+  "area": "ml-numerics",
+  "component": null,
+  "wrong": "shared conv bias; Mac CPU 256 before fix",
+  "correct": "Mac CPU 0 after fix (not measured on iPhone)",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/apple/coremltools/pull/2901",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-10-16"
+ },
+ {
+  "id": "neqsim-iso6976-decane-molar-mass",
+  "title": "n-decane molar mass in ISO6976constants2016.csv is 42.28168 instead of 142.28168",
+  "project": "equinor/neqsim",
+  "publisher": "Equinor",
+  "area": "numerics",
+  "component": "ISO6976constants2016.csv",
+  "wrong": "nC10 MolarMass 42.28168; calculated value 16.068699",
+  "correct": "142.28168; calculated value 16.168699",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/equinor/neqsim/pull/4920",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/neqsim-iso6976-2016-decane-molar-mass.html"
+  },
+  "filed": "2026-11-07"
+ },
+ {
+  "id": "mlx-fp-qmm-accumulation",
+  "title": "CPU quantized_matmul / gather_qmm in mxfp4, nvfp4, mxfp8 accumulate sums in bf16/fp16",
+  "project": "ml-explore/mlx",
+  "publisher": "Apple",
+  "area": "ml-numerics",
+  "component": "fp_qmm, fp_qmm_t in mlx/backend/cpu/quantized.cpp",
+  "wrong": "bf16 K=4096 mxfp4 CPU error 2.6e-2; without transpose 1.4e-1",
+  "correct": "3.0e-3 (GPU 3.1e-3); without transpose 2.4e-3",
+  "example": null,
+  "impact": null,
+  "fix": "float32 accumulator",
+  "status": "merged",
+  "links": {
+   "pr": "https://github.com/ml-explore/mlx/pull/4879",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-11-12"
+ },
+ {
+  "id": "tfqf-binary-price-ignores-dividends",
+  "title": "binary_price with spots ignores dividend_rates",
+  "project": "google/tf-quant-finance",
+  "publisher": "Google",
+  "area": "pricing",
+  "component": "black_scholes/vanilla_prices.py binary_price",
+  "wrong": "digital call 0.5323 (+21.6%); parity gives call -1.88",
+  "correct": "0.4377",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/google/tf-quant-finance/pull/121",
+   "issue": "https://github.com/google/tf-quant-finance/issues/122",
+   "article": "https://www.gero.uz/research/articles/google-tf-quant-finance-digital-dividends-barrier-rebates.html"
+  },
+  "filed": "2026-12-10"
+ },
+ {
+  "id": "tfqf-down-and-in-put-rebate",
+  "title": "Down-and-in put with K>H takes the knock-out rebate",
+  "project": "google/tf-quant-finance",
+  "publisher": "Google",
+  "area": "pricing",
+  "component": "black_scholes/vanilla_prices.py",
+  "wrong": "10 -> 0.18",
+  "correct": "9.44",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/google/tf-quant-finance/pull/121",
+   "issue": "https://github.com/google/tf-quant-finance/issues/122",
+   "article": "https://www.gero.uz/research/articles/google-tf-quant-finance-digital-dividends-barrier-rebates.html"
+  },
+  "filed": "2026-12-10"
+ },
+ {
+  "id": "tfqf-knock-out-rebate-lambda",
+  "title": "Knock-out rebate: lambda without square root",
+  "project": "google/tf-quant-finance",
+  "publisher": "Google",
+  "area": "pricing",
+  "component": "black_scholes/vanilla_prices.py",
+  "wrong": "Haug example gives 9.0431 (1% test tolerance hides it); on the grid median error 1.5%, maximum 21.5%",
+  "correct": "9.0246",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/google/tf-quant-finance/pull/121",
+   "issue": "https://github.com/google/tf-quant-finance/issues/122",
+   "article": "https://www.gero.uz/research/articles/google-tf-quant-finance-digital-dividends-barrier-rebates.html"
+  },
+  "filed": "2026-12-10"
+ },
+ {
+  "id": "cbo-medicaid-weeks-per-month",
+  "title": "WEEKS_PER_MONTH=4 used instead of 52/12 in the same model",
+  "project": "US-CBO/medicaid-labor-supply-model",
+  "publisher": "US CBO",
+  "area": "public-budget",
+  "component": "WEEKS_PER_MONTH",
+  "wrong": "WEEKS_PER_MONTH=4",
+  "correct": "52/12 (used elsewhere in the same model)",
+  "example": null,
+  "impact": "Measured change after fix: WR childless 1.686% to 1.697%, parents 1.121% to 1.107%, EE Disabled -1.120 to -1.002, Children -0.750 to -0.677",
+  "fix": null,
+  "status": "closed",
+  "links": {
+   "pr": "https://github.com/US-CBO/medicaid-labor-supply-model/pull/1",
+   "issue": null,
+   "article": null
+  },
+  "filed": "2026-12-07"
+ },
+ {
+  "id": "13f-alliancebernstein-stale-quarter-prices",
+  "title": "AllianceBernstein 13F reports for Q1 and Q2 2026 use prices from the prior quarter end",
+  "project": "kadyrbekovhamit-cyber/gero-numerical-observatory",
+  "publisher": "AllianceBernstein",
+  "area": "finance",
+  "component": "SEC filings 0001109448-26-000101, 0001109448-26-000261",
+  "wrong": "Q1 2026 report overstated by $14.4 billion, Q2 2026 understated by $23.8 billion; KLA shown as $11.0 billion; Booking as $7.76 billion",
+  "correct": "KLA $2.25 billion; Booking $329 million",
+  "example": null,
+  "impact": null,
+  "fix": null,
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/kadyrbekovhamit-cyber/gero-numerical-observatory/pull/3",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/alliancebernstein-13f-stale-quarter-prices.html"
+  },
+  "filed": "2026-12-13"
+ }
+]

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GERO Verify",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "servers": [
     {
@@ -13,7 +13,7 @@
     "/api/verify": {
       "post": {
         "operationId": "verify",
-        "summary": "Check arithmetic or duplicate IDs in one batch",
+        "summary": "Check arithmetic or duplicate IDs in one batch, or search known calculation errors",
         "requestBody": {
           "required": true,
           "content": {
@@ -339,6 +339,76 @@
                       "name",
                       "arguments"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "description": "Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, SciPy). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "search_known_errors"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "query": {
+                            "type": "string",
+                            "pattern": "^[^\\u0000-\\u001f]{0,200}$",
+                            "description": "Words to match: library, function, formula or symptom, e.g. \"beta benchmark\" or \"30E/360\"."
+                          },
+                          "project": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_.-]{1,100}(/[A-Za-z0-9_.-]{1,100})?$",
+                            "description": "owner/repo or repo name."
+                          },
+                          "area": {
+                            "type": "string",
+                            "pattern": "^(finance|pricing|risk|tax|public-budget|statistics|ml-numerics|numerics|gambling|other)$",
+                            "description": "One of: finance, pricing, risk, tax, public-budget, statistics, ml-numerics, numerics, gambling, other."
+                          },
+                          "limit": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 50
+                          }
+                        },
+                        "required": []
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "description": "Return one confirmed calculation error by id (from search_known_errors): the wrong result, the correct result, a minimal reproducing input, the impact, the fix, its status upstream and public links.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "const": "get_known_error"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ]
                   }
                 ]
               },
@@ -427,6 +497,22 @@
                       "claimed_apr_percent": "4.3871"
                     }
                   }
+                },
+                "search_known_errors": {
+                  "value": {
+                    "name": "search_known_errors",
+                    "arguments": {
+                      "query": "beta benchmark"
+                    }
+                  }
+                },
+                "get_known_error": {
+                  "value": {
+                    "name": "get_known_error",
+                    "arguments": {
+                      "id": "backtesting-py-profit-factor-cash-pnl"
+                    }
+                  }
                 }
               }
             }
@@ -451,7 +537,9 @@
                         "match",
                         "review",
                         "clear",
-                        "within_tolerance"
+                        "within_tolerance",
+                        "found",
+                        "none"
                       ]
                     }
                   }

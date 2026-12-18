@@ -21,18 +21,19 @@
 <h2>What we store</h2>
 <ul>
 <li><b>Not the inputs or results.</b> The arguments and the answer are not written to any database or file.</li>
-<li><b>Aggregate counters.</b> For free REST and MCP calls we count calls per day by mode, channel, check, result status and client type (for example "claude" or "cursor", if the client sends the optional <code>X-Gero-Client</code> header).</li>
+<li><b>Aggregate counters.</b> For REST, MCP, A2A and paid x402 calls we count calls per day by mode, channel, check, result status and client type (for example "claude" or "cursor", if the client sends the optional <code>X-Gero-Client</code> header).</li>
 <li><b>Optional install tag.</b> If a client sends an <code>X-Gero-Install</code> tag, we store only a one-way hash of it with a call count and first and last day, to count distinct installs.</li>
+<li><b>Paying wallet.</b> For a paid x402 call we store the paying wallet address with a call count and first and last day in the monthly file, to count distinct and returning customers. The address is already public on the blockchain.</li>
 </ul>
 
 <h2>How long we keep it</h2>
-<p>Inputs and results are kept only in memory while the request runs. Counters and install hashes are kept in monthly files with no fixed end date, because they contain no inputs and no personal data. We delete an install hash on request.</p>
+<p>Inputs and results are kept only in memory while the request runs. Counters, install hashes and paying wallet addresses are kept in monthly files with no fixed end date, because they contain no inputs and no personal data. We delete an install hash or a wallet entry on request.</p>
 
 <h2>How we use it</h2>
 <p>Only to run the check you asked for and to see how much each check is used. Nothing is used to train models, build profiles or advertise.</p>
 
 <h2>Paid calls</h2>
-<p>Paid x402 calls are settled in USDC on the Base blockchain through the Coinbase Developer Platform facilitator. The paying wallet address, the amount and the transaction are processed by Coinbase and are public on the blockchain. We do not store them ourselves.</p>
+<p>Paid x402 calls are settled in USDC on the Base blockchain through the Coinbase Developer Platform facilitator. The paying wallet address, the amount and the transaction are processed by Coinbase and are public on the blockchain. We keep only the wallet address and call counts described above.</p>
 
 <h2>Hosting</h2>
 <p>The service runs on Vercel. Vercel's request logs may contain request metadata such as IP address, time and path, under <a href="https://vercel.com/legal/privacy-policy" style="text-decoration:underline">Vercel's privacy policy</a>.</p>

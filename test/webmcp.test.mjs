@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import vm from 'node:vm'
-import {checks,check} from '../lib/checks.mjs'
+import {registry as checks,call as check} from '../lib/tools.mjs'
 const code=await readFile('verify/webmcp.js','utf8')
 const spec=JSON.parse(await readFile('verify/openapi.json','utf8'))
 test('no WebMCP support leaves the page usable',()=>{

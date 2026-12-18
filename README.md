@@ -65,7 +65,15 @@ The example returns `above`. The expected cost is $3.30. Only 200,000 input toke
 
 ## Paid access over x402
 
-Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`) or Base Sepolia for testing (`eip155:84532`). Payments are verified and settled through the Coinbase CDP facilitator, and the routes are listed in the x402 Bazaar. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. The free REST and MCP endpoints above are unchanged.
+Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`); preview deployments also accept Base Sepolia (`eip155:84532`) for testing. Payments are verified and settled through the Coinbase CDP facilitator, and the routes are listed in the x402 Bazaar. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. The free REST and MCP endpoints above are unchanged. `get_known_error` is paid the same way; `search_known_errors` is free.
+
+## Known calculation errors
+
+`search_known_errors` searches confirmed calculation errors in public finance, pricing, risk, tax, public-budget and numerics code (Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, SciPy and others). Every record links a public pull request, issue or write-up. `get_known_error` returns the wrong and correct values, a minimal reproducing input, the impact, the fix and the upstream status. The data is in `data/known-errors.json`.
+
+## A2A
+
+The agent card is at `https://www.gero.uz/.well-known/agent-card.json`. `POST https://www.gero.uz/api/a2a` answers JSON-RPC `SendMessage` (A2A 1.0) and `message/send` (0.3) with one message. Send a data part `{"skill":"verify_invoice","arguments":{...}}`; any other message returns the list of skills and an example.
 
 ## How it works
 
@@ -85,7 +93,7 @@ A match means that the arithmetic agrees with the supplied inputs. Verify the or
 
 Send only anonymous numbers and opaque IDs. The application processes request data in memory and does not write invoices, prompts, event IDs, raw IPs or request bodies to its counter. The hosting provider may process connection metadata. For sensitive work, run the pure functions in `lib/checks.mjs` locally.
 
-The server counts completed checks by UTC day, tool, outcome, transport and self-reported application. Optional headers are `X-Gero-Client` (claude, chatgpt, codex, cursor, gemini, n8n, copilot, webmcp, other) and `X-Gero-Install` (random 32 lowercase hex characters, never a credential). The private monthly summary records a truncated hash of this optional random installation tag, first/last dates and counts for up to 2,000 tags per month. Omit it to remain untagged.
+The server counts completed checks by UTC day, tool, outcome, transport and self-reported application. Optional headers are `X-Gero-Client` (claude, chatgpt, codex, cursor, gemini, n8n, copilot, webmcp, other) and `X-Gero-Install` (random 32 lowercase hex characters, never a credential). For paid x402 calls it also records the paying wallet address with a count and first/last dates, to count returning customers; the address is public on-chain. The private monthly summary records a truncated hash of this optional random installation tag, first/last dates and counts for up to 2,000 tags per month. Omit it to remain untagged.
 
 Use `X-Gero-Mode: test` or `demo` for trials. The page sends demo. Other calls count as live. These are best-effort counts, including retries and possibly bots. They cannot establish unique people or verified customers. A failed counter write leaves the calculation available with `X-Gero-Counted: no`. Anonymous public statistics exclude tags and client breakdown. Free hosting quotas apply.
 

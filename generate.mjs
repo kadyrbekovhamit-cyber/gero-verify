@@ -1,12 +1,32 @@
 import {checks} from './lib/checks.mjs'
+import {registry} from './lib/tools.mjs'
+import {mkdirSync} from 'node:fs'
 import {writeFileSync} from 'node:fs'
 const entries=Object.entries(checks)
 const save=(path,x)=>writeFileSync('verify/'+path,JSON.stringify(x,null,2)+'\n')
 save('examples.json',Object.fromEntries(entries.map(([name,{example}])=>[name,example])))
-save('openapi.json',{openapi:'3.1.0',info:{title:'GERO Verify',version:'1.2.0'},servers:[{url:'https://www.gero.uz'}],paths:{
- '/api/verify':{post:{operationId:'verify',summary:'Check arithmetic or duplicate IDs in one batch',requestBody:{required:true,content:{'application/json':{
- schema:{oneOf:entries.map(([name,c])=>({type:'object',description:c.description,additionalProperties:false,properties:{name:{type:'string',const:name},arguments:c.inputSchema},required:['name','arguments']}))},
- examples:Object.fromEntries(entries.map(([name,c])=>[name,{value:{name,arguments:c.example}}]))}}},
- responses:{200:{description:'Computation result. Review discrepancies before acting.',content:{'application/json':{schema:{type:'object',required:['status'],properties:{status:{type:'string',enum:['above','below','match','review','clear','within_tolerance']}}}}}},400:{description:'Bad envelope'},422:{description:'Invalid arguments'}}}},
+const all=Object.entries(registry)
+save('openapi.json',{openapi:'3.1.0',info:{title:'GERO Verify',version:'1.3.0'},servers:[{url:'https://www.gero.uz'}],paths:{
+ '/api/verify':{post:{operationId:'verify',summary:'Check arithmetic or duplicate IDs in one batch, or search known calculation errors',requestBody:{required:true,content:{'application/json':{
+ schema:{oneOf:all.map(([name,c])=>({type:'object',description:c.description,additionalProperties:false,properties:{name:{type:'string',const:name},arguments:c.inputSchema},required:['name','arguments']}))},
+ examples:Object.fromEntries(all.map(([name,c])=>[name,{value:{name,arguments:c.example}}]))}}},
+ responses:{200:{description:'Computation result. Review discrepancies before acting.',content:{'application/json':{schema:{type:'object',required:['status'],properties:{status:{type:'string',enum:['above','below','match','review','clear','within_tolerance','found','none']}}}}}},400:{description:'Bad envelope'},422:{description:'Invalid arguments'}}}},
  '/api/verify-stats':{get:{operationId:'stats',summary:'Aggregate check counts this UTC month',responses:{200:{description:'Monthly counts'},503:{description:'Unavailable'}}}}
 }})
+// A2A agent card (v1.0), served at https://www.gero.uz/.well-known/agent-card.json
+mkdirSync('.well-known',{recursive:true})
+writeFileSync('.well-known/agent-card.json',JSON.stringify({
+ name:'GERO Verify',
+ description:'Exact checks of money arithmetic for agents: invoice totals, AI token bills, duplicate charges, loan payments and APR under US Regulation Z, plus a searchable list of confirmed calculation errors in public finance and numerics code. Free over A2A and MCP; one US cent per call over x402 (USDC on Base) at https://www.gero.uz/api/x402/<skill>.',
+ supportedInterfaces:[{url:'https://www.gero.uz/api/a2a',protocolBinding:'JSONRPC',protocolVersion:'1.0'},{url:'https://www.gero.uz/api/a2a',protocolBinding:'JSONRPC',protocolVersion:'0.3'}],
+ provider:{organization:'GERO',url:'https://www.gero.uz/'},
+ version:'1.3.0',
+ documentationUrl:'https://www.gero.uz/verify/',
+ iconUrl:'https://www.gero.uz/verify/icon-512.png',
+ capabilities:{streaming:false,pushNotifications:false},
+ defaultInputModes:['application/json','text/plain'],
+ defaultOutputModes:['application/json'],
+ skills:Object.entries(registry).map(([id,c])=>({id,name:c.title,description:c.description,
+  tags:id.includes('known')?['known-errors','finance','numerics']:['finance','verification','arithmetic'],
+  examples:[JSON.stringify({skill:id,arguments:c.example})],inputModes:['application/json'],outputModes:['application/json']}))
+},null,2)+'\n')
