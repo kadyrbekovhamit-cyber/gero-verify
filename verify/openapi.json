@@ -342,7 +342,7 @@
                   },
                   {
                     "type": "object",
-                    "description": "Use before relying on results from a finance, pricing, risk, tax or numerics library, or when asked to find published bugs in such code. Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
+                    "description": "Use before relying on results from a finance, pricing, risk, tax or numerics library, or when asked to find published bugs in such code. Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy, PolicyEngine US tax and benefit rules). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
                     "additionalProperties": false,
                     "properties": {
                       "name": {
