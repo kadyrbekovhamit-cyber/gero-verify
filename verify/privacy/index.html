@@ -25,6 +25,12 @@
 <li><b>Optional install tag.</b> If a client sends an <code>X-Gero-Install</code> tag, we store only a one-way hash of it with a call count and first and last day, to count distinct installs.</li>
 </ul>
 
+<h2>How long we keep it</h2>
+<p>Inputs and results are kept only in memory while the request runs. Counters and install hashes are kept in monthly files with no fixed end date, because they contain no inputs and no personal data. We delete an install hash on request.</p>
+
+<h2>How we use it</h2>
+<p>Only to run the check you asked for and to see how much each check is used. Nothing is used to train models, build profiles or advertise.</p>
+
 <h2>Paid calls</h2>
 <p>Paid x402 calls are settled in USDC on the Base blockchain through the Coinbase Developer Platform facilitator. The paying wallet address, the amount and the transaction are processed by Coinbase and are public on the blockchain. We do not store them ourselves.</p>
 
