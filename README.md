@@ -114,7 +114,7 @@ jobs:
   known-errors:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: kadyrbekovhamit-cyber/gero-verify@v1
         # with:
         #   fail-on: affected   # fail when a dependency is older than a fix or has an unfixed error
