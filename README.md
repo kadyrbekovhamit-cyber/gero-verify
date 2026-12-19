@@ -103,6 +103,40 @@ Agents that pay per call can use the same checks at `POST https://www.gero.uz/ap
 
 `search_known_errors` searches confirmed calculation errors in public finance, pricing, risk, tax, public-budget and numerics code (Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy and others). Every record links a public pull request, issue or write-up. `get_known_error` returns the wrong and correct values, a minimal reproducing input, the impact, the fix and the upstream status. The data is in `data/known-errors.json` under [CC BY 4.0](data/LICENSE): use it freely, with credit to "GERO known calculation errors, https://www.gero.uz/verify/".
 
+## Check your dependencies in GitHub Actions
+
+The action scans the repository's dependency files and reports every dependency with a known calculation error, with the version that fixed it.
+
+```yaml
+# .github/workflows/known-errors.yml
+on: [push, pull_request]
+jobs:
+  known-errors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: kadyrbekovhamit-cyber/gero-verify@v1
+        # with:
+        #   fail-on: affected   # fail when a dependency is older than a fix or has an unfixed error
+```
+
+Each match becomes an annotation on the dependency line, with a table in the job summary. Verdicts:
+
+- **older than the fix**: the pinned or locked version predates the release that fixed the error;
+- **not fixed upstream**: the error is still open;
+- **not released**: fixed on the main branch, not in a release yet;
+- **requirement allows older versions**: a loose requirement such as `>=1.0` admits affected versions.
+
+It reads Python (`requirements*.txt`, `pyproject.toml`, `setup.py`, `setup.cfg`, `Pipfile`, `Pipfile.lock`, `poetry.lock`, `uv.lock`, `pdm.lock`, conda `environment.yml`), npm (`package.json`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`), Maven and Gradle, Go modules, Composer, Swift packages, vcpkg and Conan. Lock files take precedence over loose requirements. The data ships with the action, so the scan sends nothing anywhere. To run it locally: `node action/check.mjs path/to/project`.
+
+The first fixed version of each record comes from the release tags that contain the fix commit. Where a project stopped tagging releases, it comes from the first version set in the project file after the fix. Packages are matched by the names published on PyPI, npm and the other registries; [data/packages.json](data/packages.json) lists them.
+
+## Signed receipts
+
+Every arithmetic check result carries a `receipt`: an Ed25519 signature over the tool name, the verdict, the time and SHA-256 hashes of the arguments and of the result. A second party, such as another agent, a marketplace or an auditor, can confirm that GERO returned this verdict for these numbers without calling the service again. The public key is at `https://www.gero.uz/.well-known/gero-receipt-keys.json`.
+
+To verify: remove `receipt` from the result, hash the canonical JSON (keys sorted at every level, no whitespace, UTF-8) of the arguments and of the result, compare the two hashes with the receipt, then check `signature` (base64url) over the canonical JSON of the receipt without `signature`. In Node.js, `verifyReceipt(receipt, arguments, result, publicJwk)` in [lib/receipt.mjs](lib/receipt.mjs) does all of this.
+
 ## A2A
 
 The agent card is at `https://www.gero.uz/.well-known/agent-card.json`. `POST https://www.gero.uz/api/a2a` answers JSON-RPC `SendMessage` (A2A 1.0) and `message/send` (0.3) with one message. Send a data part `{"skill":"verify_invoice","arguments":{...}}`; any other message returns the list of skills and an example.

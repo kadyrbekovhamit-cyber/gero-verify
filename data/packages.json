@@ -1,0 +1,377 @@
+{
+ "PolicyEngine/policyengine-us": [
+  {
+   "ecosystem": "pypi",
+   "name": "policyengine-us"
+  }
+ ],
+ "lballabio/QuantLib": [
+  {
+   "ecosystem": "pypi",
+   "name": "QuantLib"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "QuantLib-Python"
+  },
+  {
+   "ecosystem": "vcpkg",
+   "name": "quantlib"
+  },
+  {
+   "ecosystem": "conan",
+   "name": "quantlib"
+  }
+ ],
+ "domokane/FinancePy": [
+  {
+   "ecosystem": "pypi",
+   "name": "financepy"
+  }
+ ],
+ "FinancePy-Org/FinancePy": [
+  {
+   "ecosystem": "pypi",
+   "name": "financepy"
+  }
+ ],
+ "onnx/onnx": [
+  {
+   "ecosystem": "pypi",
+   "name": "onnx"
+  }
+ ],
+ "PSLmodels/Tax-Calculator": [
+  {
+   "ecosystem": "pypi",
+   "name": "taxcalc"
+  }
+ ],
+ "ranaroussi/quantstats": [
+  {
+   "ecosystem": "pypi",
+   "name": "quantstats"
+  }
+ ],
+ "kernc/backtesting.py": [
+  {
+   "ecosystem": "pypi",
+   "name": "backtesting"
+  }
+ ],
+ "goldmansachs/gs-quant": [
+  {
+   "ecosystem": "pypi",
+   "name": "gs-quant"
+  }
+ ],
+ "statsmodels/statsmodels": [
+  {
+   "ecosystem": "pypi",
+   "name": "statsmodels"
+  }
+ ],
+ "microsoft/onnxruntime": [
+  {
+   "ecosystem": "pypi",
+   "name": "onnxruntime"
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "onnxruntime-gpu"
+  }
+ ],
+ "PyPortfolio/PyPortfolioOpt": [
+  {
+   "ecosystem": "pypi",
+   "name": "pyportfolioopt"
+  }
+ ],
+ "pmorissette/ffn": [
+  {
+   "ecosystem": "pypi",
+   "name": "ffn"
+  }
+ ],
+ "Anexen/pyxirr": [
+  {
+   "ecosystem": "pypi",
+   "name": "pyxirr"
+  }
+ ],
+ "franciscogarate/pyliferisk": [
+  {
+   "ecosystem": "pypi",
+   "name": "pyliferisk"
+  }
+ ],
+ "google/tf-quant-finance": [
+  {
+   "ecosystem": "pypi",
+   "name": "tf-quant-finance"
+  }
+ ],
+ "polakowo/vectorbt": [
+  {
+   "ecosystem": "pypi",
+   "name": "vectorbt"
+  }
+ ],
+ "stefan-jansen/zipline-reloaded": [
+  {
+   "ecosystem": "pypi",
+   "name": "zipline-reloaded"
+  }
+ ],
+ "ing-bank/popmon": [
+  {
+   "ecosystem": "pypi",
+   "name": "popmon"
+  }
+ ],
+ "amphibian-dev/toad": [
+  {
+   "ecosystem": "pypi",
+   "name": "toad"
+  }
+ ],
+ "dcajasn/Riskfolio-Lib": [
+  {
+   "ecosystem": "pypi",
+   "name": "riskfolio-lib"
+  }
+ ],
+ "CamDavidsonPilon/lifelines": [
+  {
+   "ecosystem": "pypi",
+   "name": "lifelines"
+  }
+ ],
+ "yanomateus/loan-calculator": [
+  {
+   "ecosystem": "pypi",
+   "name": "loan-calculator"
+  }
+ ],
+ "NannyML/nannyml": [
+  {
+   "ecosystem": "pypi",
+   "name": "nannyml"
+  }
+ ],
+ "jacobgil/confidenceinterval": [
+  {
+   "ecosystem": "pypi",
+   "name": "confidenceinterval"
+  }
+ ],
+ "casact/chainladder-python": [
+  {
+   "ecosystem": "pypi",
+   "name": "chainladder"
+  }
+ ],
+ "stefan-jansen/pyfolio-reloaded": [
+  {
+   "ecosystem": "pypi",
+   "name": "pyfolio-reloaded"
+  }
+ ],
+ "stefan-jansen/empyrical-reloaded": [
+  {
+   "ecosystem": "pypi",
+   "name": "empyrical-reloaded"
+  }
+ ],
+ "opencv/opencv": [
+  {
+   "ecosystem": "pypi",
+   "name": "opencv-python",
+   "versions": false
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "opencv-contrib-python",
+   "versions": false
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "opencv-python-headless",
+   "versions": false
+  },
+  {
+   "ecosystem": "pypi",
+   "name": "opencv-contrib-python-headless",
+   "versions": false
+  }
+ ],
+ "PoseLib/PoseLib": [
+  {
+   "ecosystem": "pypi",
+   "name": "poselib"
+  }
+ ],
+ "pvlib/pvlib-python": [
+  {
+   "ecosystem": "pypi",
+   "name": "pvlib"
+  }
+ ],
+ "terence-lim/actuarialmath": [
+  {
+   "ecosystem": "pypi",
+   "name": "actuarialmath"
+  }
+ ],
+ "mlflow/mlflow": [
+  {
+   "ecosystem": "pypi",
+   "name": "mlflow"
+  }
+ ],
+ "roniemartinez/amortization": [
+  {
+   "ecosystem": "pypi",
+   "name": "amortization"
+  }
+ ],
+ "darius-lesch/pyloan": [
+  {
+   "ecosystem": "pypi",
+   "name": "pyloan"
+  }
+ ],
+ "jrvarma/bond_pricing": [
+  {
+   "ecosystem": "pypi",
+   "name": "bond-pricing"
+  }
+ ],
+ "martineastwood/penaltyblog": [
+  {
+   "ecosystem": "pypi",
+   "name": "penaltyblog"
+  }
+ ],
+ "andrewmurphy353/curo_python": [
+  {
+   "ecosystem": "pypi",
+   "name": "curo"
+  }
+ ],
+ "apple/coremltools": [
+  {
+   "ecosystem": "pypi",
+   "name": "coremltools"
+  }
+ ],
+ "equinor/neqsim": [
+  {
+   "ecosystem": "pypi",
+   "name": "neqsim",
+   "versions": false
+  }
+ ],
+ "ml-explore/mlx": [
+  {
+   "ecosystem": "pypi",
+   "name": "mlx"
+  }
+ ],
+ "numpy/numpy-financial": [
+  {
+   "ecosystem": "pypi",
+   "name": "numpy-financial"
+  }
+ ],
+ "pmorissette/bt": [
+  {
+   "ecosystem": "pypi",
+   "name": "bt"
+  }
+ ],
+ "finos/common-domain-model": [
+  {
+   "ecosystem": "pypi",
+   "name": "finos-cdm",
+   "versions": false
+  },
+  {
+   "ecosystem": "maven",
+   "name": "org.finos.cdm",
+   "versions": false
+  }
+ ],
+ "OpenGamma/Strata": [
+  {
+   "ecosystem": "maven",
+   "name": "com.opengamma.strata",
+   "versions": false
+  }
+ ],
+ "tradingtechnologies/Strata": [
+  {
+   "ecosystem": "maven",
+   "name": "com.opengamma.strata",
+   "versions": false
+  }
+ ],
+ "moment/luxon": [
+  {
+   "ecosystem": "npm",
+   "name": "luxon"
+  }
+ ],
+ "dinerojs/dinero.js": [
+  {
+   "ecosystem": "npm",
+   "name": "dinero.js"
+  },
+  {
+   "ecosystem": "npm",
+   "name": "@dinero.js/core"
+  }
+ ],
+ "formulajs/formulajs": [
+  {
+   "ecosystem": "npm",
+   "name": "@formulajs/formulajs"
+  }
+ ],
+ "MikeMcl/decimal.js": [
+  {
+   "ecosystem": "npm",
+   "name": "decimal.js"
+  }
+ ],
+ "ethers-io/ethers.js": [
+  {
+   "ecosystem": "npm",
+   "name": "ethers"
+  }
+ ],
+ "LordZardeck/loan-schedule": [
+  {
+   "ecosystem": "npm",
+   "name": "loan-schedule"
+  }
+ ],
+ "razorpay/go-financial": [
+  {
+   "ecosystem": "go",
+   "name": "github.com/razorpay/go-financial"
+  }
+ ],
+ "moneyphp/money": [
+  {
+   "ecosystem": "composer",
+   "name": "moneyphp/money"
+  }
+ ],
+ "apple/swift-numerics": [
+  {
+   "ecosystem": "swift",
+   "name": "apple/swift-numerics"
+  }
+ ]
+}

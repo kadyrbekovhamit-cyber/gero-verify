@@ -1,0 +1,21 @@
+name: GERO known calculation errors
+description: Flags dependencies with confirmed calculation errors in finance, pricing, tax and numerics libraries, and the version that fixed each one.
+author: GERO
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  path:
+    description: Folder to scan for dependency files.
+    default: .
+  fail-on:
+    description: "none (default): only report. affected: fail the step when a dependency is on a version older than a fix, or has an error that is not fixed upstream yet."
+    default: none
+outputs:
+  findings:
+    description: Number of dependencies that matched a known calculation error.
+  warnings:
+    description: Number of those that need attention (older than a fix, not fixed upstream, or fixed but not released).
+runs:
+  using: node24
+  main: action/check.mjs

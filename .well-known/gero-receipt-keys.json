@@ -1,0 +1,13 @@
+{
+ "issuer": "https://www.gero.uz",
+ "keys": [
+  {
+   "kty": "OKP",
+   "crv": "Ed25519",
+   "x": "Ed5zkgHMBGnQwkNsW1ydSSg_5kDOS0a87lOKoFxqwag",
+   "kid": "gero-2026-12",
+   "use": "sig",
+   "alg": "EdDSA"
+  }
+ ]
+}

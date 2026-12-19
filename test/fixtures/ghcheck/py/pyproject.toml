@@ -1,0 +1,8 @@
+[project]
+name = "bt"
+description = "toad"
+dependencies = ["policyengine_us>=999.0", "statsmodels[extra]==0.13.0; python_version>'3.9'"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+financepy = {version = "^1.0", optional = true}

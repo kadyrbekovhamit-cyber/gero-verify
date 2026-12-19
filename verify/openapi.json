@@ -541,6 +541,10 @@
                         "found",
                         "none"
                       ]
+                    },
+                    "receipt": {
+                      "type": "object",
+                      "description": "Arithmetic checks only: Ed25519 signature over the tool, verdict, time and SHA-256 hashes of the canonical JSON arguments and result. Public key: https://www.gero.uz/.well-known/gero-receipt-keys.json"
                     }
                   }
                 }

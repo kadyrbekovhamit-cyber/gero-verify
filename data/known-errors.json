@@ -437,7 +437,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-11-01"
+  "filed": "2026-11-01",
+  "fixed_in": {
+   "version": "0.1.19",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "confidenceinterval-takahashi-delta-method",
@@ -457,7 +461,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-11-01"
+  "filed": "2026-11-01",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "chainladder-parallelogram-offgrid-rate-changes",
@@ -477,7 +485,11 @@
    "issue": "https://github.com/casact/chainladder-python/issues/1492",
    "article": null
   },
-  "filed": "2026-10-16"
+  "filed": "2026-10-16",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "statsmodels-sqrtcc-ratio-exposures",
@@ -497,7 +509,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-11-01"
+  "filed": "2026-11-01",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "pyfolio-drawdown-no-initial-peak",
@@ -517,7 +533,11 @@
    "issue": "https://github.com/stefan-jansen/pyfolio-reloaded/issues/113",
    "article": null
   },
-  "filed": "2026-11-01"
+  "filed": "2026-11-01",
+  "fixed_in": {
+   "version": "0.10.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "quantstats-monte-carlo-initial-peak",
@@ -617,7 +637,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-22"
+  "filed": "2026-10-22",
+  "fixed_in": {
+   "version": "7.4.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "riskfolio-augmented-bl-joint-prior",
@@ -637,7 +661,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-22"
+  "filed": "2026-10-22",
+  "fixed_in": {
+   "version": "7.4.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "empyrical-constant-returns-sharpe",
@@ -657,7 +685,11 @@
    "issue": "https://github.com/stefan-jansen/empyrical-reloaded/issues/123",
    "article": null
   },
-  "filed": "2026-10-22"
+  "filed": "2026-10-22",
+  "fixed_in": {
+   "version": "0.7.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "pypfopt-lp-portfolio-ticker-order",
@@ -797,7 +829,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-25"
+  "filed": "2026-10-25",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "statsmodels-mantel-haenszel-continuity",
@@ -817,7 +853,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-24"
+  "filed": "2026-10-24",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "statsmodels-power-solver-nct-tails",
@@ -837,7 +877,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-24"
+  "filed": "2026-10-24",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "statsmodels-survfunc-quantile-ties",
@@ -857,7 +901,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-30"
+  "filed": "2026-10-30",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "statsmodels-hall-wellner-n-risk",
@@ -877,7 +925,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-30"
+  "filed": "2026-10-30",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "statsmodels-phreg-drops-weights-event",
@@ -897,7 +949,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-30"
+  "filed": "2026-10-30",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "lifelines-fixed-time-variance",
@@ -1037,7 +1093,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-10-25"
+  "filed": "2026-10-25",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "ethersjs-fixednumber-negative",
@@ -1137,7 +1197,11 @@
    "issue": null,
    "article": "https://www.gero.uz/research/articles/policyengine-us-tips-overtime-fix.html"
   },
-  "filed": "2026-10-22"
+  "filed": "2026-10-22",
+  "fixed_in": {
+   "version": "2.60.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-phaseout-steps",
@@ -1157,7 +1221,11 @@
    "issue": null,
    "article": "https://www.gero.uz/research/articles/policyengine-us-tips-overtime-fix.html"
   },
-  "filed": "2026-10-22"
+  "filed": "2026-10-22",
+  "fixed_in": {
+   "version": "2.60.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "onnx-groupnorm-docs-divisibility",
@@ -1197,7 +1265,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-06"
+  "filed": "2026-09-06",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-lpnormalization-abs",
@@ -1217,7 +1289,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-07"
+  "filed": "2026-09-07",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-nllloss-ignored-targets",
@@ -1237,7 +1313,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-08"
+  "filed": "2026-09-08",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-onehot-arithmetic",
@@ -1257,7 +1337,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-08"
+  "filed": "2026-09-08",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-normalization-stash-precision",
@@ -1277,7 +1361,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-reducelogsumexp-infinities",
@@ -1297,7 +1385,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-batchnorm-opset9",
@@ -1317,7 +1409,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "onnx-gatherelements-subshapes",
@@ -1337,7 +1433,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-normalizer-max-semantics",
@@ -1377,7 +1477,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-reducel2-finite-range",
@@ -1397,7 +1501,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnx-reducemean-finite-range",
@@ -1417,7 +1525,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.24.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnxruntime-float16-quantizelinear-rounding",
@@ -1437,7 +1549,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-05"
+  "filed": "2026-09-05",
+  "fixed_in": {
+   "version": "1.30.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "onnxruntime-normalizer-overflow",
@@ -1557,7 +1673,11 @@
    "issue": "https://github.com/apple/swift-numerics/issues/347",
    "article": null
   },
-  "filed": "2026-09-04"
+  "filed": "2026-09-04",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "nntrainer-uint8-affine-qparams",
@@ -1777,7 +1897,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-exdiv-coupon-flag",
@@ -1797,7 +1921,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-face-scaled-accrued",
@@ -1817,7 +1945,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-mortgage-zero-rate",
@@ -1837,7 +1969,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-vector-pricing-expiries",
@@ -1857,7 +1993,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-act365l-no-ref-end",
@@ -1877,7 +2017,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-fx-digital-payout-currency",
@@ -1917,7 +2061,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-13"
+  "filed": "2026-09-13",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-cash-settled-pv01",
@@ -1937,7 +2085,11 @@
    "issue": "https://github.com/domokane/FinancePy/issues/262",
    "article": null
   },
-  "filed": "2026-09-20"
+  "filed": "2026-09-20",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-merton-firm-units",
@@ -1977,7 +2129,11 @@
    "issue": "https://github.com/domokane/FinancePy/issues/264",
    "article": null
   },
-  "filed": "2026-09-15"
+  "filed": "2026-09-15",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "financepy-adjusted-binomial-negative-prob",
@@ -2037,7 +2193,11 @@
    "issue": "https://github.com/domokane/FinancePy/issues/267",
    "article": null
   },
-  "filed": "2026-09-16"
+  "filed": "2026-09-16",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "financepy-bondannuity-face-state",
@@ -2137,7 +2297,11 @@
    "issue": "https://github.com/lballabio/QuantLib/issues/2794",
    "article": null
   },
-  "filed": "2026-09-15"
+  "filed": "2026-09-15",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "fineract-nop-invert-pmt",
@@ -2157,7 +2321,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-07"
+  "filed": "2026-09-07",
+  "fixed_in": {
+   "version": "1.16.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "mlflow-ndcg-id-collisions",
@@ -2177,7 +2345,11 @@
    "issue": "https://github.com/mlflow/mlflow/issues/25965",
    "article": null
   },
-  "filed": "2026-09-21"
+  "filed": "2026-09-21",
+  "fixed_in": {
+   "version": "3.17.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "amortization-small-rates",
@@ -2197,7 +2369,11 @@
    "issue": "https://github.com/roniemartinez/amortization/issues/314",
    "article": null
   },
-  "filed": "2026-09-27"
+  "filed": "2026-09-27",
+  "fixed_in": {
+   "version": "3.0.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "pyloan-annuity-overridden-by-balloon",
@@ -2217,7 +2393,11 @@
    "issue": "https://github.com/darius-lesch/pyloan/issues/70",
    "article": null
   },
-  "filed": "2026-09-18"
+  "filed": "2026-09-18",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "bond-pricing-annuity-immediate-start",
@@ -2257,7 +2437,11 @@
    "issue": "https://github.com/martineastwood/penaltyblog/issues/50",
    "article": null
   },
-  "filed": "2026-10-04"
+  "filed": "2026-10-04",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "moneyphp-allocation-remainders",
@@ -2277,7 +2461,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-05"
+  "filed": "2026-09-05",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "dinero-todecimal-base",
@@ -2397,7 +2585,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "pyliferisk-deferred-monthly-annuities",
@@ -2417,7 +2609,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-09"
+  "filed": "2026-09-09",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "pyliferisk-geometric-annuities-mortality",
@@ -2437,7 +2633,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-09-14"
+  "filed": "2026-09-14",
+  "fixed_in": {
+   "version": null,
+   "basis": "fixed outside the linked pull request; version not determined"
+  }
  },
  {
   "id": "strata-normal-implied-vol-zero",
@@ -2577,7 +2777,11 @@
    "issue": null,
    "article": "https://www.gero.uz/research/articles/neqsim-iso6976-2016-decane-molar-mass.html"
   },
-  "filed": "2026-11-07"
+  "filed": "2026-11-07",
+  "fixed_in": {
+   "version": "3.29.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "mlx-fp-qmm-accumulation",
@@ -2597,7 +2801,11 @@
    "issue": null,
    "article": null
   },
-  "filed": "2026-11-12"
+  "filed": "2026-11-12",
+  "fixed_in": {
+   "version": "0.32.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "tfqf-binary-price-ignores-dividends",
@@ -2719,7 +2927,11 @@
   },
   "filed": "2024-07-26",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2783"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2783",
+  "fixed_in": {
+   "version": "4.2.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-cdcc-expense-cap-missing",
@@ -2741,7 +2953,11 @@
   },
   "filed": "2022-05-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/838"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/838",
+  "fixed_in": {
+   "version": "0.68.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-refundable-ctc-ss-taxes-condition",
@@ -2763,7 +2979,11 @@
   },
   "filed": "2022-05-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/855"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/855",
+  "fixed_in": {
+   "version": "0.70.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-taxable-ss-magi-capital-loss",
@@ -2785,7 +3005,11 @@
   },
   "filed": "2022-06-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/862"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/862",
+  "fixed_in": {
+   "version": "0.70.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-itemized-vs-standard-choice",
@@ -2807,7 +3031,11 @@
   },
   "filed": "2022-06-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/892"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/892",
+  "fixed_in": {
+   "version": "0.73.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-non-qualified-dividend-imputation",
@@ -2829,7 +3057,11 @@
   },
   "filed": "2022-08-06",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1502"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1502",
+  "fixed_in": {
+   "version": "0.178.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ma-bank-interest-exemption",
@@ -2851,7 +3083,11 @@
   },
   "filed": "2022-09-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1530"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1530",
+  "fixed_in": {
+   "version": "0.181.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-il-base-income-additions-double-count",
@@ -2873,7 +3109,11 @@
   },
   "filed": "2023-01-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1684"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1684",
+  "fixed_in": {
+   "version": "0.202.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mo-agi-public-pension",
@@ -2895,7 +3135,11 @@
   },
   "filed": "2023-02-06",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1758"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1758",
+  "fixed_in": {
+   "version": "0.211.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mo-ss-deduction-section-c",
@@ -2917,7 +3161,11 @@
   },
   "filed": "2023-02-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1780"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1780",
+  "fixed_in": {
+   "version": "0.214.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-co-cdcc-low-income-both",
@@ -2939,7 +3187,11 @@
   },
   "filed": "2023-09-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2938"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2938",
+  "fixed_in": {
+   "version": "0.454.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-medicaid-income-level-prior-year-fpl",
@@ -2961,7 +3213,11 @@
   },
   "filed": "2023-10-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3155"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3155",
+  "fixed_in": {
+   "version": "0.503.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-taxable-income-exemptions",
@@ -2983,7 +3239,11 @@
   },
   "filed": "2023-10-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3199"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3199",
+  "fixed_in": {
+   "version": "0.513.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ct-pension-subtraction-eligibility",
@@ -3005,7 +3265,11 @@
   },
   "filed": "2023-12-06",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3454"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3454",
+  "fixed_in": {
+   "version": "0.580.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-al-dependent-exemption",
@@ -3027,7 +3291,11 @@
   },
   "filed": "2023-12-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3470"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3470",
+  "fixed_in": {
+   "version": "0.582.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ri-exemptions-count",
@@ -3049,7 +3317,11 @@
   },
   "filed": "2023-12-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3563"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3563",
+  "fixed_in": {
+   "version": "0.603.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-hi-taxable-income-itemized",
@@ -3071,7 +3343,11 @@
   },
   "filed": "2024-01-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3591"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3591",
+  "fixed_in": {
+   "version": "0.617.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-va-age-deduction-double-subtracted",
@@ -3093,7 +3369,11 @@
   },
   "filed": "2024-01-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3675"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3675",
+  "fixed_in": {
+   "version": "0.631.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ar-files-separately-decision",
@@ -3115,7 +3395,11 @@
   },
   "filed": "2024-02-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3848"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3848",
+  "fixed_in": {
+   "version": "0.651.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mn-wfc-property-income-rule",
@@ -3137,7 +3421,11 @@
   },
   "filed": "2024-02-29",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4037"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4037",
+  "fixed_in": {
+   "version": "0.686.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ssi-deeming-couple-fbr",
@@ -3159,7 +3447,11 @@
   },
   "filed": "2025-11-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6843"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6843",
+  "fixed_in": {
+   "version": "1.435.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-dc-ptc-negative-agi",
@@ -3181,7 +3473,11 @@
   },
   "filed": "2025-12-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6955"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6955",
+  "fixed_in": {
+   "version": "1.461.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-wv-homestead-credit-negative-income",
@@ -3203,7 +3499,11 @@
   },
   "filed": "2025-12-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6952"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6952",
+  "fixed_in": {
+   "version": "1.460.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-va-spouse-tax-adjustment-vagi",
@@ -3225,7 +3525,11 @@
   },
   "filed": "2025-12-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7480"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7480",
+  "fixed_in": {
+   "version": "1.603.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-tob-trust-fund-split",
@@ -3247,7 +3551,11 @@
   },
   "filed": "2025-12-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6999"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6999",
+  "fixed_in": {
+   "version": "1.465.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-std-deduction-2020-surviving-spouse",
@@ -3269,7 +3577,11 @@
   },
   "filed": "2026-01-05",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7279"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7279",
+  "fixed_in": {
+   "version": "1.537.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-az-ltcg-subtraction-capital-loss",
@@ -3291,7 +3603,11 @@
   },
   "filed": "2026-01-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7299"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7299",
+  "fixed_in": {
+   "version": "1.537.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-vt-capital-gains-exclusion-financial",
@@ -3313,7 +3629,11 @@
   },
   "filed": "2026-01-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7300"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7300",
+  "fixed_in": {
+   "version": "1.631.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-wa-wftc-phaseout-min",
@@ -3335,7 +3655,11 @@
   },
   "filed": "2026-02-13",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7450"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7450",
+  "fixed_in": {
+   "version": "1.572.5",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-stay-nj-formula",
@@ -3357,7 +3681,11 @@
   },
   "filed": "2026-02-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7452"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7452",
+  "fixed_in": {
+   "version": "1.572.4",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "ql-uk-may-day-1995",
@@ -3379,7 +3707,11 @@
   },
   "filed": "2019-07-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/659"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/659",
+  "fixed_in": {
+   "version": "1.16",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-makevanillaswap-spot-calendar",
@@ -3401,7 +3733,11 @@
   },
   "filed": "2026-04-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2611"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2611",
+  "fixed_in": {
+   "version": "1.43",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-bessel-k-large-x",
@@ -3423,7 +3759,11 @@
   },
   "filed": "2026-09-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2800"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2800",
+  "fixed_in": {
+   "version": "1.44",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-cms-spread-unequal-shifts",
@@ -3445,7 +3785,11 @@
   },
   "filed": "2026-10-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2874"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2874",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "taxcalc-projection-custom-growfactors",
@@ -3467,7 +3811,11 @@
   },
   "filed": "2024-12-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2852"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2852",
+  "fixed_in": {
+   "version": "4.3.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-cdcc-zero-for-high-income-2018",
@@ -3489,7 +3837,11 @@
   },
   "filed": "2022-05-25",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/821"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/821",
+  "fixed_in": {
+   "version": "0.67.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-eitc-reduction-applied-to-wrong-base",
@@ -3511,7 +3863,11 @@
   },
   "filed": "2022-05-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/859"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/859",
+  "fixed_in": {
+   "version": "0.70.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-section22-income-missing-ss-subtraction",
@@ -3533,7 +3889,11 @@
   },
   "filed": "2022-06-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/859"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/859",
+  "fixed_in": {
+   "version": "0.70.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ma-fica-deduction-per-taxpayer",
@@ -3555,7 +3915,11 @@
   },
   "filed": "2022-06-07",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/880"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/880",
+  "fixed_in": {
+   "version": "0.72.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ltcg-tax-differs-from-taxsim",
@@ -3577,7 +3941,11 @@
   },
   "filed": "2022-06-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1214"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1214",
+  "fixed_in": {
+   "version": "0.121.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-amt-income-wrong-tax-before-credits",
@@ -3599,7 +3967,11 @@
   },
   "filed": "2022-06-28",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1007"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1007",
+  "fixed_in": {
+   "version": "0.85.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-taxable-ss-omits-tax-exempt-interest",
@@ -3621,7 +3993,11 @@
   },
   "filed": "2022-08-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1509"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1509",
+  "fixed_in": {
+   "version": "0.178.6",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-tuition-ald-uncapped-pre2021",
@@ -3643,7 +4019,11 @@
   },
   "filed": "2022-09-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8064"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8064",
+  "fixed_in": {
+   "version": "1.652.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-lifetime-learning-credit-phaseout-pre2021",
@@ -3665,7 +4045,11 @@
   },
   "filed": "2022-09-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8063"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8063",
+  "fixed_in": {
+   "version": "1.652.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-mo-income-tax-brackets",
@@ -3687,7 +4071,11 @@
   },
   "filed": "2022-11-06",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1486"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1486",
+  "fixed_in": {
+   "version": "0.180.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-tax-exempt-pension-in-agi",
@@ -3709,7 +4097,11 @@
   },
   "filed": "2022-11-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1505"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1505",
+  "fixed_in": {
+   "version": "0.178.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ny-supplemental-tax-2021",
@@ -3731,7 +4123,11 @@
   },
   "filed": "2023-01-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3373"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3373",
+  "fixed_in": {
+   "version": "0.589.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-il-income-additions-subtractions",
@@ -3753,7 +4149,11 @@
   },
   "filed": "2023-01-20",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1688"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1688",
+  "fixed_in": {
+   "version": "0.203.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-md-dependent-care-subtraction",
@@ -3775,7 +4175,11 @@
   },
   "filed": "2023-02-03",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1747"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1747",
+  "fixed_in": {
+   "version": "0.209.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-md-itemized-deduction-property-tax",
@@ -3797,7 +4201,11 @@
   },
   "filed": "2023-02-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1775"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1775",
+  "fixed_in": {
+   "version": "0.213.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-nm-cdcc-cap",
@@ -3819,7 +4227,11 @@
   },
   "filed": "2023-08-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2757"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2757",
+  "fixed_in": {
+   "version": "0.403.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-vt-bottom-bracket-rate",
@@ -3841,7 +4253,11 @@
   },
   "filed": "2023-08-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2892"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2892",
+  "fixed_in": {
+   "version": "0.439.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ut-ss-credit-before-2022",
@@ -3863,7 +4279,11 @@
   },
   "filed": "2023-11-20",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3420"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3420",
+  "fixed_in": {
+   "version": "0.588.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-hi-disabled-exemption",
@@ -3885,7 +4305,11 @@
   },
   "filed": "2023-12-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3372"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3372",
+  "fixed_in": {
+   "version": "0.611.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ss-taxation-base-rate-reuse",
@@ -3907,7 +4331,11 @@
   },
   "filed": "2025-09-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6517"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6517",
+  "fixed_in": {
+   "version": "1.395.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-mt-negative-capital-gains-tax",
@@ -3929,7 +4357,11 @@
   },
   "filed": "2025-12-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6954"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6954",
+  "fixed_in": {
+   "version": "1.461.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-az-property-tax-credit-income",
@@ -3951,7 +4383,11 @@
   },
   "filed": "2025-12-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6957"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6957",
+  "fixed_in": {
+   "version": "1.464.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ms-capital-loss-limit",
@@ -3973,7 +4409,11 @@
   },
   "filed": "2025-12-14",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7294"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7294",
+  "fixed_in": {
+   "version": "1.537.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-nj-same-category-rule",
@@ -3995,7 +4435,11 @@
   },
   "filed": "2025-12-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7280"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7280",
+  "fixed_in": {
+   "version": "1.577.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-mo-agi-capital-loss-allocation",
@@ -4017,7 +4461,11 @@
   },
   "filed": "2026-01-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7303"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7303",
+  "fixed_in": {
+   "version": "1.546.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ar-military-retirement-exemption",
@@ -4039,7 +4487,11 @@
   },
   "filed": "2026-02-13",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7451"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7451",
+  "fixed_in": {
+   "version": "1.613.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-student-loan-interest-aoc-requirement",
@@ -4061,7 +4513,11 @@
   },
   "filed": "2026-02-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7405"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7405",
+  "fixed_in": {
+   "version": "1.558.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-az-families-rebate-subtraction-2024",
@@ -4083,7 +4539,11 @@
   },
   "filed": "2026-02-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7835"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7835",
+  "fixed_in": {
+   "version": "1.630.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "ql-ois-ratehelper-latest-date",
@@ -4105,7 +4565,11 @@
   },
   "filed": "2019-04-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/663"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/663",
+  "fixed_in": {
+   "version": "1.16",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "vectorbt-rolling-std-cancellation",
@@ -4127,7 +4591,11 @@
   },
   "filed": "2024-06-04",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/polakowo/vectorbt/pull/864"
+  "confirmed_by": "merged PR https://github.com/polakowo/vectorbt/pull/864",
+  "fixed_in": {
+   "version": "1.1.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "quantstats-rolling-sharpe-arg-order",
@@ -4149,7 +4617,11 @@
   },
   "filed": "2021-10-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/ranaroussi/quantstats/pull/143"
+  "confirmed_by": "merged PR https://github.com/ranaroussi/quantstats/pull/143",
+  "fixed_in": {
+   "version": "0.0.48",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-sofr-1m-future-helper-averaging-period",
@@ -4171,7 +4643,11 @@
   },
   "filed": "2020-10-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/956"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/956",
+  "fixed_in": {
+   "version": "1.21",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-kirk-spread-option-theta-sign",
@@ -4193,7 +4669,11 @@
   },
   "filed": "2021-05-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1104"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1104",
+  "fixed_in": {
+   "version": "1.23",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-overnight-coupon-accrued-amount-simple-averaging",
@@ -4215,7 +4695,11 @@
   },
   "filed": "2026-01-14",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2427"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2427",
+  "fixed_in": {
+   "version": "1.42",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-partial-time-barrier-start-window-knock-in-put",
@@ -4237,7 +4721,11 @@
   },
   "filed": "2026-10-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2876"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2876",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-soft-barrier-ignores-direction",
@@ -4259,7 +4747,11 @@
   },
   "filed": "2026-10-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2883"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2883",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "financepy-bond-future-conversion-factor-rounding",
@@ -4281,7 +4773,11 @@
   },
   "filed": "2026-12-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/FinancePy-Org/FinancePy/pull/543"
+  "confirmed_by": "merged PR https://github.com/FinancePy-Org/FinancePy/pull/543",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-convertible-tree-gamma-theta-node-indexing",
@@ -4303,7 +4799,11 @@
   },
   "filed": "2026-12-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/FinancePy-Org/FinancePy/pull/542 (note: reporter is the repo owner, so maintainer self-confirmation)"
+  "confirmed_by": "merged PR https://github.com/FinancePy-Org/FinancePy/pull/542 (note: reporter is the repo owner, so maintainer self-confirmation)",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ffn-ulcer-index-sqrt-before-mean",
@@ -4325,7 +4825,11 @@
   },
   "filed": "2023-04-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/196"
+  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/196",
+  "fixed_in": {
+   "version": "0.3.7",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "quantstats-drawdown-days-end-of-data",
@@ -4347,7 +4851,11 @@
   },
   "filed": "2022-12-14",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/ranaroussi/quantstats/pull/234"
+  "confirmed_by": "merged PR https://github.com/ranaroussi/quantstats/pull/234",
+  "fixed_in": {
+   "version": "0.0.60",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "quantstats-cagr-years-divided-by-periods",
@@ -4369,7 +4877,11 @@
   },
   "filed": "2025-08-06",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/ranaroussi/quantstats/pull/460"
+  "confirmed_by": "merged PR https://github.com/ranaroussi/quantstats/pull/460",
+  "fixed_in": {
+   "version": "0.0.70",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "numpy-financial-nper-zero-rate",
@@ -4391,7 +4903,11 @@
   },
   "filed": "2017-02-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/numpy/numpy-financial/pull/21 (\"closes gh-16\"; merged 2019-10-28, 2.5 years after report)"
+  "confirmed_by": "merged PR https://github.com/numpy/numpy-financial/pull/21 (\"closes gh-16\"; merged 2019-10-28, 2.5 years after report)",
+  "fixed_in": {
+   "version": "1.1.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "taxcalc-2021-other-dependent-credit-zero",
@@ -4413,7 +4929,11 @@
   },
   "filed": "2022-04-13",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2677 (merged 2023-03-30; reporter is a core maintainer)"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2677 (merged 2023-03-30; reporter is a core maintainer)",
+  "fixed_in": {
+   "version": "3.4.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "taxcalc-setax-ptax-amc-in-payrolltax",
@@ -4435,7 +4955,11 @@
   },
   "filed": "2024-11-26",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2844 (reporter is a core maintainer)"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2844 (reporter is a core maintainer)",
+  "fixed_in": {
+   "version": "4.3.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "financepy-heston-gatheral-weber-negative-call",
@@ -4457,7 +4981,11 @@
   },
   "filed": "2026-10-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/FinancePy-Org/FinancePy/pull/433"
+  "confirmed_by": "merged PR https://github.com/FinancePy-Org/FinancePy/pull/433",
+  "fixed_in": {
+   "version": "1.1.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ma-excess-exemption-part-a",
@@ -4479,7 +5007,11 @@
   },
   "filed": "2022-06-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/996"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/996",
+  "fixed_in": {
+   "version": "0.84.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ma-short-term-capital-gains-rate",
@@ -4501,7 +5033,11 @@
   },
   "filed": "2022-07-28",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1515"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1515",
+  "fixed_in": {
+   "version": "0.178.7",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ctc-2021-negative-non-refundable",
@@ -4523,7 +5059,11 @@
   },
   "filed": "2022-08-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1271"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1271",
+  "fixed_in": {
+   "version": "0.129.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-american-opportunity-credit-split",
@@ -4545,7 +5085,11 @@
   },
   "filed": "2022-08-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1511"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1511",
+  "fixed_in": {
+   "version": "0.178.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ma-excess-exemption-long-term-gains",
@@ -4567,7 +5111,11 @@
   },
   "filed": "2022-11-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1522"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1522",
+  "fixed_in": {
+   "version": "0.180.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-colorado-ccap-parent-fee-zero",
@@ -4589,7 +5137,11 @@
   },
   "filed": "2023-11-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3209"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3209",
+  "fixed_in": {
+   "version": "0.514.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-utah-retirement-credit-birth-year",
@@ -4611,7 +5163,11 @@
   },
   "filed": "2023-11-20",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3288"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3288",
+  "fixed_in": {
+   "version": "0.536.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-social-security-base-mfs-cohabitated",
@@ -4633,7 +5189,11 @@
   },
   "filed": "2023-12-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4594"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4594",
+  "fixed_in": {
+   "version": "0.780.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-alabama-agi-capital-gains",
@@ -4655,7 +5215,11 @@
   },
   "filed": "2023-12-18",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3490"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3490",
+  "fixed_in": {
+   "version": "0.584.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-utah-taxpayer-credit-deductions",
@@ -4677,7 +5241,11 @@
   },
   "filed": "2023-12-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3580"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3580",
+  "fixed_in": {
+   "version": "0.627.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-rhode-island-property-tax-credit",
@@ -4699,7 +5267,11 @@
   },
   "filed": "2024-01-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3676"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3676",
+  "fixed_in": {
+   "version": "0.631.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-georgia-agi-pension-subtraction",
@@ -4721,7 +5293,11 @@
   },
   "filed": "2024-01-25",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3684"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3684",
+  "fixed_in": {
+   "version": "0.631.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-georgia-itemized-deductions-salt",
@@ -4743,7 +5319,11 @@
   },
   "filed": "2024-01-27",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3711"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3711",
+  "fixed_in": {
+   "version": "0.633.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ohio-senior-credit-missing",
@@ -4765,7 +5345,11 @@
   },
   "filed": "2024-02-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3753"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3753",
+  "fixed_in": {
+   "version": "0.637.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-arkansas-low-income-table-threshold",
@@ -4787,7 +5371,11 @@
   },
   "filed": "2024-02-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3824"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3824",
+  "fixed_in": {
+   "version": "0.651.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-kentucky-family-size-tax-credit",
@@ -4809,7 +5397,11 @@
   },
   "filed": "2024-03-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4129"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4129",
+  "fixed_in": {
+   "version": "0.696.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-virginia-low-income-credit",
@@ -4831,7 +5423,11 @@
   },
   "filed": "2024-03-21",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4261"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4261",
+  "fixed_in": {
+   "version": "0.721.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-arkansas-taxable-capital-gains",
@@ -4853,7 +5449,11 @@
   },
   "filed": "2024-04-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4418"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4418",
+  "fixed_in": {
+   "version": "0.749.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-louisiana-credits-refundable",
@@ -4875,7 +5475,11 @@
   },
   "filed": "2024-05-07",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4496"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4496",
+  "fixed_in": {
+   "version": "0.766.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-arkansas-deduction-allocation-rounding",
@@ -4897,7 +5501,11 @@
   },
   "filed": "2024-06-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4589"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4589",
+  "fixed_in": {
+   "version": "0.779.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-state-variables-defined-for",
@@ -4919,7 +5527,11 @@
   },
   "filed": "2024-09-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5088"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5088",
+  "fixed_in": {
+   "version": "1.85.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-school-meal-categorical-eligibility",
@@ -4941,7 +5553,11 @@
   },
   "filed": "2024-11-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5318"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5318",
+  "fixed_in": {
+   "version": "1.139.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-dc-property-tax-credit-2024",
@@ -4963,7 +5579,11 @@
   },
   "filed": "2024-12-26",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5421"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5421",
+  "fixed_in": {
+   "version": "1.167.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-louisiana-federal-tax-deduction-ptc",
@@ -4985,7 +5605,11 @@
   },
   "filed": "2025-02-28",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5652"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5652",
+  "fixed_in": {
+   "version": "1.203.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-lsr-negative-earnings-sign",
@@ -5007,7 +5631,11 @@
   },
   "filed": "2025-05-27",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6054"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6054",
+  "fixed_in": {
+   "version": "1.309.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-wisconsin-married-couple-credit-negative",
@@ -5029,7 +5657,11 @@
   },
   "filed": "2025-10-21",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6721"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6721",
+  "fixed_in": {
+   "version": "1.424.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-head-start-categorical-eligibility",
@@ -5051,7 +5683,11 @@
   },
   "filed": "2025-11-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6804"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6804",
+  "fixed_in": {
+   "version": "1.432.4",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-chip-children-with-esi",
@@ -5073,7 +5709,11 @@
   },
   "filed": "2025-12-04",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8165"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8165",
+  "fixed_in": {
+   "version": "1.670.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-hawaii-food-excise-credit-negative-agi",
@@ -5095,7 +5735,11 @@
   },
   "filed": "2025-12-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6953"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6953",
+  "fixed_in": {
+   "version": "1.461.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-nj-social-security-double-exclusion",
@@ -5117,7 +5761,11 @@
   },
   "filed": "2025-12-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7281"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7281",
+  "fixed_in": {
+   "version": "1.558.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-aca-required-contribution-below-133-fpl",
@@ -5139,7 +5787,11 @@
   },
   "filed": "2025-12-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7067"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7067",
+  "fixed_in": {
+   "version": "1.485.4",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-qi-medicaid-exclusion",
@@ -5161,7 +5813,11 @@
   },
   "filed": "2026-01-28",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7271"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7271",
+  "fixed_in": {
+   "version": "1.527.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-maryland-cdcc-federal-credit",
@@ -5183,7 +5839,11 @@
   },
   "filed": "2026-02-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7419"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7419",
+  "fixed_in": {
+   "version": "1.567.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ct-eitc-child-bonus",
@@ -5205,7 +5865,11 @@
   },
   "filed": "2026-02-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8438"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8438",
+  "fixed_in": {
+   "version": "1.706.11",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "backtesting-py-sharpe-floored-at-zero",
@@ -5227,7 +5891,11 @@
   },
   "filed": "2022-08-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/kernc/backtesting.py/pull/640"
+  "confirmed_by": "merged PR https://github.com/kernc/backtesting.py/pull/640",
+  "fixed_in": {
+   "version": "0.4.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-partial-time-barrier-cost-of-carry",
@@ -5249,7 +5917,11 @@
   },
   "filed": "2021-01-29",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1005"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1005",
+  "fixed_in": {
+   "version": "1.22",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-overnight-coupon-accrued-amount",
@@ -5271,7 +5943,11 @@
   },
   "filed": "2021-10-22",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1238"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1238",
+  "fixed_in": {
+   "version": "1.25",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-calendar-advance-unadjusted-end-of-month",
@@ -5293,7 +5969,11 @@
   },
   "filed": "2024-02-13",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1917"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1917",
+  "fixed_in": {
+   "version": "1.34",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-black-callable-bond-discounting",
@@ -5315,7 +5995,11 @@
   },
   "filed": "2025-03-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2186"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2186",
+  "fixed_in": {
+   "version": "1.38",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-binomial-vanilla-engine-theta-exercise",
@@ -5337,7 +6021,11 @@
   },
   "filed": "2026-10-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2879"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2879",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-exponential-splines-fixed-kappa-last-coefficient",
@@ -5359,7 +6047,11 @@
   },
   "filed": "2026-11-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3056"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3056",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ffn-infer-nperiods-multi-period-frequency",
@@ -5381,7 +6073,11 @@
   },
   "filed": "2026-08-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/304"
+  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/304",
+  "fixed_in": {
+   "version": "1.2.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "vectorbt-ewm-std-ignores-ddof",
@@ -5403,7 +6099,11 @@
   },
   "filed": "2026-10-07",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/polakowo/vectorbt/pull/884"
+  "confirmed_by": "merged PR https://github.com/polakowo/vectorbt/pull/884",
+  "fixed_in": {
+   "version": "1.2.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "zipline-max-leverage-reporting-period",
@@ -5425,7 +6125,11 @@
   },
   "filed": "2026-02-14",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/stefan-jansen/zipline-reloaded/pull/326"
+  "confirmed_by": "merged PR https://github.com/stefan-jansen/zipline-reloaded/pull/326",
+  "fixed_in": {
+   "version": "3.2.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "taxcalc-domestic-production-deduction-tcja",
@@ -5447,7 +6151,11 @@
   },
   "filed": "2024-09-04",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2807"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2807",
+  "fixed_in": {
+   "version": "4.3.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "taxcalc-negative-agi-reduces-standard-deduction",
@@ -5469,7 +6177,11 @@
   },
   "filed": "2026-07-04",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/3092"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/3092",
+  "fixed_in": {
+   "version": "6.7.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-qualified-dividends-net-capital-gain-formula",
@@ -5491,7 +6203,11 @@
   },
   "filed": "2022-08-05",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1236"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1236",
+  "fixed_in": {
+   "version": "0.124.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-caleitc-investment-income-limit-not-applied",
@@ -5513,7 +6229,11 @@
   },
   "filed": "2023-03-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1908"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1908",
+  "fixed_in": {
+   "version": "0.238.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ohio-adoption-credit-given-to-all-dependents",
@@ -5535,7 +6255,11 @@
   },
   "filed": "2024-01-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3593"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3593",
+  "fixed_in": {
+   "version": "0.617.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-snap-excess-shelter-cap-before-utility-allowance",
@@ -5557,7 +6281,11 @@
   },
   "filed": "2024-01-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3660"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3660",
+  "fixed_in": {
+   "version": "0.629.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ohio-joint-filing-credit-qualifying-income",
@@ -5579,7 +6307,11 @@
   },
   "filed": "2024-01-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3685"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3685",
+  "fixed_in": {
+   "version": "0.637.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-idaho-ctc-both-refundable-and-nonrefundable",
@@ -5601,7 +6333,11 @@
   },
   "filed": "2024-01-25",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3683"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3683",
+  "fixed_in": {
+   "version": "0.631.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-oregon-wfhdc-income-category-rounding",
@@ -5623,7 +6359,11 @@
   },
   "filed": "2024-02-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3757"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3757",
+  "fixed_in": {
+   "version": "0.637.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-snap-individual-utility-allowance-sums-all",
@@ -5645,7 +6385,11 @@
   },
   "filed": "2024-02-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3867"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3867",
+  "fixed_in": {
+   "version": "0.654.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-delaware-elderly-exclusion-one-spouse-eligible",
@@ -5667,7 +6411,11 @@
   },
   "filed": "2024-03-20",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4238"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4238",
+  "fixed_in": {
+   "version": "0.711.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-delaware-joint-deduction-itemize-decision",
@@ -5689,7 +6437,11 @@
   },
   "filed": "2024-04-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4393"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4393",
+  "fixed_in": {
+   "version": "0.734.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mississippi-itemized-deductions-missing-real-estate-tax",
@@ -5711,7 +6463,11 @@
   },
   "filed": "2024-04-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4433"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4433",
+  "fixed_in": {
+   "version": "0.744.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-montana-social-security-addition-subtraction",
@@ -5733,7 +6489,11 @@
   },
   "filed": "2024-05-07",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4510"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4510",
+  "fixed_in": {
+   "version": "0.778.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-arkansas-married-separate-deduction-decision",
@@ -5755,7 +6515,11 @@
   },
   "filed": "2024-05-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4571"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4571",
+  "fixed_in": {
+   "version": "0.777.7",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-student-loan-interest-deduction-uncapped",
@@ -5777,7 +6541,11 @@
   },
   "filed": "2024-06-03",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4669"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4669",
+  "fixed_in": {
+   "version": "1.11.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-irs-2020-bracket-single-threshold",
@@ -5799,7 +6567,11 @@
   },
   "filed": "2024-07-18",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4752"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4752",
+  "fixed_in": {
+   "version": "1.23.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ca-tanf-max-amount-wrong-parameter",
@@ -5821,7 +6593,11 @@
   },
   "filed": "2022-05-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/805"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/805",
+  "fixed_in": {
+   "version": "0.66.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-cdcc-double-subtracted-when-refundable",
@@ -5843,7 +6619,11 @@
   },
   "filed": "2022-07-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1102"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1102",
+  "fixed_in": {
+   "version": "0.98.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-missouri-federal-income-tax-deduction",
@@ -5865,7 +6645,11 @@
   },
   "filed": "2022-11-27",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1526"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1526",
+  "fixed_in": {
+   "version": "0.181.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ny-itemized-real-estate-tax-capped-at-salt",
@@ -5887,7 +6671,11 @@
   },
   "filed": "2025-01-03",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5431"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5431",
+  "fixed_in": {
+   "version": "1.167.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-aca-phase-out-rate-400-fpl",
@@ -5909,7 +6697,11 @@
   },
   "filed": "2025-04-25",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5903"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5903",
+  "fixed_in": {
+   "version": "1.258.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-nc-scca-benefit-not-capped-at-expense",
@@ -5931,7 +6723,11 @@
   },
   "filed": "2025-08-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6353"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6353",
+  "fixed_in": {
+   "version": "1.363.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-maine-property-fairness-credit-veteran-cap",
@@ -5953,7 +6749,11 @@
   },
   "filed": "2025-08-27",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6450"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6450",
+  "fixed_in": {
+   "version": "1.381.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ny-pre-2024-ctc-earned-income-restriction",
@@ -5975,7 +6775,11 @@
   },
   "filed": "2025-09-04",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6509"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6509",
+  "fixed_in": {
+   "version": "1.393.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-snap-self-employment-deduction-counted-twice",
@@ -5997,7 +6801,11 @@
   },
   "filed": "2025-09-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6539"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6539",
+  "fixed_in": {
+   "version": "1.398.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-np-any-collapses-categorical-eligibility",
@@ -6019,7 +6827,11 @@
   },
   "filed": "2025-11-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6806"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6806",
+  "fixed_in": {
+   "version": "1.432.7",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-maine-dependent-exemption-credit-excludes-odc",
@@ -6041,7 +6853,11 @@
   },
   "filed": "2025-12-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6985"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6985",
+  "fixed_in": {
+   "version": "1.462.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ct-social-security-adjustment-uses-85-percent",
@@ -6063,7 +6879,11 @@
   },
   "filed": "2025-12-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7301"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7301",
+  "fixed_in": {
+   "version": "1.541.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-dc-separate-combined-deduction-allocation",
@@ -6085,7 +6905,11 @@
   },
   "filed": "2026-01-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7999"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7999",
+  "fixed_in": {
+   "version": "1.634.16",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "backtesting-py-expectancy-formula",
@@ -6107,7 +6931,11 @@
   },
   "filed": "2020-11-13",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/kernc/backtesting.py/pull/181"
+  "confirmed_by": "merged PR https://github.com/kernc/backtesting.py/pull/181",
+  "fixed_in": {
+   "version": "0.3.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-schedule-backward-first-period-regularity",
@@ -6129,7 +6957,11 @@
   },
   "filed": "2018-02-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2511"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2511",
+  "fixed_in": {
+   "version": "1.42",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-inflation-coupon-ex-coupon-accrual",
@@ -6151,7 +6983,11 @@
   },
   "filed": "2021-02-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1007"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1007",
+  "fixed_in": {
+   "version": "1.22",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-australia-anzac-day-monday",
@@ -6173,7 +7009,11 @@
   },
   "filed": "2022-05-06",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1374"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1374",
+  "fixed_in": {
+   "version": "1.27",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-binomial-convertible-dividend-settlement-spot",
@@ -6195,7 +7035,11 @@
   },
   "filed": "2026-07-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2752"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2752",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-callable-bond-callability-type-mismatch",
@@ -6217,7 +7061,11 @@
   },
   "filed": "2026-10-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2875"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2875",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-bjerksund-stensland-negative-carry-european",
@@ -6239,7 +7087,11 @@
   },
   "filed": "2026-10-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2963"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2963",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-gauss-jacobi-beta-singularity",
@@ -6261,7 +7113,11 @@
   },
   "filed": "2026-10-31",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3008"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3008",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-capfloor-negative-gearing",
@@ -6283,7 +7139,11 @@
   },
   "filed": "2026-11-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3055"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3055",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ffn-to-price-index-round-trip",
@@ -6305,7 +7165,11 @@
   },
   "filed": "2020-04-05",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/292"
+  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/292",
+  "fixed_in": {
+   "version": "1.1.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "zipline-order-sizing-nonpositive-price",
@@ -6327,7 +7191,11 @@
   },
   "filed": "2026-10-29",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/stefan-jansen/zipline-reloaded/pull/366"
+  "confirmed_by": "merged PR https://github.com/stefan-jansen/zipline-reloaded/pull/366",
+  "fixed_in": {
+   "version": "3.2.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-escrowed-dividend-american-implied-vol",
@@ -6349,7 +7217,11 @@
   },
   "filed": "2020-06-25",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/853"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/853",
+  "fixed_in": {
+   "version": "1.19",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-ois-ratehelper-fixing-calendar",
@@ -6371,7 +7243,11 @@
   },
   "filed": "2025-04-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2231"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2231",
+  "fixed_in": {
+   "version": "1.39",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-makeswaption-uninitialized-nominal",
@@ -6393,7 +7269,11 @@
   },
   "filed": "2026-09-14",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2790"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2790",
+  "fixed_in": {
+   "version": "1.44",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "backtesting-py-commission-single-side",
@@ -6415,7 +7295,11 @@
   },
   "filed": "2023-06-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/kernc/backtesting.py/pull/839"
+  "confirmed_by": "merged PR https://github.com/kernc/backtesting.py/pull/839",
+  "fixed_in": {
+   "version": "0.6.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "taxcalc-mfs-salt-cap-phaseout-rate",
@@ -6437,7 +7321,11 @@
   },
   "filed": "2026-10-29",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/3210"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/3210",
+  "fixed_in": {
+   "version": "6.9.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-hoh-capital-gains-thresholds",
@@ -6459,7 +7347,11 @@
   },
   "filed": "2022-08-06",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1223"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1223",
+  "fixed_in": {
+   "version": "0.121.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ca-cdcc-multipliers-on-expenses",
@@ -6481,7 +7373,11 @@
   },
   "filed": "2023-03-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2043"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/2043",
+  "fixed_in": {
+   "version": "0.263.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mi-tier3-retirement-military-cap",
@@ -6503,7 +7399,11 @@
   },
   "filed": "2023-12-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3497"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3497",
+  "fixed_in": {
+   "version": "0.595.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mi-home-heating-credit-overstated",
@@ -6525,7 +7425,11 @@
   },
   "filed": "2024-01-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3623"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3623",
+  "fixed_in": {
+   "version": "0.629.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-hi-eitc-refundable-2021-2022",
@@ -6547,7 +7451,11 @@
   },
   "filed": "2024-01-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3674"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3674",
+  "fixed_in": {
+   "version": "0.631.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ca-tanf-disregards-monthly-vs-yearly",
@@ -6569,7 +7477,11 @@
   },
   "filed": "2024-01-26",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3710"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3710",
+  "fixed_in": {
+   "version": "0.633.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-negative-non-refundable-ctc",
@@ -6591,7 +7503,11 @@
   },
   "filed": "2024-01-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3800"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3800",
+  "fixed_in": {
+   "version": "0.646.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-oh-exemption-credit-not-nonrefundable",
@@ -6613,7 +7529,11 @@
   },
   "filed": "2024-02-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3760"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3760",
+  "fixed_in": {
+   "version": "0.637.6",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ar-agi-social-security-excluded",
@@ -6635,7 +7555,11 @@
   },
   "filed": "2024-03-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4127"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4127",
+  "fixed_in": {
+   "version": "0.697.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ky-pension-exclusion-counted-twice",
@@ -6657,7 +7581,11 @@
   },
   "filed": "2024-03-20",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4242"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4242",
+  "fixed_in": {
+   "version": "0.711.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-separated-filer-own-spouse",
@@ -6679,7 +7607,11 @@
   },
   "filed": "2024-03-25",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4294"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4294",
+  "fixed_in": {
+   "version": "0.713.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ky-spouses-different-deduction-choice",
@@ -6701,7 +7633,11 @@
   },
   "filed": "2024-04-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4330"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4330",
+  "fixed_in": {
+   "version": "0.722.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-de-mfs-itemization-choice",
@@ -6723,7 +7659,11 @@
   },
   "filed": "2024-04-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4365"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4365",
+  "fixed_in": {
+   "version": "0.729.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ny-household-credit-brackets",
@@ -6745,7 +7685,11 @@
   },
   "filed": "2024-04-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4414"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4414",
+  "fixed_in": {
+   "version": "0.743.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ar-capital-loss-cap",
@@ -6767,7 +7711,11 @@
   },
   "filed": "2024-04-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4467"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4467",
+  "fixed_in": {
+   "version": "0.770.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mt-dependent-exemption-allocation",
@@ -6789,7 +7737,11 @@
   },
   "filed": "2024-04-29",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4483"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4483",
+  "fixed_in": {
+   "version": "0.759.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-la-cdcc-refundable-split",
@@ -6811,7 +7763,11 @@
   },
   "filed": "2024-05-07",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4504"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4504",
+  "fixed_in": {
+   "version": "0.769.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-va-itemize-without-federal",
@@ -6833,7 +7789,11 @@
   },
   "filed": "2024-05-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4571"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4571",
+  "fixed_in": {
+   "version": "0.777.7",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-federal-amt-qdiv-ltcg",
@@ -6855,7 +7815,11 @@
   },
   "filed": "2024-07-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4815"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4815",
+  "fixed_in": {
+   "version": "1.45.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-snap-child-support-deduction-twice",
@@ -6877,7 +7841,11 @@
   },
   "filed": "2024-11-26",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5384"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5384",
+  "fixed_in": {
+   "version": "1.155.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ny-college-tuition-cap-per-student",
@@ -6899,7 +7867,11 @@
   },
   "filed": "2025-01-04",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5431"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5431",
+  "fixed_in": {
+   "version": "1.167.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ca-itemized-limit-excludes-all-interest",
@@ -6921,7 +7893,11 @@
   },
   "filed": "2025-06-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6188"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6188",
+  "fixed_in": {
+   "version": "1.327.4",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-negative-state-agi-subtractions",
@@ -6943,7 +7919,11 @@
   },
   "filed": "2025-08-21",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6430"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6430",
+  "fixed_in": {
+   "version": "1.377.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-mn-cdcc-worksheet-lines",
@@ -6965,7 +7945,11 @@
   },
   "filed": "2025-09-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6552"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6552",
+  "fixed_in": {
+   "version": "1.400.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-nj-cdcc-actual-federal-credit",
@@ -6987,7 +7971,11 @@
   },
   "filed": "2025-11-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6815"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6815",
+  "fixed_in": {
+   "version": "1.438.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ok-stc-capital-gains-netting",
@@ -7009,7 +7997,11 @@
   },
   "filed": "2025-12-14",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8393"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/8393",
+  "fixed_in": {
+   "version": "1.705.7",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-az-family-tax-credit-income",
@@ -7031,7 +8023,11 @@
   },
   "filed": "2025-12-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6990"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6990",
+  "fixed_in": {
+   "version": "1.485.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-dc-se-loss-addition-uncapped",
@@ -7053,7 +8049,11 @@
   },
   "filed": "2026-02-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7437"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7437",
+  "fixed_in": {
+   "version": "1.572.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ma-scb-social-security-line4",
@@ -7075,7 +8075,11 @@
   },
   "filed": "2022-07-03",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1054"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1054",
+  "fixed_in": {
+   "version": "0.88.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-sc-2021-tax-brackets",
@@ -7097,7 +8101,11 @@
   },
   "filed": "2023-12-02",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3364"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3364",
+  "fixed_in": {
+   "version": "0.563.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mi-2024-home-heating-credit-rate",
@@ -7119,7 +8127,11 @@
   },
   "filed": "2025-09-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6520"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6520",
+  "fixed_in": {
+   "version": "1.396.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-riverside-gr-zero-unit",
@@ -7141,7 +8153,11 @@
   },
   "filed": "2026-01-13",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7162"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7162",
+  "fixed_in": {
+   "version": "1.500.2",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "ql-cir-plusplus-bond-option-z",
@@ -7163,7 +8179,11 @@
   },
   "filed": "2018-04-20",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1286"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/1286",
+  "fixed_in": {
+   "version": "1.25",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-makeois-end-of-month-end-date",
@@ -7185,7 +8205,11 @@
   },
   "filed": "2026-02-23",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2459"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2459",
+  "fixed_in": {
+   "version": "1.42",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-errorfunction-saturation-1-eps",
@@ -7207,7 +8231,11 @@
   },
   "filed": "2026-09-15",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2799"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2799",
+  "fixed_in": {
+   "version": "1.44",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-yoy-capfloor-lag-subtracted-twice",
@@ -7229,7 +8257,11 @@
   },
   "filed": "2026-10-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2877"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2877",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-actualactual-isma-penultimate-date",
@@ -7251,7 +8283,11 @@
   },
   "filed": "2026-10-22",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2946"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2946",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-overnight-coupon-lookback-inconsistent",
@@ -7273,7 +8309,11 @@
   },
   "filed": "2026-11-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3118"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3118",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-zeroinflation-lagged-interp-offset",
@@ -7295,7 +8335,11 @@
   },
   "filed": "2026-11-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3095"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3095",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "bt-split-false-bankruptcy",
@@ -7317,7 +8361,11 @@
   },
   "filed": "2026-11-21",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/pmorissette/bt/pull/683"
+  "confirmed_by": "merged PR https://github.com/pmorissette/bt/pull/683",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ffn-groupstats-nan-dropna-distortion",
@@ -7339,7 +8387,11 @@
   },
   "filed": "2021-08-26",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/299"
+  "confirmed_by": "merged PR https://github.com/pmorissette/ffn/pull/299",
+  "fixed_in": {
+   "version": "1.2.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "vectorbt-gross-exposure-signed",
@@ -7361,7 +8413,11 @@
   },
   "filed": "2026-03-26",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/polakowo/vectorbt/pull/837"
+  "confirmed_by": "merged PR https://github.com/polakowo/vectorbt/pull/837",
+  "fixed_in": {
+   "version": "0.28.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "zipline-maxdrawdown-trough-denominator",
@@ -7383,7 +8439,11 @@
   },
   "filed": "2026-11-09",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/stefan-jansen/zipline-reloaded/pull/370"
+  "confirmed_by": "merged PR https://github.com/stefan-jansen/zipline-reloaded/pull/370",
+  "fixed_in": {
+   "version": "3.2.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "taxcalc-cdcc-phaseout-step-rounding",
@@ -7405,7 +8465,11 @@
   },
   "filed": "2024-07-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2779"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/2779",
+  "fixed_in": {
+   "version": "4.2.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "taxcalc-eitc-childless-mfs-filers",
@@ -7427,7 +8491,11 @@
   },
   "filed": "2026-11-01",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/3222"
+  "confirmed_by": "merged PR https://github.com/PSLmodels/Tax-Calculator/pull/3222",
+  "fixed_in": {
+   "version": "6.9.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ma-short-term-gains-collectibles-deduction",
@@ -7449,7 +8517,11 @@
   },
   "filed": "2022-06-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1512"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/1512",
+  "fixed_in": {
+   "version": "0.178.5",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-me-fairness-credit-income-definition",
@@ -7471,7 +8543,11 @@
   },
   "filed": "2023-11-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3319"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3319",
+  "fixed_in": {
+   "version": "0.541.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-sc-senior-exemption-retirement-offset",
@@ -7493,7 +8569,11 @@
   },
   "filed": "2023-12-07",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3396"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3396",
+  "fixed_in": {
+   "version": "0.574.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-al-federal-tax-deduction",
@@ -7515,7 +8595,11 @@
   },
   "filed": "2023-12-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3483"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3483",
+  "fixed_in": {
+   "version": "0.583.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-sc-taxable-income-base",
@@ -7537,7 +8621,11 @@
   },
   "filed": "2023-12-30",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3560"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3560",
+  "fixed_in": {
+   "version": "0.603.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-wv-family-tax-credit-agi-and-amt",
@@ -7559,7 +8647,11 @@
   },
   "filed": "2024-01-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3622"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3622",
+  "fixed_in": {
+   "version": "0.620.3",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ar-low-income-tax-joint-missing-agi-sum",
@@ -7581,7 +8673,11 @@
   },
   "filed": "2024-01-25",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3817"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3817",
+  "fixed_in": {
+   "version": "0.648.4",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ar-low-income-tables-mfs",
@@ -7603,7 +8699,11 @@
   },
   "filed": "2024-02-12",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3859"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/3859",
+  "fixed_in": {
+   "version": "0.655.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ms-qbi-double-counted",
@@ -7625,7 +8725,11 @@
   },
   "filed": "2024-04-03",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4329"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4329",
+  "fixed_in": {
+   "version": "0.738.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-de-joint-variables-convention",
@@ -7647,7 +8751,11 @@
   },
   "filed": "2024-04-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4388"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4388",
+  "fixed_in": {
+   "version": "0.733.1",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-nj-property-tax-credit-income-test",
@@ -7669,7 +8777,11 @@
   },
   "filed": "2024-05-04",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4632"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4632",
+  "fixed_in": {
+   "version": "0.787.0",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-va-itemized-limitation-real-estate-tax-cap",
@@ -7691,7 +8803,11 @@
   },
   "filed": "2024-05-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4534"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4534",
+  "fixed_in": {
+   "version": "0.775.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-mn-child-credit-phaseout",
@@ -7713,7 +8829,11 @@
   },
   "filed": "2024-06-11",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4628"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/4628",
+  "fixed_in": {
+   "version": "0.785.2",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "policyengine-us-ny-exemptions-child-age",
@@ -7735,7 +8855,11 @@
   },
   "filed": "2024-12-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5409"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5409",
+  "fixed_in": {
+   "version": "1.161.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ssi-spousal-deeming-order",
@@ -7757,7 +8881,11 @@
   },
   "filed": "2025-02-17",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5615"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5615",
+  "fixed_in": {
+   "version": "1.220.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-fisc-act-negative-agi",
@@ -7779,7 +8907,11 @@
   },
   "filed": "2025-02-28",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5649"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/5649",
+  "fixed_in": {
+   "version": "1.203.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-mt-mfs-same-return-doubled-deductions",
@@ -7801,7 +8933,11 @@
   },
   "filed": "2025-06-24",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6345"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6345",
+  "fixed_in": {
+   "version": "1.362.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ri-personal-exemption-phaseout-reform",
@@ -7823,7 +8959,11 @@
   },
   "filed": "2025-10-22",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6734"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6734",
+  "fixed_in": {
+   "version": "1.425.4",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ia-cdcc-percentage-income",
@@ -7845,7 +8985,11 @@
   },
   "filed": "2025-12-14",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6978"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/6978",
+  "fixed_in": {
+   "version": "1.464.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-hoh-qualifying-relative",
@@ -7867,7 +9011,11 @@
   },
   "filed": "2025-12-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7010"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7010",
+  "fixed_in": {
+   "version": "1.550.0",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-ri-retirement-subtraction-per-person",
@@ -7889,7 +9037,11 @@
   },
   "filed": "2025-12-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7295"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7295",
+  "fixed_in": {
+   "version": "1.534.6",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-il-hbwd-earned-income-exemptions",
@@ -7911,7 +9063,11 @@
   },
   "filed": "2026-01-13",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7166"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7166",
+  "fixed_in": {
+   "version": "1.500.3",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "policyengine-us-hi-cdcc-negative",
@@ -7933,7 +9089,11 @@
   },
   "filed": "2026-02-16",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7441"
+  "confirmed_by": "merged PR https://github.com/PolicyEngine/policyengine-us/pull/7441",
+  "fixed_in": {
+   "version": "1.572.1",
+   "basis": "first version set in the project file after the fix"
+  }
  },
  {
   "id": "ql-thailand-calendar-chulalongkorn-day",
@@ -7955,7 +9115,11 @@
   },
   "filed": "2020-11-27",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/970"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/970",
+  "fixed_in": {
+   "version": "1.21",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-ju-quadratic-nan-zero-rate",
@@ -7977,7 +9141,11 @@
   },
   "filed": "2026-08-19",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2739"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2739",
+  "fixed_in": {
+   "version": "1.44",
+   "basis": "first release tag containing the fix"
+  }
  },
  {
   "id": "ql-binomial-american-expiry-exercise",
@@ -7999,7 +9167,11 @@
   },
   "filed": "2026-10-08",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2878"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2878",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-analytic-barrier-underflow-term",
@@ -8021,7 +9193,11 @@
   },
   "filed": "2026-10-29",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2992"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/2992",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  },
  {
   "id": "ql-capped-yoy-coupon-shared-pricer-state",
@@ -8043,6 +9219,10 @@
   },
   "filed": "2026-11-10",
   "reporter": "third_party",
-  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3052"
+  "confirmed_by": "merged PR https://github.com/lballabio/QuantLib/pull/3052",
+  "fixed_in": {
+   "version": null,
+   "basis": "merged, not in a release yet"
+  }
  }
 ]

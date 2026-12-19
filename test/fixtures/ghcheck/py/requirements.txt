@@ -1,0 +1,5 @@
+# pinned old QuantLib, loose gs-quant, unrelated numpy
+QuantLib==1.30
+gs-quant>=1.0
+numpy==2.1.0
+bt  # unpinned
