@@ -1,0 +1,760 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GERO Verify",
+    "version": "1.0.0",
+    "description": "Invoice totals, duplicate charges, AI token bills, loan calculations and reproducible calculation errors. Each paid call costs 0.01 USDC on Base.",
+    "x-guidance": "Send the arguments as a JSON object directly to the selected POST path. Validate inputs first. An authorized payment can be charged even for invalid input (422). An unsigned request returns a 402 quote. Use anonymous data only. Free examples are at https://www.gero.uz/verify/.",
+    "contact": {
+      "url": "https://www.gero.uz/verify/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://www.gero.uz"
+    }
+  ],
+  "paths": {
+    "/api/x402/get_known_error": {
+      "post": {
+        "operationId": "get_known_error",
+        "summary": "Get a known calculation error",
+        "description": "GERO Verify get_known_error: Known calculation error record. Returns one confirmed bug in a public finance, pricing, risk, tax or numerics library by id: wrong and correct results, a minimal reproducing input, impact, fix, upstream status and public links.",
+        "tags": [
+          "Calculation errors"
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              },
+              "example": {
+                "id": "backtesting-py-profit-factor-cash-pnl"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "id": {},
+                    "title": {},
+                    "project": {},
+                    "area": {},
+                    "wrong": {},
+                    "correct": {},
+                    "fix": {},
+                    "links": {},
+                    "filed": {},
+                    "upstream_status": {}
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required or settlement failed",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 x402 v2 terms on an unsigned request",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+          }
+        }
+      }
+    },
+    "/api/x402/verify_duplicates": {
+      "post": {
+        "operationId": "verify_duplicates",
+        "summary": "Find duplicate charges",
+        "description": "GERO Verify verify_duplicates: Duplicate charge detector. Finds billing IDs that repeat within one batch of charges, payouts or invoices and flags repeated IDs with different amounts for review; row numbers start at 1.",
+        "tags": [
+          "Billing and finance"
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+                        },
+                        "amount": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "amount"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "currency",
+                  "events"
+                ]
+              },
+              "example": {
+                "currency": "USD",
+                "events": [
+                  {
+                    "id": "job-1",
+                    "amount": "14.50"
+                  },
+                  {
+                    "id": "job-2",
+                    "amount": "8.00"
+                  },
+                  {
+                    "id": "job-1",
+                    "amount": "14.50"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "currency": {},
+                    "flags": {},
+                    "possible_excess_excluding_conflicts": {}
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required or settlement failed",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 x402 v2 terms on an unsigned request",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+          }
+        }
+      }
+    },
+    "/api/x402/verify_invoice": {
+      "post": {
+        "operationId": "verify_invoice",
+        "summary": "Check an invoice total",
+        "description": "GERO Verify verify_invoice: Invoice total checker. Recomputes a two-decimal invoice from integer quantities, tax-exclusive unit prices, a fixed discount before tax and one tax rate in basis points, rounded half up on the net subtotal, and reports whether the stated total matches, with the correct amount.",
+        "tags": [
+          "Billing and finance"
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "billed": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "qty": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000000000
+                        },
+                        "unit_price": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                        }
+                      },
+                      "required": [
+                        "qty",
+                        "unit_price"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  },
+                  "discount": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  },
+                  "tax_bps": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "required": [
+                  "currency",
+                  "billed",
+                  "lines",
+                  "discount",
+                  "tax_bps"
+                ]
+              },
+              "example": {
+                "currency": "USD",
+                "lines": [
+                  {
+                    "qty": 3,
+                    "unit_price": "40.00"
+                  },
+                  {
+                    "qty": 2,
+                    "unit_price": "15.00"
+                  }
+                ],
+                "discount": "10.00",
+                "tax_bps": 750,
+                "billed": "155.00"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "currency": {},
+                    "billed": {},
+                    "expected": {},
+                    "billed_minus_expected": {},
+                    "subtotal": {},
+                    "net": {},
+                    "tax": {}
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required or settlement failed",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 x402 v2 terms on an unsigned request",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+          }
+        }
+      }
+    },
+    "/api/x402/verify_loan_apr": {
+      "post": {
+        "operationId": "verify_loan_apr",
+        "summary": "Check a loan APR",
+        "description": "GERO Verify verify_loan_apr: Loan APR checker. Recomputes the annual percentage rate of a closed-end loan with equal payments and regular periods by the US Regulation Z actuarial method and reports whether a disclosed APR is within the 1/8 percentage point tolerance of 12 CFR 1026.22(a)(2).",
+        "tags": [
+          "Billing and finance"
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "principal": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  },
+                  "prepaid_finance_charges": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  },
+                  "payment": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  },
+                  "periods_per_year": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 52,
+                    "enum": [
+                      1,
+                      2,
+                      4,
+                      12,
+                      24,
+                      26,
+                      52
+                    ]
+                  },
+                  "periods": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1200
+                  },
+                  "claimed_apr_percent": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,2})([.][0-9]{1,10})?$"
+                  }
+                },
+                "required": [
+                  "currency",
+                  "principal",
+                  "prepaid_finance_charges",
+                  "payment",
+                  "periods_per_year",
+                  "periods",
+                  "claimed_apr_percent"
+                ]
+              },
+              "example": {
+                "currency": "USD",
+                "principal": "200000.00",
+                "prepaid_finance_charges": "4000.00",
+                "payment": "1000.00",
+                "periods_per_year": 12,
+                "periods": 360,
+                "claimed_apr_percent": "4.3871"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "currency": {},
+                    "claimed_apr_percent": {},
+                    "apr_percent": {},
+                    "claimed_minus_apr_points": {},
+                    "amount_financed": {},
+                    "apr_without_prepaid_charges_percent": {},
+                    "consistent_with": {},
+                    "scope": {}
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required or settlement failed",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 x402 v2 terms on an unsigned request",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+          }
+        }
+      }
+    },
+    "/api/x402/verify_loan_payment": {
+      "post": {
+        "operationId": "verify_loan_payment",
+        "summary": "Check a loan payment",
+        "description": "GERO Verify verify_loan_payment: Loan and mortgage payment checker. Recomputes the level payment of a fully amortizing loan (nominal annual rate divided by periods per year, payments at period end, rounded half up to cents) and, when a claimed payment differs, names the common convention that reproduces it.",
+        "tags": [
+          "Billing and finance"
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "principal": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  },
+                  "annual_rate_percent": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,2})([.][0-9]{1,10})?$"
+                  },
+                  "periods_per_year": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 52,
+                    "enum": [
+                      1,
+                      2,
+                      4,
+                      12,
+                      24,
+                      26,
+                      52
+                    ]
+                  },
+                  "periods": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1200
+                  },
+                  "claimed_payment": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  }
+                },
+                "required": [
+                  "currency",
+                  "principal",
+                  "annual_rate_percent",
+                  "periods_per_year",
+                  "periods",
+                  "claimed_payment"
+                ]
+              },
+              "example": {
+                "currency": "USD",
+                "principal": "120000.00",
+                "annual_rate_percent": "3.5",
+                "periods_per_year": 12,
+                "periods": 360,
+                "claimed_payment": "350.00"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "currency": {},
+                    "expected": {},
+                    "periodic_rate_percent": {},
+                    "exact_payment": {},
+                    "total_of_payments_at_rounded_payment": {},
+                    "claimed": {},
+                    "claimed_minus_expected": {},
+                    "consistent_with": {}
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required or settlement failed",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 x402 v2 terms on an unsigned request",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+          }
+        }
+      }
+    },
+    "/api/x402/verify_usage": {
+      "post": {
+        "operationId": "verify_usage",
+        "summary": "Check an AI token bill",
+        "description": "GERO Verify verify_usage: AI and LLM API bill checker. Recomputes the cost of token usage from supplied rates per million tokens (input including cached tokens, output separate, flat rates, final sum rounded half up to cents) and reports whether the billed amount matches.",
+        "tags": [
+          "Billing and finance"
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "billed": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,2})?$"
+                  },
+                  "input_tokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "cached_tokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "output_tokens": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "input_per_million": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,6})?$"
+                  },
+                  "cached_per_million": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,6})?$"
+                  },
+                  "output_per_million": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,6})?$"
+                  }
+                },
+                "required": [
+                  "currency",
+                  "billed",
+                  "input_tokens",
+                  "cached_tokens",
+                  "output_tokens",
+                  "input_per_million",
+                  "cached_per_million",
+                  "output_per_million"
+                ]
+              },
+              "example": {
+                "currency": "USD",
+                "input_tokens": 1000000,
+                "cached_tokens": 800000,
+                "output_tokens": 100000,
+                "input_per_million": "5",
+                "cached_per_million": "1",
+                "output_per_million": "15",
+                "billed": "6.50"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "currency": {},
+                    "billed": {},
+                    "expected": {},
+                    "billed_minus_expected": {},
+                    "uncached_tokens": {},
+                    "exact_cost": {}
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required or settlement failed",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 x402 v2 terms on an unsigned request",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+          }
+        }
+      }
+    }
+  }
+}
