@@ -1,6 +1,15 @@
 # GERO Verify
 
-Try the [interactive examples](https://www.gero.uz/verify/) or connect your agent to an independent arithmetic check before reviewing a bill. Free access during this research pilot. No login or payment.
+**Check a dependency before merging, or a bill before approving it.** The [GitHub Action](https://github.com/marketplace/actions/gero-known-calculation-errors) scans dependency files locally against 378 documented calculation errors. The free [MCP server](#connect-over-mcp) and [REST API](#try-rest) let agents check numbers and look up reproductions.
+
+| Start here | What you can check |
+| --- | --- |
+| [Add the Action to CI](#check-your-dependencies-in-github-actions) | Which pinned versions predate a known fix? |
+| [Try a token bill](https://www.gero.uz/verify/#usage) | Did the bill count cache hits at full price? |
+| [Import n8n or Postman examples](https://github.com/kadyrbekovhamit-cyber/gero-verify/tree/main/examples) | Does a hotel bill include a second transfer? |
+| [Preview an x402 price](https://github.com/kadyrbekovhamit-cyber/gero-verify/tree/main/examples#preview-a-price-without-paying) | Optional USDC payments on Base for agents with a budget. |
+
+**Example from QuantLib.** With a 91-day lag, a date mismatch produced an interpolation weight of 3.31 instead of 0.47. See the [upstream fix](https://github.com/lballabio/QuantLib/pull/3095). A dependency match is a reason to check the affected calculation. It does not establish that your application used it.
 
 ## Check a sample in one minute
 
@@ -97,7 +106,9 @@ The example returns `above`. The expected cost is $3.30. Only 200,000 input toke
 
 ## Paid access over x402
 
-Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`); preview deployments also accept Base Sepolia (`eip155:84532`) for testing. Payments are verified and settled through the Coinbase CDP facilitator, and the routes are listed in the x402 Bazaar. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. The free REST and MCP endpoints above are unchanged. `get_known_error` is paid the same way; `search_known_errors` is free.
+**Opt-in only. Invalid arguments can also cost money.** [Check the price without a wallet](https://github.com/kadyrbekovhamit-cyber/gero-verify/tree/main/examples#preview-a-price-without-paying).
+
+Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`); preview deployments also accept Base Sepolia (`eip155:84532`) for testing. Payments are verified and settled through the Coinbase CDP facilitator, with discovery metadata for the x402 Bazaar. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. The free REST and MCP endpoints above are unchanged. `get_known_error` is paid the same way; `search_known_errors` is free.
 
 ## Known calculation errors
 
@@ -110,6 +121,8 @@ The action scans the repository's dependency files and reports every dependency 
 ```yaml
 # .github/workflows/known-errors.yml
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   known-errors:
     runs-on: ubuntu-latest

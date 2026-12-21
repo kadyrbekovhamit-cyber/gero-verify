@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "GERO | Calculation errors and billing checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Find a QuantLib interpolation bug",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gero-Mode",
+            "value": "demo"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"search_known_errors\",\n  \"arguments\": {\n    \"project\": \"QuantLib\",\n    \"query\": \"ZeroInflationTermStructure\",\n    \"limit\": 3\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://www.gero.uz/api/verify",
+        "description": "Find a QuantLib interpolation bug"
+      }
+    },
+    {
+      "name": "Read the reproduction and upstream fix",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gero-Mode",
+            "value": "demo"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"get_known_error\",\n  \"arguments\": {\n    \"id\": \"ql-zeroinflation-lagged-interp-offset\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://www.gero.uz/api/verify",
+        "description": "Read the reproduction and upstream fix"
+      }
+    },
+    {
+      "name": "Hotel invoice",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gero-Mode",
+            "value": "demo"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"verify_invoice\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"lines\": [\n      {\n        \"qty\": 3,\n        \"unit_price\": \"80.00\"\n      },\n      {\n        \"qty\": 1,\n        \"unit_price\": \"20.00\"\n      }\n    ],\n    \"discount\": \"15.00\",\n    \"tax_bps\": 0,\n    \"billed\": \"265.00\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://www.gero.uz/api/verify",
+        "description": "Hotel: three nights, one transfer, fixed discount, no extra tax"
+      }
+    },
+    {
+      "name": "Repeated transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gero-Mode",
+            "value": "demo"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"verify_duplicates\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"events\": [\n      {\n        \"id\": \"stay-1\",\n        \"amount\": \"240.00\"\n      },\n      {\n        \"id\": \"transfer-1\",\n        \"amount\": \"20.00\"\n      },\n      {\n        \"id\": \"transfer-1\",\n        \"amount\": \"20.00\"\n      }\n    ]\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://www.gero.uz/api/verify",
+        "description": "Trips: possible duplicate transfer, one verified shared service ID"
+      }
+    },
+    {
+      "name": "Supplier discount and tax",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gero-Mode",
+            "value": "demo"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"verify_invoice\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"lines\": [\n      {\n        \"qty\": 3,\n        \"unit_price\": \"40.00\"\n      }\n    ],\n    \"discount\": \"20.00\",\n    \"tax_bps\": 1000,\n    \"billed\": \"112.00\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://www.gero.uz/api/verify",
+        "description": "Supplier: net price with one tax rate"
+      }
+    },
+    {
+      "name": "AI cache discount",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gero-Mode",
+            "value": "demo"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"verify_usage\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"input_tokens\": 1000000,\n    \"cached_tokens\": 800000,\n    \"output_tokens\": 100000,\n    \"input_per_million\": \"5\",\n    \"cached_per_million\": \"1\",\n    \"output_per_million\": \"15\",\n    \"billed\": \"6.50\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://www.gero.uz/api/verify",
+        "description": "AI: cached tokens included in input, synthetic flat prices"
+      }
+    },
+    {
+      "name": "Loan payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Gero-Mode",
+            "value": "demo"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"verify_loan_payment\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"principal\": \"12000.00\",\n    \"annual_rate_percent\": \"12\",\n    \"periods_per_year\": 12,\n    \"periods\": 12,\n    \"claimed_payment\": \"1120.00\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://www.gero.uz/api/verify",
+        "description": "Calculator: nominal rate, 12 equal end-of-month payments, no fees"
+      }
+    }
+  ]
+}

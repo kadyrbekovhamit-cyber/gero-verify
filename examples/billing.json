@@ -1,0 +1,144 @@
+[
+  {
+    "label": "Hotel: three nights, one transfer, fixed discount, no extra tax",
+    "name": "verify_invoice",
+    "arguments": {
+      "currency": "USD",
+      "lines": [
+        {
+          "qty": 3,
+          "unit_price": "80.00"
+        },
+        {
+          "qty": 1,
+          "unit_price": "20.00"
+        }
+      ],
+      "discount": "15.00",
+      "tax_bps": 0,
+      "billed": "265.00"
+    },
+    "result": {
+      "status": "above",
+      "currency": "USD",
+      "billed": "265.00",
+      "expected": "245.00",
+      "billed_minus_expected": "20.00",
+      "subtotal": "260.00",
+      "net": "245.00",
+      "tax": "0.00"
+    }
+  },
+  {
+    "label": "Trips: possible duplicate transfer, one verified shared service ID",
+    "name": "verify_duplicates",
+    "arguments": {
+      "currency": "USD",
+      "events": [
+        {
+          "id": "stay-1",
+          "amount": "240.00"
+        },
+        {
+          "id": "transfer-1",
+          "amount": "20.00"
+        },
+        {
+          "id": "transfer-1",
+          "amount": "20.00"
+        }
+      ]
+    },
+    "result": {
+      "status": "review",
+      "currency": "USD",
+      "flags": [
+        {
+          "kind": "repeat",
+          "rows": [
+            2,
+            3
+          ]
+        }
+      ],
+      "possible_excess_excluding_conflicts": "20.00"
+    }
+  },
+  {
+    "label": "Supplier: net price with one tax rate",
+    "name": "verify_invoice",
+    "arguments": {
+      "currency": "USD",
+      "lines": [
+        {
+          "qty": 3,
+          "unit_price": "40.00"
+        }
+      ],
+      "discount": "20.00",
+      "tax_bps": 1000,
+      "billed": "112.00"
+    },
+    "result": {
+      "status": "above",
+      "currency": "USD",
+      "billed": "112.00",
+      "expected": "110.00",
+      "billed_minus_expected": "2.00",
+      "subtotal": "120.00",
+      "net": "100.00",
+      "tax": "10.00"
+    }
+  },
+  {
+    "label": "AI: cached tokens included in input, synthetic flat prices",
+    "name": "verify_usage",
+    "arguments": {
+      "currency": "USD",
+      "input_tokens": 1000000,
+      "cached_tokens": 800000,
+      "output_tokens": 100000,
+      "input_per_million": "5",
+      "cached_per_million": "1",
+      "output_per_million": "15",
+      "billed": "6.50"
+    },
+    "result": {
+      "status": "above",
+      "currency": "USD",
+      "billed": "6.50",
+      "expected": "3.30",
+      "billed_minus_expected": "3.20",
+      "uncached_tokens": 200000,
+      "exact_cost": "3.300000000000"
+    }
+  },
+  {
+    "label": "Calculator: nominal rate, 12 equal end-of-month payments, no fees",
+    "name": "verify_loan_payment",
+    "arguments": {
+      "currency": "USD",
+      "principal": "12000.00",
+      "annual_rate_percent": "12",
+      "periods_per_year": 12,
+      "periods": 12,
+      "claimed_payment": "1120.00"
+    },
+    "result": {
+      "status": "above",
+      "currency": "USD",
+      "expected": "1066.19",
+      "periodic_rate_percent": "1.00000000000000",
+      "exact_payment": "1066.1854641401",
+      "total_of_payments_at_rounded_payment": "12794.28",
+      "claimed": "1120.00",
+      "claimed_minus_expected": "53.81",
+      "consistent_with": [
+        {
+          "convention": "flat_add_on_interest",
+          "payment": "1120.00"
+        }
+      ]
+    }
+  }
+]

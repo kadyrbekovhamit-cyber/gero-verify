@@ -1,0 +1,157 @@
+{
+  "name": "GERO | Hotel, duplicate transfer and AI bill checks",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "06c606c8-55a1-45d8-bdf1-99b89579cd47",
+      "name": "Check sample bills",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        230
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.gero.uz/api/verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Gero-Mode",
+              "value": "demo"
+            },
+            {
+              "name": "X-Gero-Client",
+              "value": "n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"name\": \"verify_invoice\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"lines\": [\n      {\n        \"qty\": 3,\n        \"unit_price\": \"80.00\"\n      },\n      {\n        \"qty\": 1,\n        \"unit_price\": \"20.00\"\n      }\n    ],\n    \"discount\": \"15.00\",\n    \"tax_bps\": 0,\n    \"billed\": \"265.00\"\n  }\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "f6e190df-5029-4f34-807e-ea4288befd00",
+      "name": "Hotel invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.gero.uz/api/verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Gero-Mode",
+              "value": "demo"
+            },
+            {
+              "name": "X-Gero-Client",
+              "value": "n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"name\": \"verify_duplicates\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"events\": [\n      {\n        \"id\": \"stay-1\",\n        \"amount\": \"240.00\"\n      },\n      {\n        \"id\": \"transfer-1\",\n        \"amount\": \"20.00\"\n      },\n      {\n        \"id\": \"transfer-1\",\n        \"amount\": \"20.00\"\n      }\n    ]\n  }\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "f6e190df-5029-4f34-807e-ea4288befd01",
+      "name": "Repeated transfer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.gero.uz/api/verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Gero-Mode",
+              "value": "demo"
+            },
+            {
+              "name": "X-Gero-Client",
+              "value": "n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"name\": \"verify_usage\",\n  \"arguments\": {\n    \"currency\": \"USD\",\n    \"input_tokens\": 1000000,\n    \"cached_tokens\": 800000,\n    \"output_tokens\": 100000,\n    \"input_per_million\": \"5\",\n    \"cached_per_million\": \"1\",\n    \"output_per_million\": \"15\",\n    \"billed\": \"6.50\"\n  }\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "f6e190df-5029-4f34-807e-ea4288befd03",
+      "name": "AI cache discount",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        440
+      ]
+    }
+  ],
+  "connections": {
+    "Check sample bills": {
+      "main": [
+        [
+          {
+            "node": "Hotel invoice",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Repeated transfer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI cache discount",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
