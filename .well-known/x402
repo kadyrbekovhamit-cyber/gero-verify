@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "resources": [
+    "https://www.gero.uz/api/x402/get_known_error",
+    "https://www.gero.uz/api/x402/verify_duplicates",
+    "https://www.gero.uz/api/x402/verify_invoice",
+    "https://www.gero.uz/api/x402/verify_loan_apr",
+    "https://www.gero.uz/api/x402/verify_loan_payment",
+    "https://www.gero.uz/api/x402/verify_usage"
+  ]
+}
