@@ -1,5 +1,5 @@
 name: GERO known calculation errors
-description: Flags dependencies with confirmed calculation errors in finance, pricing, tax and numerics libraries, and the version that fixed each one.
+description: Flags dependencies with known calculation errors in finance, pricing, tax and math libraries and shows fixed versions.
 author: GERO
 branding:
   icon: check-circle
