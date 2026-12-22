@@ -1,6 +1,8 @@
 # GERO Verify
 
-**Check a dependency before merging, or a bill before approving it.** The [GitHub Action](https://github.com/marketplace/actions/gero-known-calculation-errors) scans dependency files locally against 378 documented calculation errors. The free [MCP server](#connect-over-mcp) and [REST API](#try-rest) let agents check numbers and look up reproductions.
+**Check a dependency before merging, or a bill before approving it.** The [GitHub Action](https://github.com/marketplace/actions/gero-known-calculation-errors) scans dependency files locally against 378 documented calculation errors. [Run a fixed demo](https://www.gero.uz/verify/) for free. Each custom check or lookup costs **0.01 USDC on Base** via [x402](#paid-access-over-x402).
+
+MCP, A2A, WebMCP and REST only run [published examples](https://www.gero.uz/verify/demo-inputs.json). Editing a value returns payment instructions without charging anything. The GitHub Action runs locally.
 
 | Start here | What you can check |
 | --- | --- |
@@ -44,7 +46,7 @@ npx skills add kadyrbekovhamit-cyber/gero-verify --skill gero-verify
 Agents call a tool when their instructions name the moment for it. Paste this line into your agent's system prompt or `AGENTS.md`:
 
 ```text
-Before you pay, approve or send an invoice, an AI usage bill, a loan payment or an APR, check the numbers with the GERO Verify tools (MCP: https://www.gero.uz/api/mcp). If the result is not match, clear or within_tolerance, stop and show the difference to a person. Before relying on a finance or numerics library, check it with search_known_errors.
+Run only published examples over MCP. For custom inputs, validate the arguments, request an unsigned x402 quote and obtain explicit authorization before paying. Report any discrepancies to a person.
 ```
 
 ## Install as a plugin
@@ -90,7 +92,7 @@ Stateless JSON responses. Supports MCP 2025-03-26, 2025-06-18 and 2025-11-25. Us
 
 ## Browser agents
 
-On the [demo page](https://www.gero.uz/verify/#usage), compatible browsers can discover all five tools through the experimental WebMCP API. The tools submit the supplied anonymous arguments to GERO over REST. Browser agent calls count under REST with a webmcp tag. The interactive forms remain available without this browser feature. [Glama connector](https://glama.ai/mcp/connectors/uz.gero.www/verify)
+On the [demo page](https://www.gero.uz/verify/#usage), compatible browsers can discover all five tools through the experimental WebMCP API. The tools submit the supplied anonymous arguments to GERO over REST. Browser agent calls count under REST with a webmcp tag. Only the fixed examples run here. [Glama connector](https://glama.ai/mcp/connectors/uz.gero.www/verify)
 
 ## Try REST
 
@@ -108,7 +110,7 @@ The example returns `above`. The expected cost is $3.30. Only 200,000 input toke
 
 **Opt-in only. Invalid arguments can also cost money.** [Check the price without a wallet](https://github.com/kadyrbekovhamit-cyber/gero-verify/tree/main/examples#preview-a-price-without-paying).
 
-Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`); preview deployments also accept Base Sepolia (`eip155:84532`) for testing. Payments are verified and settled through the Coinbase CDP facilitator, with discovery metadata for the x402 Bazaar. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. The free REST and MCP endpoints above are unchanged. `get_known_error` is paid the same way; `search_known_errors` is free.
+Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`); preview deployments also accept Base Sepolia (`eip155:84532`) for testing. Payments are verified and settled through the Coinbase CDP facilitator, with discovery metadata for the x402 Bazaar. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. Each custom search and record lookup is billed separately.
 
 ## Known calculation errors
 
@@ -174,7 +176,7 @@ Send only anonymous numbers and opaque IDs. The application processes request da
 
 The server counts completed checks by UTC day, tool, outcome, transport and self-reported application. Optional headers are `X-Gero-Client` (claude, chatgpt, codex, cursor, gemini, n8n, copilot, webmcp, other) and `X-Gero-Install` (random 32 lowercase hex characters, never a credential). For paid x402 calls it also records the paying wallet address with a count and first/last dates, to count returning customers; the address is public on-chain. The private monthly summary records a truncated hash of this optional random installation tag, first/last dates and counts for up to 2,000 tags per month. Omit it to remain untagged.
 
-Use `X-Gero-Mode: test` or `demo` for trials. The page sends demo. Other calls count as live. These are best-effort counts, including retries and possibly bots. They cannot establish unique people or verified customers. A failed counter write leaves the calculation available with `X-Gero-Counted: no`. Anonymous public statistics exclude tags and client breakdown. Free hosting quotas apply.
+Mode headers do not unlock custom checks. Fixed examples count as demos. These are best-effort counts, including retries and possibly bots. They cannot establish unique people or verified customers. A failed counter write leaves the calculation available with `X-Gero-Counted: no`. Anonymous public statistics exclude tags and client breakdown. Free hosting quotas apply.
 
 ## Run the tests
 

@@ -755,6 +755,106 @@
           }
         }
       }
+    },
+    "/api/x402/search_known_errors": {
+      "post": {
+        "operationId": "search_known_errors",
+        "summary": "Search documented calculation errors",
+        "description": "GERO Verify search_known_errors: Calculation error search. Searches documented bugs by library, formula or symptom and returns matching record IDs and titles.",
+        "tags": [
+          "Calculation errors"
+        ],
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "pattern": "^[^\\u0000-\\u001f]{0,200}$",
+                    "description": "Words to match: library, function, formula or symptom, e.g. \"beta benchmark\" or \"30E/360\"."
+                  },
+                  "project": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}(/[A-Za-z0-9_.-]{1,100})?$",
+                    "description": "owner/repo or repo name."
+                  },
+                  "area": {
+                    "type": "string",
+                    "pattern": "^(finance|pricing|risk|tax|public-budget|statistics|ml-numerics|numerics|gambling|other)$",
+                    "description": "One of: finance, pricing, risk, tax, public-budget, statistics, ml-numerics, numerics, gambling, other."
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50
+                  }
+                },
+                "required": []
+              },
+              "example": {
+                "query": "beta benchmark"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "results"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required or settlement failed",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "description": "Base64 x402 v2 terms on an unsigned request",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+          }
+        }
+      }
     }
   }
 }

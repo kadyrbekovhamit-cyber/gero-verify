@@ -1,6 +1,6 @@
 # GERO Verify
 
-Use the configured GERO Verify MCP tools for anonymous numbers the user permits sending to GERO. Keep sensitive documents local. Do not transmit names, receipts, API keys, account identifiers or prompts. Replace each distinct charge ID with a local alias, preserving equality and row order. Without permission for remote processing, calculate locally or provide an anonymous example.
+Use MCP only for fixed demos from https://www.gero.uz/verify/demo-inputs.json. Custom checks and searches require x402 at 0.01 USDC per call on Base. Review https://www.gero.uz/openapi.json and obtain explicit payment authorization first. Invalid paid inputs may also be charged. Keep sensitive documents local. Do not transmit names, receipts, API keys, account identifiers or prompts. Replace each distinct charge ID with a local alias, preserving equality and row order. Without permission for remote processing, calculate locally or provide an anonymous example.
 
 Use one currency with two decimal places per call. Pass monetary amounts as decimal strings. Check the tool schema before calling. Missing rates or ambiguous pricing rules require clarification.
 
@@ -10,7 +10,7 @@ Use one currency with two decimal places per call. Pass monetary amounts as deci
 - **verify_loan_payment** — Fully amortizing loan with level payments at period end. Pass the nominal annual rate as a percentage string ("6.5"), payments per year and the number of payments. If the claimed payment differs, the result lists conventions that reproduce it: annual rate applied each period, payments at period start, flat add-on interest, interest ignored or interest only. Balloon payments, fees inside the payment and variable rates are out of scope.
 - **verify_loan_apr** — US Regulation Z actuarial APR for equal payments and a regular first period. Pass principal, prepaid finance charges, payment, payments per year, number of payments and the disclosed APR. Within 1/8 of a percentage point returns within_tolerance. Odd first periods, irregular payments and the EU APRC are out of scope.
 
-- **search_known_errors / get_known_error** — Before relying on a result from a finance, pricing, risk, tax or numerics library, search it (free). If a listed error may affect your result, read the full record and say so.
+- **search_known_errors / get_known_error** — Before relying on a result from a finance, pricing, risk, tax or numerics library, search it. If a listed error may affect your result, read the full record and say so.
 
 Report the billed amount, recomputed amount, signed difference and assumptions, or the flagged row numbers. A positive difference means billed above the supplied formula. Verify exceptions against the contract before drawing conclusions. Never initiate, authorize or reject a payment through this skill.
 

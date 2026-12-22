@@ -6,6 +6,7 @@
     "https://www.gero.uz/api/x402/verify_invoice",
     "https://www.gero.uz/api/x402/verify_loan_apr",
     "https://www.gero.uz/api/x402/verify_loan_payment",
-    "https://www.gero.uz/api/x402/verify_usage"
+    "https://www.gero.uz/api/x402/verify_usage",
+    "https://www.gero.uz/api/x402/search_known_errors"
   ]
 }

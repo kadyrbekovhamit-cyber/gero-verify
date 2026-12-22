@@ -14,11 +14,11 @@ These examples use synthetic inputs. No signup, API key, payment or scheduled jo
 
 The first two warnings could describe the **same $20**. Count it once if confirmed. Check the original booking, refunds and any fees before contacting the supplier. Matching amounts alone do not prove a duplicate.
 
-The workflow starts only on a manual run. It uses fixed samples, no credentials and no payment nodes. To adapt it, replace the sample body with anonymized fields from your workflow. Keep demo mode during testing. Route mismatches, missing data and timeouts to human review.
+The workflow starts only on a manual run. It uses fixed samples, no credentials and no payment nodes. For custom inputs use an authorized x402 client. Modified examples return HTTP 402. Route mismatches, missing data and timeouts to human review.
 
 ## Reproduce an error in Postman
 
-[Download the collection](https://raw.githubusercontent.com/kadyrbekovhamit-cyber/gero-verify/main/examples/gero.postman_collection.json) and import the JSON into Postman. All seven requests use the free REST endpoint.
+[Download the collection](https://raw.githubusercontent.com/kadyrbekovhamit-cyber/gero-verify/main/examples/gero.postman_collection.json) and import the JSON into Postman. All seven requests run fixed examples for free.
 
 1. Run **Find a QuantLib interpolation bug**. Check for ID `ql-zeroinflation-lagged-interp-offset`.
 2. Run **Read the reproduction and upstream fix**. Compare `wrong`, `correct` and `links.pr` with the [upstream change](https://github.com/lballabio/QuantLib/pull/3095).
@@ -26,7 +26,7 @@ The workflow starts only on a manual run. It uses fixed samples, no credentials 
 
 ## Preview a price without paying
 
-Use x402 if your agent already purchases tools per call. The same lookup is also free over MCP and REST. The following command runs from a checkout of this repository with Node.js 20 or later.
+Use x402 if your agent already purchases tools per call. Only fixed examples run over MCP and REST. The following command runs from a checkout of this repository with Node.js 20 or later.
 
 ```sh
 node examples/quote.mjs
@@ -34,7 +34,7 @@ node examples/quote.mjs
 
 [Read the script](quote.mjs). It makes one unsigned request, checks the HTTP 402 offer for 0.01 USDC on Base and exits with `paid: false`. It never loads a wallet. The preview is a price check and returns no paid report.
 
-For an authorized x402 client, first find the relevant record with free `search_known_errors`. Pass only the selected ID to the paid route.
+For an authorized x402 client, first find the relevant record with a separate paid `search_known_errors` call. Pass only the selected ID to the paid route.
 
 ```http
 POST https://www.gero.uz/api/x402/get_known_error

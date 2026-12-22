@@ -1,6 +1,6 @@
 {
   "name": "GERO Verify",
-  "description": "Exact checks of money arithmetic for agents: invoice totals, AI token bills, duplicate charges, loan payments and APR under US Regulation Z, plus a searchable list of confirmed calculation errors in public finance and numerics code. Free over A2A and MCP; one US cent per call over x402 (USDC on Base) at https://www.gero.uz/api/x402/<skill>.",
+  "description": "Exact checks of money arithmetic for agents: invoice totals, AI token bills, duplicate charges, loan payments and APR under US Regulation Z, plus a searchable list of confirmed calculation errors in public finance and numerics code. Fixed demos over A2A and MCP. Custom requests cost one US cent per call over x402 (USDC on Base) at https://www.gero.uz/api/x402/<skill>.",
   "supportedInterfaces": [
     {
       "url": "https://www.gero.uz/api/a2a",
@@ -35,7 +35,7 @@
     {
       "id": "verify_invoice",
       "name": "Check an invoice total",
-      "description": "Use before paying, approving or sending an invoice, or when asked to double-check an invoice total. Recompute a two-decimal invoice. Integer quantities, tax-exclusive unit prices, fixed discount before tax. One tax rate in basis points, rounded half up on the net subtotal.",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use before paying, approving or sending an invoice, or when asked to double-check an invoice total. Recompute a two-decimal invoice. Integer quantities, tax-exclusive unit prices, fixed discount before tax. One tax rate in basis points, rounded half up on the net subtotal.",
       "tags": [
         "finance",
         "verification",
@@ -58,7 +58,7 @@
     {
       "id": "verify_usage",
       "name": "Check an AI token bill",
-      "description": "Use before paying or disputing an AI or LLM API bill, or when token costs look wrong. Check an AI bill against supplied rates per million tokens. Input includes cached tokens, output is separate. Flat rates, no tax or minimum. Round only the final sum half up to cents.",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use before paying or disputing an AI or LLM API bill, or when token costs look wrong. Check an AI bill against supplied rates per million tokens. Input includes cached tokens, output is separate. Flat rates, no tax or minimum. Round only the final sum half up to cents.",
       "tags": [
         "finance",
         "verification",
@@ -81,7 +81,7 @@
     {
       "id": "verify_duplicates",
       "name": "Find duplicate charges",
-      "description": "Use before paying a batch of charges, payouts or invoices, to catch the same charge billed twice. Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use before paying a batch of charges, payouts or invoices, to catch the same charge billed twice. Find repeated billing IDs within this one batch. Use opaque case-sensitive IDs unique per expected charge. Different amounts under one ID need review. Returned row numbers start at 1.",
       "tags": [
         "finance",
         "verification",
@@ -104,7 +104,7 @@
     {
       "id": "verify_loan_payment",
       "name": "Check a loan payment",
-      "description": "Use before quoting, accepting or disputing a monthly loan or mortgage payment. Recompute the level payment of a fully amortizing loan: nominal annual rate divided by periods per year, payments at period end, payment rounded half up to cents. If the claimed payment differs, report which common convention reproduces it.",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use before quoting, accepting or disputing a monthly loan or mortgage payment. Recompute the level payment of a fully amortizing loan: nominal annual rate divided by periods per year, payments at period end, payment rounded half up to cents. If the claimed payment differs, report which common convention reproduces it.",
       "tags": [
         "finance",
         "verification",
@@ -126,7 +126,7 @@
     {
       "id": "verify_loan_apr",
       "name": "Check a loan APR",
-      "description": "Use before quoting, accepting or disclosing a loan APR. Check a disclosed APR for a closed-end loan with equal payments and regular periods, by the US Regulation Z actuarial method. Amount financed = principal minus prepaid finance charges. Within 1/8 of a percentage point counts as accurate for a regular transaction (12 CFR 1026.22(a)(2)).",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use before quoting, accepting or disclosing a loan APR. Check a disclosed APR for a closed-end loan with equal payments and regular periods, by the US Regulation Z actuarial method. Amount financed = principal minus prepaid finance charges. Within 1/8 of a percentage point counts as accurate for a regular transaction (12 CFR 1026.22(a)(2)).",
       "tags": [
         "finance",
         "verification",
@@ -148,7 +148,7 @@
     {
       "id": "search_known_errors",
       "name": "Search known calculation errors",
-      "description": "Use before relying on results from a finance, pricing, risk, tax or numerics library, or when asked to find published bugs in such code. Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy, PolicyEngine US tax and benefit rules). Each record has a public pull request, issue or write-up. Free. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use before relying on results from a finance, pricing, risk, tax or numerics library, or when asked to find published bugs in such code. Search confirmed calculation errors in public code: finance, pricing, risk, tax, public budget and numerics libraries (for example Goldman Sachs gs-quant, Google tf-quant-finance, ISDA CDM, QuantLib, FinancePy, PolicyEngine US tax and benefit rules). Each record has a public pull request, issue or write-up. Returns ids and one-line titles; get_known_error gives the wrong and correct values, the reproducing input and the fix.",
       "tags": [
         "known-errors",
         "finance",
@@ -169,7 +169,7 @@
     {
       "id": "get_known_error",
       "name": "Get a known calculation error",
-      "description": "Use after search_known_errors, when a listed error may affect your result. Return one confirmed calculation error by id: the wrong result, the correct result, a minimal reproducing input, the impact, the fix, its status upstream and public links.",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use after search_known_errors, when a listed error may affect your result. Return one confirmed calculation error by id: the wrong result, the correct result, a minimal reproducing input, the impact, the fix, its status upstream and public links.",
       "tags": [
         "known-errors",
         "finance",
