@@ -14,6 +14,15 @@ save('openapi.json',{openapi:'3.1.0',info:{title:'GERO Verify',version:'1.3.0'},
  '/api/verify-stats':{get:{operationId:'stats',summary:'Aggregate check counts this UTC month',responses:{200:{description:'Monthly counts'},503:{description:'Unavailable'}}}}
 }})
 // A2A agent card (v1.0), served at https://www.gero.uz/.well-known/agent-card.json
+const keywords={
+ verify_invoice:['check invoice totals','sales tax','discount','accounts payable'],
+ verify_usage:['verify AI token bill','LLM cost','cached tokens','API billing'],
+ verify_duplicates:['duplicate charge detector','double billing','duplicate payments','billing IDs'],
+ verify_loan_payment:['loan payment','mortgage','fixed rate'],
+ verify_loan_apr:['annual percentage rate','APR','Regulation Z'],
+ get_known_error:['calculation error','bug lookup'],
+ search_known_errors:['calculation errors','dependency search']
+}
 mkdirSync('.well-known',{recursive:true})
 writeFileSync('.well-known/agent-card.json',JSON.stringify({
  name:'GERO Verify',
@@ -27,6 +36,6 @@ writeFileSync('.well-known/agent-card.json',JSON.stringify({
  defaultInputModes:['application/json','text/plain'],
  defaultOutputModes:['application/json'],
  skills:Object.entries(registry).map(([id,c])=>({id,name:c.title,description:c.description,
-  tags:id.includes('known')?['known-errors','finance','numerics']:['finance','verification','arithmetic'],
+  tags:[...(id.includes('known')?['known-errors','finance','numerics']:['finance','verification','arithmetic']),...keywords[id]],
   examples:[JSON.stringify({skill:id,arguments:c.example})],inputModes:['application/json'],outputModes:['application/json']}))
 },null,2)+'\n')

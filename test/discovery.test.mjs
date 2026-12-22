@@ -20,3 +20,22 @@ test('discovery lists each paid POST route and accepts all published examples',(
     assert.equal(op['x-payment-info'].price.currency,'USD')
   }
 })
+
+test('public service manifest quotes the production invoice route and price',async()=>{
+  const {PAY_TO,PRICE}=await import('../lib/paid.mjs')
+  const service=load('.well-known/x402-service.json')
+  assert.equal(service.endpoint,'https://www.gero.uz/api/x402/verify_invoice')
+  assert.ok(load('.well-known/x402').resources.includes(service.endpoint))
+  assert.equal(service.payment.address,PAY_TO)
+  assert.equal(service.payment.chain,'base')
+  assert.equal(service.pricing.currency,'USDC')
+  assert.equal('$'+service.pricing.base,PRICE)
+})
+test('A2A skills and x402 summaries describe the same billing tasks',()=>{
+  const {skills}=load('.well-known/agent-card.json')
+  const {paths}=load('openapi.json')
+  for(const [id,phrase] of Object.entries({verify_invoice:'check invoice totals',verify_usage:'verify AI token bill',verify_duplicates:'duplicate charge detector'})){
+    assert.ok(skills.find(s=>s.id===id).tags.includes(phrase))
+    assert.ok(paths['/api/x402/'+id].post.summary.toLowerCase().includes(phrase.toLowerCase()))
+  }
+})

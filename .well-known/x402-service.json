@@ -1,0 +1,24 @@
+{
+  "x402": "1.0",
+  "name": "GERO Verify - Invoice total checker",
+  "description": "Check invoice totals against quantities, unit prices, discount and tax. Returns the correct total and whether it matches. POST anonymous JSON. See https://www.gero.uz/openapi.json for examples. Invalid signed calls may be charged.",
+  "capabilities": [
+    "finance",
+    "invoice",
+    "check invoice totals",
+    "accounts payable",
+    "tax",
+    "billing"
+  ],
+  "pricing": {
+    "currency": "USDC",
+    "base": "0.01",
+    "unit": "request"
+  },
+  "payment": {
+    "address": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+    "chain": "base",
+    "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
+  },
+  "endpoint": "https://www.gero.uz/api/x402/verify_invoice"
+}

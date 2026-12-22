@@ -39,7 +39,11 @@
       "tags": [
         "finance",
         "verification",
-        "arithmetic"
+        "arithmetic",
+        "check invoice totals",
+        "sales tax",
+        "discount",
+        "accounts payable"
       ],
       "examples": [
         "{\"skill\":\"verify_invoice\",\"arguments\":{\"currency\":\"USD\",\"lines\":[{\"qty\":3,\"unit_price\":\"40.00\"},{\"qty\":2,\"unit_price\":\"15.00\"}],\"discount\":\"10.00\",\"tax_bps\":750,\"billed\":\"155.00\"}}"
@@ -58,7 +62,11 @@
       "tags": [
         "finance",
         "verification",
-        "arithmetic"
+        "arithmetic",
+        "verify AI token bill",
+        "LLM cost",
+        "cached tokens",
+        "API billing"
       ],
       "examples": [
         "{\"skill\":\"verify_usage\",\"arguments\":{\"currency\":\"USD\",\"input_tokens\":1000000,\"cached_tokens\":800000,\"output_tokens\":100000,\"input_per_million\":\"5\",\"cached_per_million\":\"1\",\"output_per_million\":\"15\",\"billed\":\"6.50\"}}"
@@ -77,7 +85,11 @@
       "tags": [
         "finance",
         "verification",
-        "arithmetic"
+        "arithmetic",
+        "duplicate charge detector",
+        "double billing",
+        "duplicate payments",
+        "billing IDs"
       ],
       "examples": [
         "{\"skill\":\"verify_duplicates\",\"arguments\":{\"currency\":\"USD\",\"events\":[{\"id\":\"job-1\",\"amount\":\"14.50\"},{\"id\":\"job-2\",\"amount\":\"8.00\"},{\"id\":\"job-1\",\"amount\":\"14.50\"}]}}"
@@ -96,7 +108,10 @@
       "tags": [
         "finance",
         "verification",
-        "arithmetic"
+        "arithmetic",
+        "loan payment",
+        "mortgage",
+        "fixed rate"
       ],
       "examples": [
         "{\"skill\":\"verify_loan_payment\",\"arguments\":{\"currency\":\"USD\",\"principal\":\"120000.00\",\"annual_rate_percent\":\"3.5\",\"periods_per_year\":12,\"periods\":360,\"claimed_payment\":\"350.00\"}}"
@@ -115,7 +130,10 @@
       "tags": [
         "finance",
         "verification",
-        "arithmetic"
+        "arithmetic",
+        "annual percentage rate",
+        "APR",
+        "Regulation Z"
       ],
       "examples": [
         "{\"skill\":\"verify_loan_apr\",\"arguments\":{\"currency\":\"USD\",\"principal\":\"200000.00\",\"prepaid_finance_charges\":\"4000.00\",\"payment\":\"1000.00\",\"periods_per_year\":12,\"periods\":360,\"claimed_apr_percent\":\"4.3871\"}}"
@@ -134,7 +152,9 @@
       "tags": [
         "known-errors",
         "finance",
-        "numerics"
+        "numerics",
+        "calculation errors",
+        "dependency search"
       ],
       "examples": [
         "{\"skill\":\"search_known_errors\",\"arguments\":{\"query\":\"beta benchmark\"}}"
@@ -153,7 +173,9 @@
       "tags": [
         "known-errors",
         "finance",
-        "numerics"
+        "numerics",
+        "calculation error",
+        "bug lookup"
       ],
       "examples": [
         "{\"skill\":\"get_known_error\",\"arguments\":{\"id\":\"backtesting-py-profit-factor-cash-pnl\"}}"
