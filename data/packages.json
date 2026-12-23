@@ -373,5 +373,23 @@
    "ecosystem": "swift",
    "name": "apple/swift-numerics"
   }
+ ],
+ "google/meridian": [
+  {
+   "ecosystem": "pypi",
+   "name": "google-meridian"
+  }
+ ],
+ "uber/orbit": [
+  {
+   "ecosystem": "pypi",
+   "name": "orbit-ml"
+  }
+ ],
+ "openbq-org/OpenBB": [
+  {
+   "ecosystem": "pypi",
+   "name": "openbb-quantitative"
+  }
  ]
 }

@@ -9224,5 +9224,325 @@
    "version": null,
    "basis": "merged, not in a release yet"
   }
+ },
+ {
+  "id": "google-meridian-conversions-as-dollars",
+  "title": "Google’s Meridian can read a $100 sale as $1",
+  "project": "google/meridian",
+  "publisher": "Google",
+  "area": "statistics",
+  "component": "CalibrationBuilder",
+  "wrong": "ROI prior mean 0.02 for an experiment of 0.02 conversions per dollar at $100 per conversion",
+  "correct": "ROI prior mean about 2.0",
+  "example": null,
+  "impact": "If an ad experiment counts conversions and the marketing model runs on revenue, Meridian treats each conversion as one dollar. At $100 per conversion, the return on ad spend starts from 0.02 instead of 2.00.",
+  "fix": "Convert non-revenue experiments to revenue before calibrating a revenue model",
+  "status": "issue_open",
+  "links": {
+   "pr": "https://github.com/google/meridian/pull/2142",
+   "issue": "https://github.com/google/meridian/issues/2141",
+   "article": "https://www.gero.uz/research/articles/google-meridian-conversions-as-dollars.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "uber-orbit-rmsse-test-scale",
+  "title": "Uber’s forecasting scorecard can call a good forecast ten times worse than a guess",
+  "project": "uber/orbit",
+  "publisher": "Uber",
+  "area": "statistics",
+  "component": "rmsse",
+  "wrong": "RMSSE 10.0",
+  "correct": "RMSSE 0.1",
+  "example": null,
+  "impact": "Orbit’s RMSSE score should compare a forecast with a simple guess over past data. It measures the guess on the wrong period, so 0.1 can be reported as 10.",
+  "fix": "Scale the error by the training history",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/uber/orbit/pull/898",
+   "issue": "https://github.com/uber/orbit/issues/897",
+   "article": "https://www.gero.uz/research/articles/uber-orbit-rmsse-test-scale.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "tax-calculator-amt-section-68",
+  "title": "An open-source US tax model charges one family $2,981 too much from 2026",
+  "project": "PSLmodels/Tax-Calculator",
+  "publisher": "PSLmodels",
+  "area": "tax",
+  "component": "AMT",
+  "wrong": "AMT $61,827",
+  "correct": "AMT $58,846",
+  "example": null,
+  "impact": "Tax-Calculator applies the new limit on itemized deductions to the alternative minimum tax. The law says that limit does not apply there.",
+  "fix": "Undo the section 68 reduction when computing AMT income",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/PSLmodels/Tax-Calculator/pull/3235",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/tax-calculator-amt-section-68.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "nvidia-log-returns-portfolio",
+  "title": "NVIDIA’s portfolio backtest shows $7.89 where the money would be $16.22",
+  "project": "NVIDIA-AI-Blueprints/portfolio-optimization",
+  "publisher": "NVIDIA",
+  "area": "finance",
+  "component": "portfolio_backtester (LOG returns)",
+  "wrong": "$1 grows to $7.89 (378 stocks, 2005-2024)",
+  "correct": "$1 grows to $16.22",
+  "example": null,
+  "impact": "The backtest averages the logarithms of stock returns across stocks. That is not what a portfolio earns, and it hides half of the growth in a 20-year example.",
+  "fix": "Convert log returns to simple returns before weighting across assets",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/NVIDIA-AI-Blueprints/portfolio-optimization/pull/92",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/nvidia-log-returns-portfolio.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "nvidia-rebalancing-wrong-year",
+  "title": "NVIDIA’s rebalancing example checks August 2022 against prices from March 2005",
+  "project": "NVIDIA-AI-Blueprints/portfolio-optimization",
+  "publisher": "NVIDIA",
+  "area": "finance",
+  "component": "_check_drift_from_optimal",
+  "wrong": "Drift 0.0 for a 50/50 portfolio that moved to 80/20",
+  "correct": "Drift 0.6",
+  "example": null,
+  "impact": "The code that decides when to rebalance a portfolio looks up the wrong rows. In NVIDIA’s own example it is 17 years off.",
+  "fix": "Look up prices by date and normalise position values by portfolio value",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/NVIDIA-AI-Blueprints/portfolio-optimization/pull/93",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/nvidia-rebalancing-wrong-year.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "nvidia-signal-agent-false-discoveries",
+  "title": "NVIDIA’s trading-signal agent calls random noise significant 30% of the time",
+  "project": "NVIDIA-AI-Blueprints/quantitative-signal-discovery-agent",
+  "publisher": "NVIDIA",
+  "area": "statistics",
+  "component": "compute_rank_ic",
+  "wrong": "Noise has p < 0.05 in 29-33% of runs",
+  "correct": "About 5%",
+  "example": null,
+  "impact": "A 5% test should be fooled by noise about 5% of the time. With default settings and slow-moving signals, this one is fooled in 29–33% of cases.",
+  "fix": "Use Hansen-Hodrick standard errors for overlapping returns",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/NVIDIA-AI-Blueprints/quantitative-signal-discovery-agent/pull/7",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/nvidia-signal-agent-false-discoveries.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "cfpb-college-loan-limit",
+  "title": "A US government college calculator accepts $9,000 in loans where the limit is $5,500",
+  "project": "cfpb/consumerfinance.gov",
+  "publisher": "CFPB",
+  "area": "finance",
+  "component": "_enforceLimits",
+  "wrong": "Accepts $9,000 for a dependent first-year student",
+  "correct": "$5,500 combined limit",
+  "example": null,
+  "impact": "The Consumer Financial Protection Bureau’s tool lets a first-year student plan with federal loans they cannot get. The funding gap then looks smaller than it is.",
+  "fix": "Subtract subsidized loans from the combined limit",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/cfpb/consumerfinance.gov/pull/9232",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/cfpb-college-loan-limit.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "cbo-ev-chargers-fewer-cars",
+  "title": "In a CBO model, paying for EV chargers leads to 101,000 fewer electric cars",
+  "project": "US-CBO/electric_vehicle_model",
+  "publisher": "Congressional Budget Office",
+  "area": "public-budget",
+  "component": "calc_vehicle_prices.do",
+  "wrong": "Charger subsidies cut the 2024 EV share from 9.86% to 9.50%",
+  "correct": "Charger subsidies should not remove the older EV tax credit",
+  "example": null,
+  "impact": "The switch that adds charger subsidies also removes an older tax credit for buyers. The result is visible in the output files the agency published.",
+  "fix": "Tie the older credit to the switch for the new EV credit",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/US-CBO/electric_vehicle_model/pull/1",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/cbo-ev-chargers-fewer-cars.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "cbo-captax-lifo-reversed",
+  "title": "A CBO tax model gets the repeal of LIFO backwards",
+  "project": "US-CBO/captax",
+  "publisher": "Congressional Budget Office",
+  "area": "public-budget",
+  "component": "calculator.py",
+  "wrong": "LIFO repeal gives an inventory EMTR of 26.45%",
+  "correct": "32.15%",
+  "example": null,
+  "impact": "Ending a tax break for inventories should raise the tax rate. In CBO’s CapTax model the rate falls from 29.4% to 26.5% instead of rising to 32.2%.",
+  "fix": "Use one minus the LIFO share; discount net of indexed inflation",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/US-CBO/captax/pull/2",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/cbo-captax-lifo-reversed.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "cbo-survivor-benefit-monthly-annual",
+  "title": "A CBO model compares a yearly pension with a monthly one and misses $1,498 a year",
+  "project": "US-CBO/social-security-wealth-model",
+  "publisher": "Congressional Budget Office",
+  "area": "public-budget",
+  "component": "1.calculate_individual_SS_benefits.do",
+  "wrong": "$8,402 a year",
+  "correct": "$9,900 a year",
+  "example": null,
+  "impact": "A minimum for surviving spouses never applies in the Social Security wealth model, because one side of the comparison is per year and the other per month.",
+  "fix": "Use 0.825 x PIA x 12",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/US-CBO/social-security-wealth-model/pull/1",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/cbo-survivor-benefit-monthly-annual.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "cbo-carbon-offsets-ratio",
+  "title": "A missing division takes $49 billion off a CBO carbon-market scenario",
+  "project": "US-CBO/carbon-price-model",
+  "publisher": "Congressional Budget Office",
+  "area": "public-budget",
+  "component": "TotOffAvail",
+  "wrong": "Covered emissions worth $367 billion, 2027-2036",
+  "correct": "$416 billion",
+  "example": null,
+  "impact": "The model says 1.25 tons of foreign offsets should cover 1 ton of emissions. It counts them one for one.",
+  "fix": "Divide offsets by the conversion ratio when adding them to allowances",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/US-CBO/carbon-price-model/pull/1",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/cbo-carbon-offsets-ratio.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "cbo-loan-tool-repays-twice",
+  "title": "Lend $100, get $206 back: a CBO loan tool repays the same loans twice",
+  "project": "US-CBO/credit-subsidy-tool",
+  "publisher": "Congressional Budget Office",
+  "area": "public-budget",
+  "component": "CalcAmortizationSchedule",
+  "wrong": "$205.9 of principal repaid on $100 lent (10% prepayment)",
+  "correct": "$100",
+  "example": null,
+  "impact": "When borrowers repay early, the credit subsidy tool keeps counting loans that are already gone.",
+  "fix": "Apply prepayment to the surviving balance",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/US-CBO/credit-subsidy-tool/pull/1",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/cbo-loan-tool-repays-twice.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "anthropic-three-statement-nol-cash",
+  "title": "Anthropic’s finance skill builds a model where $1,000 of profit brings in $1,126",
+  "project": "anthropics/financial-services",
+  "publisher": "Anthropic",
+  "area": "finance",
+  "component": "3-statement-model skill",
+  "wrong": "Cash flow +$1,126 in year 2",
+  "correct": "+$958",
+  "example": null,
+  "impact": "In the three-statement model skill for Claude, past tax losses are counted wrongly. The balance sheet still balances, so no check catches it.",
+  "fix": "Record deferred tax in income tax expense",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/anthropics/financial-services/pull/430",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/anthropic-three-statement-nol-cash.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "anthropic-dcf-exit-multiple-half-year",
+  "title": "Half a year that adds $30 million: a discounting error in Anthropic’s valuation skill",
+  "project": "anthropics/financial-services",
+  "publisher": "Anthropic",
+  "area": "finance",
+  "component": "dcf-model skill",
+  "wrong": "$651M for a $1,000M exit value at 10% WACC",
+  "correct": "$621M",
+  "example": null,
+  "impact": "The DCF skill for Claude discounts the sale of a company over 4.5 years when the sale happens at the end of year 5.",
+  "fix": "Discount an exit-multiple terminal value over full years",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/anthropics/financial-services/pull/431",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/anthropic-dcf-exit-multiple-half-year.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "meta-robyn-weekly-calibration",
+  "title": "Meta’s Robyn turns a one-week ad test into infinity",
+  "project": "facebookexperimental/Robyn",
+  "publisher": "Meta",
+  "area": "statistics",
+  "component": "lift_calibration",
+  "wrong": "Effect of 36,000 for a 4-week study on weekly data",
+  "correct": "28,000",
+  "example": null,
+  "impact": "With weekly data, Robyn miscounts the days in an experiment. A four-week test is overstated by 29%, a two-week test by 86%, and a one-week test divides by zero.",
+  "fix": "Count the last period in both lengths",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/facebookexperimental/Robyn/pull/1336",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/meta-robyn-weekly-calibration.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
+  "id": "openbb-one-year-thirteen-months",
+  "title": "In OpenBB, one year has 13 months",
+  "project": "openbq-org/OpenBB",
+  "publisher": "OpenBB",
+  "area": "finance",
+  "component": "period_start",
+  "wrong": "1 Year = 13 months; 13%",
+  "correct": "12 months; 12%",
+  "example": null,
+  "impact": "Factor analysis in the open-source finance platform includes one extra month in every look-back. A fund that earns 1% a month shows 13% for the year.",
+  "fix": "Start each look-back after the earlier date",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/openbq-org/OpenBB/pull/7920",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/openbb-one-year-thirteen-months.html"
+  },
+  "filed": "2026-12-23"
  }
 ]
