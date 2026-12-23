@@ -391,5 +391,12 @@
    "ecosystem": "pypi",
    "name": "openbb-quantitative"
   }
+ ],
+ "linkedin/LiFT": [
+  {
+   "ecosystem": "maven",
+   "name": "com.linkedin.lift",
+   "versions": false
+  }
  ]
 }

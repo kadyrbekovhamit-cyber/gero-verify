@@ -9226,6 +9226,26 @@
   }
  },
  {
+  "id": "linkedin-lift-auc-gap-between-equal-groups",
+  "title": "LinkedIn’s fairness tool can find a gap between two equal groups",
+  "project": "linkedin/LiFT",
+  "publisher": "LinkedIn",
+  "area": "statistics",
+  "component": "StatsUtils.computeAUC",
+  "wrong": "AUC 0.675 and 0.54 for two groups whose AUC is 0.70",
+  "correct": "AUC 0.70 for both groups",
+  "example": null,
+  "impact": "LiFT checks whether an algorithm works equally well for different groups of people. With yes/no predictions it can score two equal groups 0.675 and 0.54 and call the gap statistically significant.",
+  "fix": "Start the ROC curve at (0, 0) before integrating",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/linkedin/LiFT/pull/13",
+   "issue": "https://github.com/linkedin/LiFT/issues/12",
+   "article": "https://www.gero.uz/research/articles/linkedin-lift-auc-gap-between-equal-groups.html"
+  },
+  "filed": "2026-12-23"
+ },
+ {
   "id": "google-meridian-conversions-as-dollars",
   "title": "Google’s Meridian can read a $100 sale as $1",
   "project": "google/meridian",
