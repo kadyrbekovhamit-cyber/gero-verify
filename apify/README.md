@@ -4,7 +4,7 @@ Check 1 to 100 bills in a single run. Recompute an invoice after tax and discoun
 
 ## Try a sample
 
-The prefilled input runs three checks. At $0.01 per result, all three together cost $0.03. A duplicate scan counts as one result for the entire group of up to 200 events. Remove the other checks to try just one.
+The prefilled input runs three checks. At $0.05 per result, all three together cost $0.15. A duplicate scan counts as one result for the entire group of up to 200 events. Remove the other checks to try just one.
 
 | Example | Billed | Expected | Difference |
 | --- | ---: | ---: | ---: |
