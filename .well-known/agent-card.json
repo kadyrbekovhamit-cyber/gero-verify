@@ -58,7 +58,7 @@
     {
       "id": "verify_usage",
       "name": "Check an AI token bill",
-      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Use before paying or disputing an AI or LLM API bill, or when token costs look wrong. Check an AI bill against supplied rates per million tokens. Input includes cached tokens, output is separate. Flat rates, no tax or minimum. Round only the final sum half up to cents.",
+      "description": "Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. Check a token bill at flat per-million rates. input_mode defaults to inclusive (input_tokens includes cached_tokens). For fresh input counted separately, use separate. Confirm the convention first. Returns normalized counts, a replay test and possible causes of a discrepancy. Round the final sum half up to cents. Excludes tax and minimums.",
       "tags": [
         "finance",
         "verification",

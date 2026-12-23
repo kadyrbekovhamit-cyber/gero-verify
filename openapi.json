@@ -630,7 +630,7 @@
       "post": {
         "operationId": "verify_usage",
         "summary": "Verify AI token bills with cached input pricing",
-        "description": "GERO Verify verify_usage: AI and LLM API bill checker. Recomputes the cost of token usage from supplied rates per million tokens (input including cached tokens, output separate, flat rates, final sum rounded half up to cents) and reports whether the billed amount matches.",
+        "description": "GERO Verify verify_usage: AI and LLM API bill checker. Recomputes the cost of token usage from supplied rates per million tokens (inclusive or separate cached input, output separate, flat rates, final sum rounded half up to cents) and reports whether the billed amount matches.",
         "tags": [
           "Billing and finance"
         ],
@@ -688,6 +688,16 @@
                   "output_per_million": {
                     "type": "string",
                     "pattern": "^(0|[1-9][0-9]{0,11})([.][0-9]{1,6})?$"
+                  },
+                  "input_mode": {
+                    "type": "string",
+                    "pattern": "^(inclusive|separate)$",
+                    "enum": [
+                      "inclusive",
+                      "separate"
+                    ],
+                    "default": "inclusive",
+                    "description": "inclusive counts cache hits within input_tokens. separate means input_tokens counts fresh tokens only."
                   }
                 },
                 "required": [
@@ -730,7 +740,12 @@
                     "expected": {},
                     "billed_minus_expected": {},
                     "uncached_tokens": {},
-                    "exact_cost": {}
+                    "exact_cost": {},
+                    "input_mode": {},
+                    "mapping": {},
+                    "breakdown": {},
+                    "consistent_with": {},
+                    "regression_test": {}
                   },
                   "required": [
                     "status"

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "GERO Verify",
+    "domain": "www.gero.uz",
+    "logo_uri": "https://www.gero.uz/verify/icon-512.png"
+  },
+  "web": {},
+  "apis": [
+    {
+      "type": "mcp",
+      "url": "https://www.gero.uz/api/mcp",
+      "description": "Signed-out, read-only GERO Verify examples for invoices, token bills, duplicate charges, loan arithmetic and known calculation errors. Fixed examples at https://www.gero.uz/verify/demo-inputs.json are free. Custom checks require separate x402 authorization for 0.01 USDC on Base. MCP cannot pay."
+    }
+  ]
+}

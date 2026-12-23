@@ -2,8 +2,8 @@ const el=id=>document.getElementById(id)
 const tabs=[...document.querySelectorAll('.tabs button')]
 const samples=await fetch('/verify/examples.json').then(r=>r.json())
 const loanGuides=['Fully amortizing loan, level payments at period end. Annual rate in percent; periods per year 1, 2, 4, 12, 24, 26 or 52.','US Regulation Z actuarial APR: equal payments, regular first period. Amount financed = principal minus prepaid finance charges.']
-const guides=['Use pre-tax unit prices and a fixed discount. Tax is in basis points (750 means 7.5%).','Input includes cached tokens. Use your agreed rates per million tokens, before taxes.','Use a unique ID per expected charge. Conflicting amounts are flagged separately.']
-let active=0,revision=0
+const guides=['Use pre-tax unit prices and a fixed discount. Tax is in basis points (750 means 7.5%).','Input includes cache hits by default. For fresh-only input use input_mode "separate". Confirm the convention before checking.','Use a unique ID per expected charge. Conflicting amounts are flagged separately.']
+let active=0,revision=0,separate=false
 function clear(){
   revision++
   el('amount').textContent='—'
@@ -17,6 +17,9 @@ function select(i){
   active=i
   tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)))
   el('guide').textContent=i<3?guides[i]:loanGuides[i-3]
+  separate=false
+  el('usage-mode').hidden=i!==1
+  el('usage-mode').textContent='Try separate cache counts'
   el('input').value=JSON.stringify(Object.values(samples)[i],null,2)
   clear()
 }
@@ -32,6 +35,14 @@ el('try-cache').onclick=e=>{
   el('input').scrollIntoView({block:'center'})
 }
 window.addEventListener('hashchange',()=>select(Math.max(0,anchors.indexOf(location.hash))))
+el('usage-mode').onclick=()=>{
+  separate=!separate
+  const example=structuredClone(samples.verify_usage)
+  if(separate)Object.assign(example,{input_mode:'separate',input_tokens:200000})
+  el('input').value=JSON.stringify(example,null,2)
+  el('usage-mode').textContent=separate?'Try inclusive cache counts':'Try separate cache counts'
+  clear()
+}
 el('input').oninput=clear
 el('reset').onclick=()=>select(active)
 el('run').onclick=async()=>{
@@ -54,7 +65,7 @@ el('run').onclick=async()=>{
     el('note').textContent=dup?(flagged?'Review the flagged rows below, numbered from 1.':'No repeated IDs in this batch.'):
       loan?'Expected '+v.expected+' · Claimed '+v.claimed+' · '+(flagged?'Check the difference.'+hint:'Payments agree.'):
       apr?'APR '+v.apr_percent+'% · Claimed '+v.claimed_apr_percent+'% · '+(flagged?'Outside the 1/8 point tolerance.'+hint:'Within the 1/8 point tolerance.'):
-      'Expected '+v.expected+' · Billed '+v.billed+' · '+(flagged?'Check the difference.':'Totals agree.')
+      'Expected '+v.expected+' · Billed '+v.billed+' · '+(flagged?(v.consistent_with?.length===1?' '+v.consistent_with[0].review:'Check the difference.'):'Totals agree.')
     el('output').textContent=JSON.stringify(v,null,2)
     if(matchMedia('(max-width:700px)').matches)el('amount').parentElement.scrollIntoView({block:'nearest'})
   }catch(e){

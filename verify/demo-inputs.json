@@ -55,6 +55,28 @@
       "cached_per_million": "1",
       "output_per_million": "15",
       "billed": "6.50"
+    },
+    {
+      "currency": "USD",
+      "input_tokens": 1000000,
+      "cached_tokens": 800000,
+      "output_tokens": 100000,
+      "input_per_million": "5",
+      "cached_per_million": "1",
+      "output_per_million": "15",
+      "billed": "6.50",
+      "input_mode": "inclusive"
+    },
+    {
+      "currency": "USD",
+      "input_tokens": 200000,
+      "cached_tokens": 800000,
+      "output_tokens": 100000,
+      "input_per_million": "5",
+      "cached_per_million": "1",
+      "output_per_million": "15",
+      "billed": "6.50",
+      "input_mode": "separate"
     }
   ],
   "verify_duplicates": [

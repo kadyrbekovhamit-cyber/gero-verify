@@ -19,6 +19,7 @@
 <section class="lab">
 <div class="panel"><div class="row"><h2>Input</h2><button id="reset">Reset sample ↺</button></div>
 <p id="guide"></p>
+<button id="usage-mode" type="button" hidden>Try separate cache counts</button>
 <textarea aria-label="Check arguments as JSON" id="input" readonly spellcheck="false"></textarea>
 <button class="run" id="run" disabled>Run demo <span>→</span></button></div>
 <div class="panel result" aria-live="polite">
@@ -31,6 +32,9 @@
 <div class="endpoint"><code>https://www.gero.uz/api/mcp</code><button id="copy">Copy</button></div>
 <p>Then tell your agent when to call it. Paste this line into its instructions:</p>
 <div class="endpoint"><code>Run a fixed GERO demo from https://www.gero.uz/verify/demo-inputs.json over MCP. For custom inputs, get an unsigned quote from the matching x402 endpoint. Only pay with authorization.</code></div>
+<details><summary>Try GERO with Muse</summary>
+<p>Ask Muse to open www.gero.uz/verify/#usage and run the fixed AI token example without paying. Ask which pricing rule could explain the difference and how to test the correction.</p>
+<p><a href="/.well-known/poppy.json">Poppy 1.0 discovery</a> lists the public MCP server. No sign-in or account data is needed. The server ignores Poppy session headers. A match with a pricing rule is a clue to review.</p></details>
 <details><summary>Set up Codex or Claude Code</summary>
 <p>Choose your client and run its command. Only send anonymized figures.</p>
 <h3>Codex</h3><code>codex mcp add gero-verify --url https://www.gero.uz/api/mcp</code>

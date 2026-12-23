@@ -12,6 +12,8 @@ for(const item of postman.item){
  const {name,arguments:args}=JSON.parse(item.request.body.raw)
  if(!demos[name].some(x=>JSON.stringify(x)===JSON.stringify(args)))demos[name].push(args)
 }
+demos.verify_usage.push({...checks.verify_usage.example,input_mode:'inclusive'},
+  {...checks.verify_usage.example,input_tokens:200000,input_mode:'separate'})
 save('demo-inputs.json',demos)
 const access='Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. '
 

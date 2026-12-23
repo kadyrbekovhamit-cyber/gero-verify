@@ -21,6 +21,14 @@ The expected bill is **$3.30**. Applying the fresh rate to all input would accou
 
 [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/uz.gero.www%2Fverify/versions/latest) · [Agent skill](skills/gero-verify/SKILL.md) · [Sample requests](verify/examples.json)
 
+### Muse and other personal agents
+
+[Personal Agent Protocol 1.0](https://www.gero.uz/.well-known/poppy.json) advertises signed-out web and MCP access. No user identity or session state is read from Poppy headers. The MCP endpoint has no checkout or payment authority. Discovery does not imply a verified directory listing.
+
+For a free smoke test, ask Muse to open https://www.gero.uz/verify/#usage and run the fixed token example without paying. Both built-in input formats produce $3.30. The $6.50 bill is consistent with pricing cache hits at the fresh rate. That is a possible explanation, not proof.
+
+Use `input_mode: "inclusive"` (default) when the input count includes cache hits. Use `"separate"` when input counts only fresh tokens. Confirm the provider convention first. The `mapping` and `breakdown` fields show how each amount was calculated. The `regression_test` object describes the original request and its expected result for a local test. Never automatically replay a paid request.
+
 ### Codex
 
 ```sh
@@ -161,7 +169,7 @@ The agent card is at `https://www.gero.uz/.well-known/agent-card.json`. `POST ht
 | Tool | Check | Limits |
 | --- | --- | --- |
 | verify_invoice | Sum quantity × unit price, subtract a fixed discount, then add tax rounded once on that net amount. 750 basis points means 7.5%. | Positive integer quantities. One tax rate, no per-line tax rounding. |
-| verify_usage | Subtract cached tokens from total input, apply three supplied per-million rates and round the total once. | Flat pricing. No provider lookup, tiers, tax, credits or extra charges. |
+| verify_usage | Use inclusive or separate cache counts, test possible billing mistakes and return a replay fixture. | Flat pricing. No provider lookup, tiers, tax, credits or extra charges. |
 | verify_loan_payment | Level payment of a fully amortizing loan: nominal annual rate divided by payments per year, payments at period end, exact rational arithmetic, payment rounded half up to cents. A mismatch lists the conventions that reproduce the claimed figure. | Level payments only. No balloon, fees in the payment or rate changes. |
 | verify_loan_apr | APR by the US Regulation Z actuarial method: amount financed is principal minus prepaid finance charges; disclosed APR within 1/8 of a percentage point is within tolerance (12 CFR 1026.22(a)(2)). Flags a disclosed APR that ignores the prepaid charges. | Equal payments, regular first period, no odd days. Not the EU APRC. |
 | verify_duplicates | Group case-sensitive charge IDs in one batch. Rows start at 1. For same-amount repeats, sum all occurrences beyond the first. | A conflicting group is flagged and contributes zero to possible excess. Choose an ID that should be unique per charge. No cross-request history. |

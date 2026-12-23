@@ -110,7 +110,41 @@
       "expected": "3.30",
       "billed_minus_expected": "3.20",
       "uncached_tokens": 200000,
-      "exact_cost": "3.300000000000"
+      "exact_cost": "3.300000000000",
+      "input_mode": "inclusive",
+      "mapping": {
+        "total_input": 1000000,
+        "fresh_input": 200000,
+        "cached_input": 800000,
+        "rule": "Subtract cached_tokens once from input_tokens to get fresh input."
+      },
+      "breakdown": {
+        "fresh": "1.000000000000",
+        "cached": "0.800000000000",
+        "output": "1.500000000000"
+      },
+      "consistent_with": [
+        {
+          "convention": "cache_at_fresh_rate",
+          "amount": "6.50",
+          "review": "Check the cache rate before charging the cached portion as fresh."
+        }
+      ],
+      "regression_test": {
+        "arguments": {
+          "currency": "USD",
+          "input_tokens": 1000000,
+          "cached_tokens": 800000,
+          "output_tokens": 100000,
+          "input_per_million": "5",
+          "cached_per_million": "1",
+          "output_per_million": "15",
+          "billed": "6.50",
+          "input_mode": "inclusive"
+        },
+        "expected": "3.30",
+        "expected_status": "above"
+      }
     }
   },
   {
