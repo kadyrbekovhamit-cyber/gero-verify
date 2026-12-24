@@ -9486,6 +9486,26 @@
   "filed": "2026-12-23"
  },
  {
+  "id": "anthropic-fraud-detection-doctor-20-patients",
+  "title": "See 20 patients in a day, and Anthropic’s fraud check flags the doctor",
+  "project": "anthropics/healthcare",
+  "publisher": "Anthropic",
+  "area": "pricing",
+  "component": "fraud-detection skill, D1 impossible-day",
+  "wrong": "20 patients with one 99213 visit each: 20 units against a cap of 2, flagged as an impossible day",
+  "correct": "1 unit per patient against a cap of 2, not flagged",
+  "example": null,
+  "impact": "A fraud-screening skill for Claude applies a US limit meant for one patient to all of a doctor’s patients together. A nurse who gives 60 people one flu shot each is flagged, and all the money is marked as recoverable.",
+  "fix": "Group units by provider, patient, date and code",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/anthropics/healthcare/pull/110",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/anthropic-fraud-detection-doctor-20-patients.html"
+  },
+  "filed": "2026-12-25"
+ },
+ {
   "id": "anthropic-three-statement-nol-cash",
   "title": "Anthropic’s finance skill builds a model where $1,000 of profit brings in $1,126",
   "project": "anthropics/financial-services",
