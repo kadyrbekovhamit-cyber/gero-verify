@@ -1,7 +1,7 @@
 {
   "x402": "1.0",
   "name": "GERO Verify - Invoice total checker",
-  "description": "Check invoice totals against quantities, unit prices, discount and tax. Returns the correct total and whether it matches. POST anonymous JSON. See https://www.gero.uz/openapi.json for examples. Invalid signed calls may be charged.",
+  "description": "Check invoice totals against quantities, unit prices, discount and tax. Returns the correct total and whether it matches. POST anonymous JSON. See https://www.gero.uz/openapi.json for examples. Invalid calls are not charged.",
   "capabilities": [
     "finance",
     "invoice",
@@ -12,7 +12,7 @@
   ],
   "pricing": {
     "currency": "USDC",
-    "base": "0.01",
+    "base": "0.05",
     "unit": "request"
   },
   "payment": {

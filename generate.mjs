@@ -15,9 +15,9 @@ for(const item of postman.item){
 demos.verify_usage.push({...checks.verify_usage.example,input_mode:'inclusive'},
   {...checks.verify_usage.example,input_tokens:200000,input_mode:'separate'})
 save('demo-inputs.json',demos)
-const access='Fixed examples only. Other inputs cost 0.01 USDC over x402. See https://www.gero.uz/openapi.json. '
+const access='Fixed examples only. Other inputs cost 0.05 USDC over x402. See https://www.gero.uz/openapi.json. '
 
-save('openapi.json',{openapi:'3.1.0',info:{title:'GERO Verify',version:'1.3.0'},servers:[{url:'https://www.gero.uz'}],paths:{
+save('openapi.json',{openapi:'3.1.0',info:{title:'GERO Verify',version:'1.3.1'},servers:[{url:'https://www.gero.uz'}],paths:{
  '/api/verify':{post:{operationId:'verify',summary:'Run a fixed GERO example. Custom inputs require x402.',requestBody:{required:true,content:{'application/json':{
  schema:{oneOf:all.map(([name,c])=>({type:'object',description:access+c.description,additionalProperties:false,properties:{name:{type:'string',const:name},arguments:c.inputSchema},required:['name','arguments']}))},
  examples:Object.fromEntries(all.map(([name,c])=>[name,{value:{name,arguments:c.example}}]))}}},
@@ -37,10 +37,10 @@ const keywords={
 mkdirSync('.well-known',{recursive:true})
 writeFileSync('.well-known/agent-card.json',JSON.stringify({
  name:'GERO Verify',
- description:'Exact checks of money arithmetic for agents: invoice totals, AI token bills, duplicate charges, loan payments and APR under US Regulation Z, plus a searchable list of confirmed calculation errors in public finance and numerics code. Fixed demos over A2A and MCP. Custom requests cost one US cent per call over x402 (USDC on Base) at https://www.gero.uz/api/x402/<skill>.',
+ description:'Exact checks of money arithmetic for agents: invoice totals, AI token bills, duplicate charges, loan payments and APR under US Regulation Z, plus a searchable list of confirmed calculation errors in public finance and numerics code. Fixed demos over A2A and MCP. Custom requests cost five US cents per call over x402 (USDC on Base) at https://www.gero.uz/api/x402/<skill>.',
  supportedInterfaces:[{url:'https://www.gero.uz/api/a2a',protocolBinding:'JSONRPC',protocolVersion:'1.0'},{url:'https://www.gero.uz/api/a2a',protocolBinding:'JSONRPC',protocolVersion:'0.3'}],
  provider:{organization:'GERO',url:'https://www.gero.uz/'},
- version:'1.3.0',
+ version:'1.3.1',
  documentationUrl:'https://www.gero.uz/verify/',
  iconUrl:'https://www.gero.uz/verify/icon-512.png',
  capabilities:{streaming:false,pushNotifications:false},

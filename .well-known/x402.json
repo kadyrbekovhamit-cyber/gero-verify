@@ -1,0 +1,147 @@
+{
+  "x402Version": 2,
+  "name": "GERO Verify",
+  "openapi": "https://www.gero.uz/openapi.json",
+  "resources": [
+    {
+      "url": "https://www.gero.uz/api/x402/get_known_error",
+      "method": "POST",
+      "description": "GERO Verify get_known_error: Known calculation error record. Returns one confirmed bug in a public finance, pricing, risk, tax or numerics library by id: wrong and correct results, a minimal reproducing input, impact, fix, upstream status and public links.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.gero.uz/api/x402/verify_duplicates",
+      "method": "POST",
+      "description": "GERO Verify verify_duplicates: Duplicate charge detector. Finds billing IDs that repeat within one batch of charges, payouts or invoices and flags repeated IDs with different amounts for review; row numbers start at 1.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.gero.uz/api/x402/verify_invoice",
+      "method": "POST",
+      "description": "GERO Verify verify_invoice: Invoice total checker. Recomputes a two-decimal invoice from integer quantities, tax-exclusive unit prices, a fixed discount before tax and one tax rate in basis points, rounded half up on the net subtotal, and reports whether the stated total matches, with the correct amount.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.gero.uz/api/x402/verify_loan_apr",
+      "method": "POST",
+      "description": "GERO Verify verify_loan_apr: Loan APR checker. Recomputes the annual percentage rate of a closed-end loan with equal payments and regular periods by the US Regulation Z actuarial method and reports whether a disclosed APR is within the 1/8 percentage point tolerance of 12 CFR 1026.22(a)(2).",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.gero.uz/api/x402/verify_loan_payment",
+      "method": "POST",
+      "description": "GERO Verify verify_loan_payment: Loan and mortgage payment checker. Recomputes the level payment of a fully amortizing loan (nominal annual rate divided by periods per year, payments at period end, rounded half up to cents) and, when a claimed payment differs, names the common convention that reproduces it.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.gero.uz/api/x402/verify_usage",
+      "method": "POST",
+      "description": "GERO Verify verify_usage: AI and LLM API bill checker. Recomputes the cost of token usage from supplied rates per million tokens (inclusive or separate cached input, output separate, flat rates, final sum rounded half up to cents) and reports whether the billed amount matches.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.gero.uz/api/x402/search_known_errors",
+      "method": "POST",
+      "description": "GERO Verify search_known_errors: Calculation error search. Searches documented bugs by library, formula or symptom and returns matching record IDs and titles.",
+      "mimeType": "application/json",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x4B9b5493Dc97F0D2aBDCD1F5F1eAf65404c7e669",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    }
+  ]
+}

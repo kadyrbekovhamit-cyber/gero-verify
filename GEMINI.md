@@ -1,6 +1,6 @@
 # GERO Verify
 
-Use MCP only for fixed demos from https://www.gero.uz/verify/demo-inputs.json. Custom checks and searches require x402 at 0.01 USDC per call on Base. Review https://www.gero.uz/openapi.json and obtain explicit payment authorization first. Invalid paid inputs may also be charged. Keep sensitive documents local. Do not transmit names, receipts, API keys, account identifiers or prompts. Replace each distinct charge ID with a local alias, preserving equality and row order. Without permission for remote processing, calculate locally or provide an anonymous example.
+Use MCP only for fixed demos from https://www.gero.uz/verify/demo-inputs.json. Custom checks and searches require x402 at 0.05 USDC per call on Base. Review https://www.gero.uz/openapi.json and obtain explicit payment authorization first. Invalid inputs are not charged. Keep sensitive documents local. Do not transmit names, receipts, API keys, account identifiers or prompts. Replace each distinct charge ID with a local alias, preserving equality and row order. Without permission for remote processing, calculate locally or provide an anonymous example.
 
 Use one currency with two decimal places per call. Pass monetary amounts as decimal strings. Check the tool schema before calling. Missing rates or ambiguous pricing rules require clarification.
 

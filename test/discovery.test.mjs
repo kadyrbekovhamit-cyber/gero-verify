@@ -16,7 +16,7 @@ test('discovery lists each paid POST route and accepts all published examples',(
     assert.deepEqual(body.schema,registry[name].inputSchema)
     assert.ok(call(name,body.example).status)
     assert.ok(op.responses[402])
-    assert.equal(op['x-payment-info'].price.amount,'0.010000')
+    assert.equal(op['x-payment-info'].price.amount,'0.050000')
     assert.equal(op['x-payment-info'].price.currency,'USD')
   }
 })

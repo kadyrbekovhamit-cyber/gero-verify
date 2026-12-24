@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GERO Verify | Check an invoice, AI bill, duplicate charge or loan</title>
-<meta name="description" content="Try five fixed demos for free. Custom invoice, AI billing, duplicate and loan checks cost 0.01 USDC each via x402 on Base.">
+<meta name="description" content="Try five fixed demos for free. Custom invoice, AI billing, duplicate and loan checks cost 0.05 USDC each via x402 on Base.">
 <link rel="canonical" href="https://www.gero.uz/verify/">
 <link rel="icon" href="/verify/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/verify/lab.css">
@@ -12,7 +12,7 @@
 <main>
 <section class="intro"><div class="label"><i></i> Free demos &nbsp; / &nbsp; 01–05</div>
 <h1>Does the bill add up?</h1>
-<p>Check the numbers before you approve a payment. Run a fixed example for free. For your own data, use the <a href="/openapi.json">x402 API</a> for 0.01 USDC per call on Base.</p></section>
+<p>Check the numbers before you approve a payment. Run a fixed example for free. For your own data, use the <a href="/openapi.json">x402 API</a> for 0.05 USDC per call on Base.</p></section>
 <div class="tabs" aria-label="Choose a check">
 <button aria-pressed="true">Invoice</button><button aria-pressed="false">AI token bill</button><button aria-pressed="false">Duplicates</button><button aria-pressed="false">Loan payment</button><button aria-pressed="false">Loan APR</button>
 </div>
@@ -28,7 +28,7 @@
 <pre id="output"></pre>
 </div></section>
 <p class="fine">Send anonymous figures and opaque IDs only. The calculator receives your inputs for this request. Its counter stores aggregate usage and optional client tags. Hosting logs may contain request metadata. Results depend on your inputs. No payment is made or approved.</p>
-<section class="connect"><h2>Connect an agent</h2><p>Use MCP for fixed examples. Custom checks require an x402 client and payment authorization. Invalid paid inputs can also be charged.</p>
+<section class="connect"><h2>Connect an agent</h2><p>Use MCP for fixed examples. Custom checks require an x402 client and payment authorization. Invalid inputs are not charged.</p>
 <div class="endpoint"><code>https://www.gero.uz/api/mcp</code><button id="copy">Copy</button></div>
 <p>Then tell your agent when to call it. Paste this line into its instructions:</p>
 <div class="endpoint"><code>Run a fixed GERO demo from https://www.gero.uz/verify/demo-inputs.json over MCP. For custom inputs, get an unsigned quote from the matching x402 endpoint. Only pay with authorization.</code></div>

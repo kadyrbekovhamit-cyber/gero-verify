@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GERO Verify",
-    "version": "1.0.0",
-    "description": "Invoice totals, duplicate charges, AI token bills, loan calculations and reproducible calculation errors. Each paid call costs 0.01 USDC on Base.",
-    "x-guidance": "Send the arguments as a JSON object directly to the selected POST path. Validate inputs first. An authorized payment can be charged even for invalid input (422). An unsigned request returns a 402 quote. Use anonymous data only. Free examples are at https://www.gero.uz/verify/.",
+    "version": "1.1.0",
+    "description": "Invoice totals, duplicate charges, AI token bills, loan calculations and reproducible calculation errors. Each paid call costs 0.05 USDC on Base.",
+    "x-guidance": "Send the arguments as a JSON object directly to the selected POST path. An unsigned request returns a 402 quote, and the quote carries input_error if the arguments would fail. A paid request with invalid input (400, 413 or 422) is not charged. Use anonymous data only. Free examples are at https://www.gero.uz/verify/.",
     "contact": {
       "url": "https://www.gero.uz/verify/"
     }
@@ -32,7 +32,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.010000"
+            "amount": "0.050000"
           }
         },
         "requestBody": {
@@ -87,6 +87,16 @@
               }
             }
           },
+          "400": {
+            "description": "Malformed JSON in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
           "402": {
             "description": "Payment required or settlement failed",
             "headers": {
@@ -96,12 +106,69 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is accepted",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "POST"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 32 KiB in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
             }
           },
           "422": {
-            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+            "description": "Invalid arguments in a paid request. Not charged. Names the faulty field and gives sample arguments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Payment facilitator unavailable. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "x402": []
+          }
+        ]
       }
     },
     "/api/x402/verify_duplicates": {
@@ -121,7 +188,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.010000"
+            "amount": "0.050000"
           }
         },
         "requestBody": {
@@ -207,6 +274,16 @@
               }
             }
           },
+          "400": {
+            "description": "Malformed JSON in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
           "402": {
             "description": "Payment required or settlement failed",
             "headers": {
@@ -216,12 +293,69 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is accepted",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "POST"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 32 KiB in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
             }
           },
           "422": {
-            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+            "description": "Invalid arguments in a paid request. Not charged. Names the faulty field and gives sample arguments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Payment facilitator unavailable. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "x402": []
+          }
+        ]
       }
     },
     "/api/x402/verify_invoice": {
@@ -241,7 +375,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.010000"
+            "amount": "0.050000"
           }
         },
         "requestBody": {
@@ -347,6 +481,16 @@
               }
             }
           },
+          "400": {
+            "description": "Malformed JSON in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
           "402": {
             "description": "Payment required or settlement failed",
             "headers": {
@@ -356,12 +500,69 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is accepted",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "POST"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 32 KiB in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
             }
           },
           "422": {
-            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+            "description": "Invalid arguments in a paid request. Not charged. Names the faulty field and gives sample arguments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Payment facilitator unavailable. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "x402": []
+          }
+        ]
       }
     },
     "/api/x402/verify_loan_apr": {
@@ -381,7 +582,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.010000"
+            "amount": "0.050000"
           }
         },
         "requestBody": {
@@ -481,6 +682,16 @@
               }
             }
           },
+          "400": {
+            "description": "Malformed JSON in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
           "402": {
             "description": "Payment required or settlement failed",
             "headers": {
@@ -490,12 +701,69 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is accepted",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "POST"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 32 KiB in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
             }
           },
           "422": {
-            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+            "description": "Invalid arguments in a paid request. Not charged. Names the faulty field and gives sample arguments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Payment facilitator unavailable. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "x402": []
+          }
+        ]
       }
     },
     "/api/x402/verify_loan_payment": {
@@ -515,7 +783,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.010000"
+            "amount": "0.050000"
           }
         },
         "requestBody": {
@@ -609,6 +877,16 @@
               }
             }
           },
+          "400": {
+            "description": "Malformed JSON in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
           "402": {
             "description": "Payment required or settlement failed",
             "headers": {
@@ -618,12 +896,69 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is accepted",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "POST"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 32 KiB in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
             }
           },
           "422": {
-            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+            "description": "Invalid arguments in a paid request. Not charged. Names the faulty field and gives sample arguments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Payment facilitator unavailable. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "x402": []
+          }
+        ]
       }
     },
     "/api/x402/verify_usage": {
@@ -643,7 +978,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.010000"
+            "amount": "0.050000"
           }
         },
         "requestBody": {
@@ -754,6 +1089,16 @@
               }
             }
           },
+          "400": {
+            "description": "Malformed JSON in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
           "402": {
             "description": "Payment required or settlement failed",
             "headers": {
@@ -763,12 +1108,69 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is accepted",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "POST"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 32 KiB in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
             }
           },
           "422": {
-            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+            "description": "Invalid arguments in a paid request. Not charged. Names the faulty field and gives sample arguments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Payment facilitator unavailable. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "x402": []
+          }
+        ]
       }
     },
     "/api/x402/search_known_errors": {
@@ -788,7 +1190,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.010000"
+            "amount": "0.050000"
           }
         },
         "requestBody": {
@@ -854,6 +1256,16 @@
               }
             }
           },
+          "400": {
+            "description": "Malformed JSON in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
           "402": {
             "description": "Payment required or settlement failed",
             "headers": {
@@ -863,12 +1275,154 @@
                   "type": "string"
                 }
               }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is accepted",
+            "headers": {
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "POST"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 32 KiB in a paid request. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
             }
           },
           "422": {
-            "description": "Invalid input. The paid review was charged. Includes the field error and sample arguments."
+            "description": "Invalid arguments in a paid request. Not charged. Names the faulty field and gives sample arguments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidInput"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Payment facilitator unavailable. Not charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "x402": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "x402": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "PAYMENT-SIGNATURE",
+        "description": "x402 v2 payment: Base64 JSON signed for the terms in PAYMENT-REQUIRED. No account or API key."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "InvalidInput": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "invalid_input"
+          },
+          "error": {
+            "type": "string"
+          },
+          "charged": {
+            "type": "boolean",
+            "const": false
+          },
+          "example_arguments": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "error",
+          "charged",
+          "example_arguments"
+        ]
+      },
+      "PaymentRequired": {
+        "type": "object",
+        "description": "The terms from the PAYMENT-REQUIRED header. input_error appears when the arguments sent would fail.",
+        "properties": {
+          "x402Version": {
+            "type": "integer",
+            "const": 2
+          },
+          "error": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "object"
+          },
+          "accepts": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "extensions": {
+            "type": "object"
+          },
+          "input_error": {
+            "type": "string"
+          },
+          "example_arguments": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "error"
+        ]
       }
     }
   }

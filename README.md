@@ -1,6 +1,6 @@
 # GERO Verify
 
-**Check a dependency before merging, or a bill before approving it.** The [GitHub Action](https://github.com/marketplace/actions/gero-known-calculation-errors) scans dependency files locally against 378 documented calculation errors. [Run a fixed demo](https://www.gero.uz/verify/) for free. Each custom check or lookup costs **0.01 USDC on Base** via [x402](#paid-access-over-x402).
+**Check a dependency before merging, or a bill before approving it.** The [GitHub Action](https://github.com/marketplace/actions/gero-known-calculation-errors) scans dependency files locally against 378 documented calculation errors. [Run a fixed demo](https://www.gero.uz/verify/) for free. Each custom check or lookup costs **0.05 USDC on Base** via [x402](#paid-access-over-x402).
 
 MCP, A2A, WebMCP and REST only run [published examples](https://www.gero.uz/verify/demo-inputs.json). Editing a value returns payment instructions without charging anything. The GitHub Action runs locally.
 
@@ -118,7 +118,7 @@ The example returns `above`. The expected cost is $3.30. Only 200,000 input toke
 
 **Opt-in only. Invalid arguments can also cost money.** [Check the price without a wallet](https://github.com/kadyrbekovhamit-cyber/gero-verify/tree/main/examples#preview-a-price-without-paying).
 
-Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.01 in USDC** on Base (`eip155:8453`); preview deployments also accept Base Sepolia (`eip155:84532`) for testing. Payments are verified and settled through the Coinbase CDP facilitator, with discovery metadata for the x402 Bazaar. The check runs before settlement. Invalid arguments are also charged and return 422 with the faulty field and complete sample arguments. Each custom search and record lookup is billed separately.
+Agents that pay per call can use the same checks at `POST https://www.gero.uz/api/x402/<tool>` with the tool arguments as the JSON body, for example `/api/x402/verify_loan_apr`. A request without payment returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2): **$0.05 in USDC** on Base (`eip155:8453`); preview deployments also accept Base Sepolia (`eip155:84532`) for testing. Payments are verified and settled through the Coinbase CDP facilitator, with discovery metadata for the x402 Bazaar. The terms are repeated in the response body. The arguments are checked before the payment is used: malformed JSON (400), a body over 32 KiB (413) and invalid arguments (422) are not charged, and the reply names the fault and gives complete sample arguments. Each custom search and record lookup is billed separately.
 
 ## Known calculation errors
 

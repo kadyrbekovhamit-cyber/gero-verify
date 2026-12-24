@@ -32,7 +32,7 @@ Use x402 if your agent already purchases tools per call. Only fixed examples run
 node examples/quote.mjs
 ```
 
-[Read the script](quote.mjs). It makes one unsigned request, checks the HTTP 402 offer for 0.01 USDC on Base and exits with `paid: false`. It never loads a wallet. The preview is a price check and returns no paid report.
+[Read the script](quote.mjs). It makes one unsigned request, checks the HTTP 402 offer for 0.05 USDC on Base and exits with `paid: false`. It never loads a wallet. The preview is a price check and returns no paid report.
 
 For an authorized x402 client, first find the relevant record with a separate paid `search_known_errors` call. Pass only the selected ID to the paid route.
 
@@ -43,4 +43,4 @@ Content-Type: application/json
 {"id":"ql-zeroinflation-lagged-interp-offset"}
 ```
 
-Validate the ID first. Even invalid arguments can be charged. Require explicit budget approval and verify the destination, token, network and amount before authorizing a payment. After a timeout, reconcile the transaction before any retry. Never include a private key in a request.
+Validate the ID first. An unknown ID is not charged. Require explicit budget approval and verify the destination, token, network and amount before authorizing a payment. After a timeout, reconcile the transaction before any retry. Never include a private key in a request.

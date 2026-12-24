@@ -33,7 +33,7 @@ test('Poppy discovery leads to a signed-out MCP session with usable examples',as
   }
   const changed=await invoke({...args,billed:'6.51'})
   assert.equal(changed.isError,true)
-  assert.equal(JSON.parse(changed.content[0].text).price,'0.01')
+  assert.equal(JSON.parse(changed.content[0].text).price,'0.05')
   assert.equal(changed.structuredContent,undefined)
 })
 test('check both log formats and return a repeatable fixture without guessing',()=>{
