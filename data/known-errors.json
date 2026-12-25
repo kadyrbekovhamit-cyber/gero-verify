@@ -9506,6 +9506,26 @@
   "filed": "2026-12-25"
  },
  {
+  "id": "anthropic-fraud-detection-home-aide-discharge-day",
+  "title": "You leave hospital, an aide helps you at home that evening, and Anthropic’s fraud check flags the aide",
+  "project": "anthropics/healthcare",
+  "publisher": "Anthropic",
+  "area": "pricing",
+  "component": "fraud-detection skill, D20 HCBS / inpatient overlap",
+  "wrong": "Only the last loaded stay per patient is checked, so home care during an earlier stay is missed; home care on the admission or discharge date is flagged as impossible",
+  "correct": "Every stay is checked; admission and discharge dates are not flagged, except a transfer day",
+  "example": null,
+  "impact": "A fraud-screening skill for Claude flags home care on the day a patient leaves hospital, although US inspectors say such payments can be appropriate. It also remembers only one hospital stay per patient, so it misses real overlaps.",
+  "fix": "Keep all stays per patient and flag only dates strictly between admission and discharge, plus transfer days",
+  "status": "open",
+  "links": {
+   "pr": "https://github.com/anthropics/healthcare/pull/113",
+   "issue": null,
+   "article": "https://www.gero.uz/research/articles/anthropic-fraud-detection-home-aide-discharge-day.html"
+  },
+  "filed": "2026-12-25"
+ },
+ {
   "id": "anthropic-three-statement-nol-cash",
   "title": "Anthropic’s finance skill builds a model where $1,000 of profit brings in $1,126",
   "project": "anthropics/financial-services",
