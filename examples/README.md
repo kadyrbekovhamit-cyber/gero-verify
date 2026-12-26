@@ -1,6 +1,6 @@
 # Check a bill or reproduce a calculation error
 
-These examples use synthetic inputs. No signup, API key, payment or scheduled job is required. The demos send only the sample arguments to GERO over HTTPS. Use opaque IDs and keep personal information out of requests.
+The billing demos use synthetic inputs. No signup, API key, payment or scheduled job is required. The demos send only the sample arguments to GERO over HTTPS. Use opaque IDs and keep personal information out of requests.
 
 ## Try a hotel bill in n8n
 
@@ -44,3 +44,17 @@ Content-Type: application/json
 ```
 
 Validate the ID first. An unknown ID is not charged. Require explicit budget approval and verify the destination, token, network and amount before authorizing a payment. After a timeout, reconcile the transaction before any retry. Never include a private key in a request.
+
+## Choose the ID before looking for duplicate records
+
+Run `node examples/record-ids.mjs` from the repository root. This example runs locally. It uses published amounts and invented IDs. No county records are sent to a service.
+
+| Input | Rows flagged | Possible excess (USD) |
+| --- | --- | ---: |
+| Same party and date used as the ID | 1–2 and 3–4 | 4,541.29 |
+| Separate ID for each source record | None | 0.00 |
+| Reimport the first record as row 5 | 1 and 5 | 3,220.48 |
+
+[Gwinnett County, GA](https://www.gwinnetttaxcommissioner.com/property-tax/unclaimed-refunds) listed two $3,220.48 checks on different parcels in its November 30, 2026 report (page 9). [Worcester County, MD](https://worcestermd.gov/sites/default/files/Excess_Proceeds_List_121026.pdf#page=1) listed two $1,320.81 balances with different account and case numbers on December 10 (items 12 and 13, 2022 sale).
+
+The first run measures a grouping mistake. The last run adds a duplicate on purpose. Use a stable, source-specific identifier for the record you want to count. Distinct check IDs alone cannot rule out a repeated payment of the underlying obligation. A review flag does not establish a loss or a right to payment.
