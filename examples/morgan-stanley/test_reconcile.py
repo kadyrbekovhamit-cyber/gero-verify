@@ -14,3 +14,7 @@ class TestAmendments(unittest.TestCase):
     def test_rejects_replacement(self):
         with self.assertRaises(ValueError):
             addition(Counter(['x']), Counter(['y', 'z']))
+
+    def test_adjacent_quarters(self):
+        from comparison import compare
+        self.assertEqual(compare(), ([1134780996254, 2492357556813, 0], 572651, -243801585))

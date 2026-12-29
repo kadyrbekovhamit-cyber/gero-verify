@@ -15,7 +15,7 @@ def read_table(path, record):
     cover, table = [ET.fromstring(p.strip()) for p in re.findall(rb'<XML>(.*?)</XML>', raw, re.S)]
     if (cover.findtext('.//{*}amendmentType') or '') != record['kind']:
         raise ValueError('Unexpected amendment type')
-    if cover.findtext('.//{*}periodOfReport') != '03-31-2024':
+    if cover.findtext('.//{*}periodOfReport') != record.get('report_date', '03-31-2024'):
         raise ValueError('Unexpected period')
     rows = Counter()
     for row in table:
@@ -31,7 +31,10 @@ def read_table(path, record):
     if count != int(record['rows']) or dollars != int(record['total']):
         raise ValueError('Mismatch with ledger')
     msft = [r for r in table if r.findtext('{*}cusip') == '594918104' and not r.findtext('{*}putCall')]
-    print('Microsoft excluding options', sum(int(r.findtext('.//{*}sshPrnamt')) for r in msft),
+    shares = sum(int(r.findtext('.//{*}sshPrnamt')) for r in msft)
+    if 'msft' in record and shares != int(record['msft']):
+        raise ValueError('Unexpected Microsoft share count')
+    print('Microsoft excluding options', shares,
           sum(int(r.findtext('{*}value')) for r in msft))
     return rows
 
