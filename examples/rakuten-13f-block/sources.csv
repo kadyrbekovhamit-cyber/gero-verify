@@ -1,0 +1,73 @@
+Source,URL,SHA256
+2062680dis2026q1,https://disclosery.com/funds/rakuten-investment-management-inc-2062680/2026q1,b647c00626fe6254e130e726b6279e8dcd6d8f8ac765c191faca16edd5cea364
+2062680dis2026q2,https://disclosery.com/funds/rakuten-investment-management-inc-2062680/2026q2,83fd01484d05386f9a16ecd6835f2845eebe2571eaaabc5fec56d3cbacef5153
+2062680if2026q1,https://www.insiderfinance.io/institutions/funds/rakuten-investment-management-inc-2062680/2026-q1,5df1052f318d9ae4e1a0eb949e9722347b0cfb5f8aa4e4c862a7eec9fcaf0111
+2062680if2026q2,https://www.insiderfinance.io/institutions/funds/rakuten-investment-management-inc-2062680/2026-q2,46257e3d6c85fab040cf47614aaa9c6f515cd27be626615a92f79d5a79e27e0c
+2062680the2026q1,https://the13f.com/filings/0002062680/q1-2026/,1f4462dbe31b4b74ae18d3f0a1ec5120d29f2c3e7ab97f73f2b3db72eca6f3b3
+2062680the2026q2,https://the13f.com/filings/0002062680/q2-2026/,e91a2953f79d81c3b0dbadf2142eecfe41537ed2b70d65a5e2682b71fb086b2c
+USHY Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/USHY?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,3d1eb95825ff7cdb0757109e2e2d4e2bda1c7b80d42e6afd5d7f389856bcd8aa
+USHY ChartExchange,https://chartexchange.com/symbol/bats-ushy/historical/,94d0d5ab81b087404798a675b65b094e3798bc0640266318649302730b5034b1
+HDV Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/HDV?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,9bc3603a6aa41dc333724d030b0b9acb5888cffbd35a03366c7ab1515f7421ca
+HDV ChartExchange,https://chartexchange.com/symbol/nyse-hdv/historical/,a12bb8631f83bf96d6e990332f0ce50915259a17451c8d35c8530e93b8661804
+IEMG Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/IEMG?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,81fd5191e395bc161da7a78258dc815abb27141484bc0ee3ae1e2004b7ce01bb
+IEMG ChartExchange,https://chartexchange.com/symbol/nyse-iemg/historical/,a095bb64565d68f70f70af4f379675dc1c5201ca51a22d2972e0a0ca3d4f45af
+IVV Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/IVV?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,fed0202cc459c7d4143432605179cf8576348478c8ab6af8054778684ae24e84
+IVV ChartExchange,https://chartexchange.com/symbol/nyse-ivv/historical/,51bd5afda1adea074921145b881529b9af90bb41e2a711ce29a0e17158e77993
+IJH Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/IJH?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,0512e3bb425851a320284989a66ec351ee4dff50b0286a3db17d6a0db03f3b4e
+IJH ChartExchange,https://chartexchange.com/symbol/nyse-ijh/historical/,7bec6f1eac59c3238cf5513350c51bcb34c8bb235be865b67401937556b86c13
+AGG Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/AGG?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,41a44ca504ea155b2c5f24cd52486cec9b51d308f9fd0c73c818ad3733984a5e
+AGG ChartExchange,https://chartexchange.com/symbol/nyse-agg/historical/,ac93c9425cd729de761d0fe8739d9aa9853b00b4193aa6db3e2f489a09fca83e
+USRT Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/USRT?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,fc9858199e42850209344e21434341093a28eacb3575132f4bed43c2a389447f
+USRT ChartExchange,https://chartexchange.com/symbol/nyse-usrt/historical/,2c2243a0dca2687114230e9702dc62203f7cd0a0b59f994cac276beccdcc1f7e
+IAU Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/IAU?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,a05ec437f3477db1bf8848329d5299c57b74a5bbd289d86130d08bfcde02bce0
+IAU ChartExchange,https://chartexchange.com/symbol/nyse-iau/historical/,e9fc676b40c1f999ec1461b026dc751038ed7db254bc12e183696526fdb27341
+EFAV Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/EFAV?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,881db2e0687dec9c6b2988bcee32a8b2195a0174a18dfcf981c62052dff037e6
+EFAV ChartExchange,https://chartexchange.com/symbol/bats-efav/historical/,375fdb969720914c0e13786576b6942a8548f97334cfdb106fc4d49fee14fd3e
+EFA Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,e4cd9fa7d17d44d363a17ec8ece466a194413b7e92fadf49e7678f19ca2bf7c0
+EFA ChartExchange,https://chartexchange.com/symbol/nyse-efa/historical/,3acffe7898f9ea261394b6dcd5ee707865ec3d950a110a7e2449e40631c2b09b
+EEM Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/EEM?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,72f8b57fa7e2ce65d7f77ff39f4b6bf2ad6dc7d1b3974938980a62e24eaba39d
+EEM ChartExchange,https://chartexchange.com/symbol/nyse-eem/historical/,f557206f63893dbec6e447df58742ce3ead1d0a9fd79cfc8bc1bae13a01cca85
+USMV Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/USMV?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,e51656df1c418c73cb1c5ce4d7f497d55991e19bba6de537a355f3f9ba772a99
+USMV ChartExchange,https://chartexchange.com/symbol/bats-usmv/historical/,8e1c44503293292027156ddba2fdffd47f16520f8cf46ad6897cbd3f9f24ad3b
+GSG Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/GSG?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,f398274774c8a5747f7d5e6aca19c56765e8c8ac77cfed7468ef0f21685c6a57
+GSG ChartExchange,https://chartexchange.com/symbol/nyse-gsg/historical/,f911e19c008272ba133958b99bfca13f5493a10f3123f72b87fb3af8c2ccabad
+SOXX Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,63c0a547d2845eff8ec536024d4d1b587f449d4f7055a82bab8be7c0ffb9bf0c
+SOXX ChartExchange,https://chartexchange.com/symbol/nasdaq-soxx/historical/,d6e59b547fd79829facf08d39c00bd7a8981c5b40cf1640f41b49d8a036bb0b2
+IYR Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/IYR?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,f9ded6547789e28f2ee580bbe2d4e04a5d0e5bbd6b1e5763b32d60823a22cbbb
+IYR ChartExchange,https://chartexchange.com/symbol/nyse-iyr/historical/,da4320932fe5267585b34ac43c7c46bd3566b6391a825758d507428884922b88
+SCHE Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/SCHE?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,c3b8701f439ef0e38ddbadce5d4546be44637fa9b4006010ee63d2f7e764fbcd
+SCHE ChartExchange,https://chartexchange.com/symbol/nyse-sche/historical/,167f240cba2facd322ee9cd5d2666848700b5bbf5e2f9e72e4e5a65746b26800
+SCHH Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/SCHH?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,af56c5519589d73dfe5899fe933686fbb3d6a4806611449f0c373668328e0db2
+SCHH ChartExchange,https://chartexchange.com/symbol/nyse-schh/historical/,24228e66bad2982f8b7718cb0b7ed9288ef06d64a06d031ab8b283420c51c179
+SCHP Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/SCHP?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,508316e67c62312e19ff55c16c0fed7284050f1fff4068f032610f575a0ff7eb
+SCHP ChartExchange,https://chartexchange.com/symbol/nyse-schp/historical/,f8aa6a8abd816fac24e82960bde8a1eb34284069ed717272a81d218940be683b
+SCHD Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/SCHD?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,68a7e38a8130a0131f8e9c18b90f234a30ec2ef4f3b02fdeafb02ba78ecc5518
+SCHD ChartExchange,https://chartexchange.com/symbol/nyse-schd/historical/,92f256f7cc858ed911db7f64739ec68c43fece8fbbbe33533921af926d14d41c
+EBND Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/EBND?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,3ec1300b2ea0612bf9459d61e64a7997c271472083f4982e66eabcb79d67add4
+EBND ChartExchange,https://chartexchange.com/symbol/nyse-ebnd/historical/,8aa098f913bb1d8ca30a7a8401f8aa4f9f4c9d489c66938b30c053eee22c43b2
+VEA Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VEA?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,e65be2d2bfa0ac7f45d4222e1b29eb7e3fa6f6314446afc446e7f1ebb3b85528
+VEA ChartExchange,https://chartexchange.com/symbol/nyse-vea/historical/,c08f7ff148fd7219f1f6d56b6ba04146d9214bb2f4ac558a27c19617242bc2fe
+VWO Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VWO?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,f6505f029e9e5a682f69deb2d78259158c1d8e478d335343de035f0ddaa2f416
+VWO ChartExchange,https://chartexchange.com/symbol/nyse-vwo/historical/,ef18b4185386678db5ecc501d0de776c1cf27741c1989092e75c176ae5b19ae0
+VYM Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VYM?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,db836280620c24a200c7c5697a90b088e2b8ca0ef82907243e9e5441de3eec1c
+VYM ChartExchange,https://chartexchange.com/symbol/nyse-vym/historical/,31e4e27796e08bbf9567a5c7965c37ddc3cf78596535cc51576b3d92a0497ff6
+VCIT Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VCIT?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,ba6378e00a921165062c061a33c338e3f0948582a3fb9c0d0f0f31ad5d1179c1
+VCIT ChartExchange,https://chartexchange.com/symbol/nasdaq-vcit/historical/,8ba86801a31cfa11e0b5a8d146a0ac67b869ddd9b6e21a45db12ef5f4b6c0fa4
+VCLT Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VCLT?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,98231cca0797e1e1b98ecd1d56a7050301191a6a282fa8282fa2016a183d582d
+VCLT ChartExchange,https://chartexchange.com/symbol/nasdaq-vclt/historical/,286351bd341553d73c33102a9dabc047d528f046c7c92bf9151fec9f1e8f041e
+VGLT Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VGLT?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,be4b632ea6e76d394114769fb479ea01e25bbe80bda7757f5c0b2d332b1591cd
+VGLT ChartExchange,https://chartexchange.com/symbol/nasdaq-vglt/historical/,0f93c6660a55733a0b3116373f3ac851b611ce34043f424c8d549f2fe9870383
+VNQ Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VNQ?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,be9ac7bf329f521922e26626c9619190a9a82d4e231b62cf9f2206ba32fcac76
+VNQ ChartExchange,https://chartexchange.com/symbol/nyse-vnq/historical/,db2e3fa5867598332f16832dfcee776ae54df8617e1f1755a72fca91b9a08ab3
+VOO Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VOO?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,34c86e6a2890102ed8e14c0313bb47191992797e458820394fbbb4cc729a9ce9
+VOO ChartExchange,https://chartexchange.com/symbol/nyse-voo/historical/,fb7ac81fdcbb4ce2d062f93c2d0245588cbe2c105e963a3605d56b5b000dc69e
+VCSH Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VCSH?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,3b9d5c531f56790ec1542dde69c6df4a7ca81fd8b29ffce608323858324b5c0e
+VCSH ChartExchange,https://chartexchange.com/symbol/nasdaq-vcsh/historical/,f35002d78a8adfbe9c96a0ff17a74f67bebfbb97f502de9e718c57a9b651d716
+VXUS Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VXUS?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,5365371a16edd88c1472acbe30ee4a24b421ba059e57a354ee5a0453d42865c7
+VXUS ChartExchange,https://chartexchange.com/symbol/nasdaq-vxus/historical/,8747c7a09a85f9987b795af66a2c1580a8966eb88d3e87832b408870990bea37
+VTI Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VTI?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,777c2e321974e4a15dd50ac5fbc4afb9a2ff0f1c3671f957c0b6f36cf8021d5f
+VTI ChartExchange,https://chartexchange.com/symbol/nyse-vti/historical/,bfb067c2c227bb7d851486591044cefb24daead378879f91991d6e0ec5171c30
+VT Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/VT?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,1cac8969462c3fe3e0c9a602f479fa8674a6849f5699201f9d37da5da1d5ba59
+VT ChartExchange,https://chartexchange.com/symbol/nyse-vt/historical/,af2b333481e88a047f4fea2299a145a696fdb2f412feef30b88af37e62d34e8e
+HYLB Yahoo,https://query1.finance.yahoo.com/v8/finance/chart/HYLB?period1=1758499200&period2=1798588800&interval=1d&events=div%2Csplits,56d85402d743954d18101137f21b30ba208aae5e577c2f21cbde31dd2b29725a
+HYLB ChartExchange,https://chartexchange.com/symbol/nyse-hylb/historical/,de6c9c3cb3f251980627820f680f8d6a3114de28fbc4709f587d216fdbf7b3e5
