@@ -1,0 +1,17 @@
+# HORAN Wealth, LLC · One June share count and two directions
+
+The [June restatement](https://www.sec.gov/Archives/edgar/data/2072569/000207256926000007/0002072569-26-000007-index.htm) filed August 26, 2026 kept 217 of 286 rows unchanged. Each of 69 CUSIPs lost one row. Their $425,085,384 accounts for the full difference between the [first filing](https://www.sec.gov/Archives/edgar/data/2072569/000207256926000006/0002072569-26-000006-index.htm) at $1,225,055,134 and the restated $799,969,750. Of the 69 pairs, 57 differed only in descriptive text and 12 also differed in sole voting authority. See q2.csv for the original row retained.
+
+The [March report](https://www.sec.gov/Archives/edgar/data/2072569/000207256926000003/0002072569-26-000003-index.htm) has 61 same-CUSIP pairs that differ only in issuer and class text. No March amendment appeared in the [index](https://data.sec.gov/submissions/CIK0002072569.json) checked December 30, 2026. There are 59 identifiers common to the two sets of pairs. One row per March pair totals $370,687,815. This is a sensitivity calculation. The June restatement does not establish which March treatment is appropriate.
+
+## A test using adjacent quarters
+
+For each March pair, q1.csv records the observations from [The 13F](https://the13f.com/filings/0002072569/q1-2026/) and [Disclosery](https://disclosery.com/funds/horan-wealth-llc-2072569/2026q1) on December 30. The first matched one row, the second matched their sum across all 61. We matched The 13F on CUSIP and joined its unique ticker to the corresponding Disclosery position. For the 69 June pairs both [The 13F](https://the13f.com/filings/0002072569/q2-2026/) and [Disclosery](https://disclosery.com/funds/horan-wealth-llc-2072569/2026q2) matched the restatement.
+
+Use each March observation as the endpoint from December or as the starting point for June. Exclude an absent adjacent CUSIP instead of inserting zero. A sign reversal requires the adjacent count to fall strictly between the two March counts. There were 9 of 60 for December to March and 39 of 60 for March to June. Five changed sign on both comparisons. The groups of 60 differ by one name. These are differences of reported share counts, without corporate action adjustments. They cannot establish trading, account identity or loss.
+
+For IVV, the June observation of 208,416 less 392,598 gives −184,182. Less 196,299 it gives +12,117. [FilingExplorer](https://www.filingexplorer.com/form13f-holding/464287200?cik=0002072569&period_of_report=2026-09-30&put_call=Stock) already displayed the decline. This example tests how the preceding quarter affects the direction across the panel.
+
+## Reproduce
+
+Run `python3 check.py` locally. To replay all seven reports, download the complete submissions in history.csv from https://www.sec.gov/Archives/edgar/data/2072569/ followed by the accession without hyphens, a slash and the accession with hyphens and .txt appended. Run `python3 check.py /path/to/filings`. The replay checks file hashes, totals, each pair and the unchanged June records. ExtraNumericMatches excludes pairs differing in votes. The four 2026 XML tables also matched the [SEC quarterly data](https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets) across 1,111 entries. Website observations are dated inputs. The offline checks verify the arithmetic and SEC replay independently of live website updates.
