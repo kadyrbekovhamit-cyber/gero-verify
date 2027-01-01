@@ -1,28 +1,32 @@
-# Three images, two patterns
+# Lovász and Szegedy’s rank formula
 
-*A four-vertex test for a graph rank formula*
+*Why Lemma 3.12(b) gives three where the rank is two*
 
 **Xamit Kadirbekov and Daniyal Kadirbekov  ·  GERO Mathematics**
 
 [Download the four-page note](path-four-rank.pdf)
 
-A graph with four vertices separates two counts in Lemma 3.12(b) of The graph theoretic moment problem [1]. Both counts are finite. They disagree for every number of labels greater than one. We derive the difference, explain why the exponential growth rate survives and examine two other statements in the same preprint.
+László Lovász and Balázs Szegedy shared a [2012 Fulkerson Prize](https://mathopt.org/awards/fulkerson-prize) for their work on graph limits. Lovász also shared the [2021 Abel Prize](https://abelprize.no/article/2021/lovasz-og-wigderson-deler-abelprisen-2021). Szegedy won the [2009 European Prize in Combinatorics](https://dynasnet.renyi.hu/researchers/balazs-szegedy/index.html).
 
-### What two labels can see
+In a separate 2010 preprint, [The graph theoretic moment problem](https://arxiv.org/pdf/1010.5159v1#page=25) [1], they studied which numbers assigned to graphs can come from a weighted graph. One step asks how many independent measurements a set of labels can give. We tested their rule on a path of four vertices. It counts three cases, but only two can be distinguished.
 
-Take the path H with vertices 0, 1, 2, 3 in order. Give each vertex mass 1/4. Its adjacency matrix has four different rows, so H is twin-free. All loops have weight zero. Put two labels on this path in every possible way, allowing the labels to coincide.
+### What the authors’ rule counts
+
+Place labels A and B on the path 0–1–2–3. Each vertex has mass 1/4 and no loop. All four vertices have different sets of neighbours, as the lemma requires. Its rule distinguishes a single occupied vertex, two adjacent vertices and two separate non-neighbours.
 
 ![The three labelled images give edge weights 0, 1 and 0](path-four-rank.png)
 
-The rule in 3.12(b) distinguishes three labelled images. The first and third have different numbers of vertices, so no isomorphism can identify them. But both give edge weight zero. In the algebra P₂ the only variable records the edge between the labels. It cannot distinguish these two possibilities.
+### What to count instead
 
-### The rank can be read off by hand
+Ask whether the two labels are joined by an edge. At (0,0) the answer is zero because there is no loop. At (0,2) it is also zero because there is no edge. Only neighbours give one. Count each distinct answer once. For more labels, keep the full list of answers for all pairs.
 
-Write d(k) for the homomorphism density of two labels joined by k parallel edges. We have d(0) = 1 and d(k) = 6/16 = 3/8 for k ≥ 1, since six of the sixteen ordered pairs are adjacent. Gluing gives entry d(i+j). All rows with i ≥ 1 coincide. The first two rows are independent.
+### A check by hand
 
-> 1 × 3/8 − (3/8)² = 15/64     ·     rank 2, image count 3
+Of 16 ordered pairs, six are neighbours. The density d(k) for k parallel edges is 3/8 for every k ≥ 1, while d(0) = 1. Gluing gives entry d(i+j). All rows after the first coincide. The first two are independent because their leading minor is nonzero.
 
-> This concerns the fully labelled algebra P_n. Lemma 3.12(a) concerns the larger algebra Q_n, which allows extra unlabelled vertices. Our example does not contradict that part.
+> 1 × 3/8 − (3/8)² = 15/64      ·      rank 2, image count 3
+
+> This changes the exact dimension in Lemma 3.12(b). The growth rate in Theorem 3.10 survives this test. Part (a) allows extra unlabelled vertices and concerns a different matrix.
 
 ## The gap for every n
 
@@ -30,7 +34,7 @@ Write d(k) for the homomorphism density of two labels joined by k parallel edges
 
 For n ≥ 1, let C(n) count maps from n labels to H up to an isomorphism of their induced images respecting every label. Let R(n) count the distinct arrays of adjacencies between labels. Then R(n) is the dimension of P_n/f for f = t(·, H).
 
-### Why the arrays give the dimension
+### Why the corrected count works
 
 A monomial encodes a multigraph on the labels. Under a map to H, its value is obtained by substituting the array entries for the edge variables. The bilinear form on polynomials is a sum of products of those evaluations, with strictly positive masses after equal arrays are grouped. The indicator of each binary array is a product of the variables for its ones and their complements for its zeros. Thus the evaluations are independent. The quotient by the radical has dimension R(n).
 
@@ -50,7 +54,7 @@ For arrays, the empty pair merges into one block. The ends of a three-block path
 
 ## What changes in the proof
 
-*The exact count changes. The growth rate survives.*
+*How a one-unit gap grows with the number of labels*
 
 > C(n) − R(n) = (3ⁿ − 2·2ⁿ + 1) / 2
 
@@ -62,7 +66,7 @@ For arrays, the empty pair merges into one block. The ends of a three-block path
 | 10 | 466,263 | 437,762 | 28,501 |
 | 20 | 546,270,078,063 | 544,527,734,438 | 1,742,343,625 |
 
-For 20 labels the excess is about 0.32% of R(20). Both counts are asymptotic to 4ⁿ/2. The absolute gap grows, while its relative size tends to zero. These counts describe a mathematical space.
+At eight labels the rule overcounts by 3,025. At 20 labels, the excess is about 0.32% of R(20). Both counts are asymptotic to 4ⁿ/2. The absolute gap grows, while its relative size tends to zero.
 
 ### A replacement for Lemma 3.12(b)
 
@@ -78,13 +82,13 @@ Remove vertices of zero mass and merge twins in the deterministic case. Suppose 
 
 *Separate corrections to the same 2010 preprint*
 
-### Remark 3.11   /   A segment has endpoints
+### Remark 3.11   /   Rank one or infinite rank?
 
-For W(x,y) = |x − y| on [0,1], no isometry sends 0 to 1/2, since its image of 1 would need to be a unit away. The degree function is d(x) = x² − x + 1/2. Its first two moments are 1/3 and 7/60. The rooted vertex and the rooted edge already give a minor of 7/60 − 1/9 = 1/180.
+The authors give W(x,y) = |x − y| on [0,1] as an example with rank one. But an isometry cannot send 0 to 1/2. There would be nowhere to send 1 at distance one from 1/2. The degree function is d(x) = x² − x + 1/2. Its first two moments are 1/3 and 7/60. The rooted vertex and the rooted edge already give a minor of 7/60 − 1/9 = 1/180.
 
 The rank is infinite. Rooted stars with k leaves give the functions d(x) to the power k. Their Gram form integrates P(d(x))² for a polynomial P. Every nonzero P gives a positive integral since d is continuous with infinite range. This invalidates the interval example. The general point about one label survives, as illustrated on a circle in [2], Exercise 5.65.
 
-### Lemmas 3.13–3.14   /   Zero mass changes the bound
+### Lemmas 3.13–3.14   /   A lower bound of 4,096 for rank one
 
 The definition on page 10 permits nonnegative vertex masses for randomly weighted graphs. Take masses 1 and 0, loops constantly 1, and a cross edge equally likely to be 0 or 1. Every map using the second vertex has zero weight. The remaining map contributes 1 to every graph, so every connection rank is 1.
 
@@ -100,7 +104,11 @@ We found no direct earlier notice of this path example in the sources checked. W
 
 [2] L. Lovász. [Large Networks and Graph Limits](https://lovasz.web.elte.hu/bookxx/hombook-almost.final.pdf#page=89) (2012), §5.6.1 and Exercise 5.65.
 
-[3] Authors and awards. Lovász received the [2021 Abel Prize](https://abelprize.no/article/2021/lovasz-og-wigderson-deler-abelprisen-2021) with Avi Wigderson. Lovász and Szegedy shared a [2012 Fulkerson Prize](https://www.mathopt.org/awards/fulkerson-prize/2012-citation) for Limits of dense graph sequences, a different paper.
+[3] Mathematical Optimization Society. Fulkerson Prize, 2012. The award was for Limits of dense graph sequences (2006), a different paper. See also [§5.7](https://arxiv.org/pdf/math/0408173#page=22) of that paper for the earlier method.
+
+[4] Norwegian Academy of Science and Letters. The [2021 Abel Prize](https://abelprize.no/article/2021/lovasz-og-wigderson-deler-abelprisen-2021) to László Lovász and Avi Wigderson.
+
+[5] Rényi Institute, DYNASNET. Balázs Szegedy, European Prize in Combinatorics, 2009.
 
 ## Reproduce the checks
 
