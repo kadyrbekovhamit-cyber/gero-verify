@@ -4,6 +4,8 @@
 
 MCP, A2A, WebMCP and REST only run [published examples](https://www.gero.uz/verify/demo-inputs.json). Editing a value returns payment instructions without charging anything. The GitHub Action runs locally.
 
+[![GERO Verify MCP tool-list grade on mcprush](https://mcprush.com/badge/gero-verify-mcp/card.svg)](https://mcprush.com/to/gero-verify-mcp?ref=badge)
+
 | Start here | What you can check |
 | --- | --- |
 | [Add the Action to CI](#check-your-dependencies-in-github-actions) | Which pinned versions predate a known fix? |
