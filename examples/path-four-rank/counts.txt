@@ -1,0 +1,10 @@
+1 1 1 0 direct + formula
+2 3 2 1 direct + formula
+3 13 7 6 direct + formula
+4 63 38 25 direct + formula
+5 301 211 90 direct + formula
+6 1383 1082 301 direct + formula
+7 6133 5167 966 direct + formula
+8 26463 23438 3025 direct + formula
+10 466263 437762 28501 formula only
+20 546270078063 544527734438 1742343625 formula only

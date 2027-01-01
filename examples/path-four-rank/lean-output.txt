@@ -1,0 +1,30 @@
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+General.lean
+'Four.classFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.patternFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.atTwenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path4.lean
+'Path4.twinFree' depends on axioms: [propext, Quot.sound]
+'Path4.simple' does not depend on any axioms
+'Path4.positiveNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Path4.distinct' depends on axioms: [propext]
+'Path4.exhaustive' depends on axioms: [propext, Quot.sound]
+'Path4.twoRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Path4.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Path4.invisible' depends on axioms: [propext]
+'Path4.separated' depends on axioms: [propext, Quot.sound]
+'Path4.familySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Path4.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rank.lean
+'ZeroMass.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroMass.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroMass.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroMass.dim_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroMass.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroMass.failedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moment.lean
+'IntervalTest.starPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalTest.noTransitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalTest.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalTest.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
