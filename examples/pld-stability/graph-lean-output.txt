@@ -1,0 +1,4 @@
+'Gero.Graph.exceeds_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gero.Graph.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gero.Graph.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gero.Graph.equal_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]

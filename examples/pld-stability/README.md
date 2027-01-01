@@ -51,3 +51,7 @@ python3 schur.py  # optional independent check, requires numpy
 [Exact Python check](check.py) derives the boundary matrices from the simplex lists. [Second calculation](schur.py) uses a Schur complement and numerical quadrature. Neither computation supplies axioms to Lean.
 
 The authors discuss extra spectral information in Appendix B. Our question concerns the quantitative estimate. This analysis leaves their MNIST and QM7 measurements untouched. We welcome clarification about the ground cost. We make no claim of priority or misconduct.
+
+## Separate check of Appendices B.2 and C.2
+
+[Two graphs, one vertex profile](GRAPHS.md) gives exact orthogonal projections for Shrikhande and the 4 × 4 rook graph. It includes a Lean 4 proof and two independent computations.

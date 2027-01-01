@@ -1,0 +1,5 @@
+Shrikhande all 16 vertices, sum once 1.6123724356957945 with multiplicity 10.674234614174766
+rook all 16 vertices, sum once 1.6123724356957945 with multiplicity 10.674234614174766
+degree 6 spectrum [(0, 1), (4, 6), (8, 9)] K4 0 once 1.6123724356957945 repeated 10.674234614174766
+degree 6 spectrum [(0, 1), (4, 6), (8, 9)] K4 8 once 1.6123724356957945 repeated 10.674234614174766
+degree 8 spectrum [(0, 1), (6, 4), (8, 5), (10, 4), (12, 2)] K4 16 once 2.1625703849682214 repeated 7.752191753061285
